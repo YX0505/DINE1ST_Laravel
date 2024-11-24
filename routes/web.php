@@ -33,11 +33,13 @@ Route::post('register', [RegisterRoleController::class, 'register']);
 
 
 Route::group(['middleware' => 'auth:admin'], function () {
-    Route::get('/admin/adminDashboard', function () {
-        return view('admin.adminDashboard');})->name('adminDashboard');
-    
+
+        Route::get('/admin/adminDashboard', 
+        [App\Http\Controllers\AdminController::class, 'adminDashboard'])
+        ->name('adminDashboard');
+
     Route::get('/admin/customer', 
-        [App\Http\Controllers\CustomerController::class, 'adminIndex'])
+        [App\Http\Controllers\AdminController::class, 'customersIndex'])
         ->name('customer');
 
     Route::get('/admin/restautant', function () {

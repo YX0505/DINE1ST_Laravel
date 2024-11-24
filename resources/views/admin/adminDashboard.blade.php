@@ -15,7 +15,7 @@
                      <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900 block" id="customers-today">Loading...</span>
                      <h3 class="text-base font-normal text-gray-500 block">Registered Customer Today</h3><br>
                      <div class="font-bold text-green-500 text-base flex">
-                        <span>14.6% <i class='fas fa-arrow-up'></i></span>
+                        <span>14.6% <i class='fas fa-arrow-down'></i></span>
                      </div>
                   </div>
                </div>
@@ -23,10 +23,16 @@
             <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 ">
                <div class="flex items-center">
                   <div class="flex-shrink-0">
-                     <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900">5</span>
+                     <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900">{{$todayCount}}</span>
                      <h3 class="text-base font-normal text-gray-500">Registered Restaurant Owner Today</h3><br>
-                     <div class="font-bold text-red-500 text-base flex">
-                        <span>32.9% <i class='fas fa-arrow-down'></i></span>
+                     <div class="font-bold text-base flex">
+                        @if ($percentageChange > 0)
+                           <span style="color: green;"><i class='fas fa-arrow-up'></i> {{number_format($percentageChange, 2)}}%</span>
+                        @elseif ($percentageChange < 0)
+                           <span style="color: red;"><i class='fas fa-arrow-down'></i> {{number_format(abs($percentageChange), 2)}}%</span>
+                        @else
+                           <span>No change</span>
+                        @endif
                      </div>
                   </div>
                </div>

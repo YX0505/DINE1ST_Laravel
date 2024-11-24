@@ -28,12 +28,11 @@
         }
 
         fetch('http://127.0.0.1:8000/api/customers-today')
-  .then(response => response.json())
-  .then(data => {
-      document.getElementById('customers-today').innerText = data.total_customers_today;
-  })
-  .catch(error => console.error('Error fetching customers:', error));
-
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('customers-today').innerText = data.total_customers_today;
+        })
+        .catch(error => console.error('Error fetching customers:', error));
     </script>
 
 </head>
