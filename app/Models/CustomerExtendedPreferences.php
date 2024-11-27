@@ -11,7 +11,6 @@ class CustomerExtendedPreferences extends Model
 
     protected $fillable = [
         'customerID',
-        'social_dining_preference',
         'dining_option1',
         'dining_option2',
         'dining_option3',

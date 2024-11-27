@@ -17,7 +17,6 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->string('customerID');
-            $table->string('social_dining_preference')->nullable();
             $table->string('dining_option1')->nullable();
             $table->string('dining_option2')->nullable();
             $table->string('dining_option3')->nullable();

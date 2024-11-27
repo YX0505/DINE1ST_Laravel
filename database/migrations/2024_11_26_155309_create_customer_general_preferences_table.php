@@ -22,9 +22,10 @@ return new class extends Migration
             $table->double('weight_(kg)')->nullable();
             $table->double('height_(m)')->nullable();
             $table->string('occupation')->nullable();
-            $table->string('meal_times_in_a_day')->nullable();
-            $table->string('activity_levels')->nullable();
             $table->string('goal')->nullable();
+            $table->string('activity_levels')->nullable();
+            $table->string('meal_times_in_a_day')->nullable();
+            $table->string('social_dining_preference')->nullable();
             $table->string('preferred_flavour')->nullable();
             $table->integer('preferred_flavour_level')->nullable();
             $table->string('favourite_cuisine1')->nullable();
