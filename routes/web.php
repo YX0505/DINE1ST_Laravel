@@ -34,7 +34,7 @@ Route::post('register', [RegisterRoleController::class, 'register']);
 
 Route::group(['middleware' => 'auth:admin'], function () {
 
-        Route::get('/admin/adminDashboard', 
+    Route::get('/admin/adminDashboard', 
         [App\Http\Controllers\AdminController::class, 'adminDashboard'])
         ->name('adminDashboard');
 

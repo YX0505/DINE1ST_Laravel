@@ -87,8 +87,8 @@
                   <td class="border px-2 py-2 text-left">Active</td>
                   <td class="border px-2 py-2 text-left">{{ $customer->updated_at }}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
+                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-2 rounded">Edit</button>
+                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-2 rounded">Delete</button>
                   </td>
                </tr>
                @endforeach

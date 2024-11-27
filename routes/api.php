@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CustomerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,3 +25,9 @@ Route::post('/register', [AdminController::class, 'store']);
 Route::get('/customers', [AdminController::class, 'index']);
 
 Route::get('/customers-today', [AdminController::class, 'customersToday']);
+
+Route::post('/saveGeneralPreferences', [CustomerController::class, 'saveGeneralPreferences']);
+
+Route::post('/saveExtendedPreferences', [CustomerController::class, 'saveExtendedPreferences']);
+
+Route::get('/getPreferences/{userId}', [CustomerController::class, 'getPreferences']);
