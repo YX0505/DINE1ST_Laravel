@@ -89,37 +89,19 @@
                </tr>
             </thead>
             <tbody>
+            @foreach ($restaurants as $restaurant)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">1</td>
-                  <td class="border px-2 py-2">The Marcopolo Kitchen</td>
-                  <td class="border px-2 py-2">Italian</td>
-                  <td class="border px-2 py-2">11am-10pm</td>
-                  <td class="border px-2 py-2">Johor Bahru</td>
+                  <td class="border px-2 py-2">{{$restaurant->id}}</td>
+                  <td class="border px-2 py-2">{{$restaurant->name}}</td>
+                  <td class="border px-2 py-2">{{$restaurant->cuisine}}</td>
+                  <td class="border px-2 py-2">{{$restaurant->opening_hour_start}}-{{$restaurant->opening_hour_end}}</td>
+                  <td class="border px-2 py-2">{{$restaurant->address}}</td>
                   <td class="border px-2 py-2">
                      <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
                      <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
                   </td>
                </tr>
-               <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">2</td>
-                  <td class="border px-2 py-2">The Tribus</td>
-                  <td class="border px-2 py-2">Mexican</td>
-                  <td class="border px-2 py-2">11am-12am</td>
-                  <td class="border px-2 py-2">Skudai</td>
-                  <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
-               </tr>
-               <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">3</td>
-                  <td class="border px-2 py-2">Kampung Carabao</td>
-                  <td class="border px-2 py-2">Thailand</td>
-                  <td class="border px-2 py-2">12pm-11pm</td>
-                  <td class="border px-2 py-2">Iskandar Puteri</td>
-                  <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
-               </tr>
+               @endforeach
             </tbody>
          </table>
    </div>

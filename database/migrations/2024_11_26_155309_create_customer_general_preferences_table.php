@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('customer_general_preferences', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->string('customerID');
+            $table->foreignId('customerID')->constrained('customers')->onDelete('cascade');
             $table->string('gender')->nullable();
             $table->integer('age')->nullable();
             $table->double('weight_(kg)')->nullable();

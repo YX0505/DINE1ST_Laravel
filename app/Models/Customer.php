@@ -26,6 +26,7 @@ class Customer extends Authenticatable
         'phone',
         'email',
         'password',
+        'firebase_uid',
     ];
 
     /**

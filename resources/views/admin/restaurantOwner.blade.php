@@ -66,8 +66,8 @@
                <tr>
                   <th class="border px-2 py-2 text-left">Owner ID</th>
                   <th class="border px-2 py-2 text-left">Owner Name</th>
-                  <th class="border px-2 py-2 text-left">Email</th>
                   <th class="border px-2 py-2 text-left">Phone Number</th>
+                  <th class="border px-2 py-2 text-left">Email</th>
                   <th class="border px-2 py-2 text-left">Registered On</th>
                   <th class="border px-2 py-2 text-left">Status</th>
                   <th class="border px-2 py-2 text-left">Last Login</th>
@@ -75,43 +75,21 @@
                </tr>
             </thead>
             <tbody>
+            @foreach ($restaurantOwners as $restaurantOwner)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">REST001</td>
-                  <td class="border px-2 py-2">John Davis</td>
-                  <td class="border px-2 py-2">jd@gmail.com</td>
-                  <td class="border px-2 py-2">012-3456789</td>
-                  <td class="border px-2 py-2">09/09/2024</td>
+                  <td class="border px-2 py-2">{{$restaurantOwner->id}}</td>
+                  <td class="border px-2 py-2">{{$restaurantOwner->name}}</td>
+                  <td class="border px-2 py-2">{{$restaurantOwner->phone}}</td>
+                  <td class="border px-2 py-2">{{$restaurantOwner->email}}</td>
+                  <td class="border px-2 py-2">{{$restaurantOwner->created_at}}</td>
                   <td class="border px-2 py-2">Active</td>
-                  <td class="border px-2 py-2">10/10/2024</td>
+                  <td class="border px-2 py-2">{{$restaurantOwner->updated_at}}</td>
                   <td class="border px-2 py-2">
                      <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
                      <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
                   </td>
                </tr>
-               <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">REST002</td>
-                  <td class="border px-2 py-2">Laura Moreno</td>
-                  <td class="border px-2 py-2">lm@gmail.com</td>
-                  <td class="border px-2 py-2">012-3456789</td>
-                  <td class="border px-2 py-2">10/09/2024</td>
-                  <td class="border px-2 py-2">Terminated</td>
-                  <td class="border px-2 py-2">10/09/2024</td>
-                  <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
-               </tr>
-               <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">REST003</td>
-                  <td class="border px-2 py-2">Ryan Smith</td>
-                  <td class="border px-2 py-2">rs@gmail.com</td>
-                  <td class="border px-2 py-2">012-3456789</td>
-                  <td class="border px-2 py-2">10/09/2024</td>
-                  <td class="border px-2 py-2">Inactive</td>
-                  <td class="border px-2 py-2">10/09/2024</td>
-                  <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
-               </tr>
+               @endforeach
             </tbody>
          </table>
    </div>

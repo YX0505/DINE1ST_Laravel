@@ -42,12 +42,14 @@ Route::group(['middleware' => 'auth:admin'], function () {
         [App\Http\Controllers\AdminController::class, 'customersIndex'])
         ->name('customer');
 
-    Route::get('/admin/restautant', function () {
-        return view('admin.restaurant');})->name('restaurant');
+    Route::get('/admin/restaurant', 
+        [App\Http\Controllers\AdminController::class, 'restaurantIndex'])
+        ->name('restaurant');
     
-    Route::get('/admin/restautantOwner', function () {
-        return view('admin.restaurantOwner');})->name('restaurantOwner');
-    
+    Route::get('/admin/restaurantOwner', 
+        [App\Http\Controllers\AdminController::class, 'restaurantOwnerIndex'])
+        ->name('restaurantOwner');
+
     Route::get('/admin/content', function () {
         return view('admin.content');})->name('content');
     

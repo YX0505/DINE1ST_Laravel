@@ -4,18 +4,20 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\RestaurantOwner;
+use App\Models\Restaurant;
 use App\Models\Customer;
 use Carbon\Carbon;
 
 class AdminController extends Controller{
 
-    public function store(Request $request){
+    public function register(Request $request){
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:255|unique:customers',
             'phone' => 'required|string|max:15',
             'email' => 'required|email|unique:customers',
             'password' => 'required|string|min:8',
+            'firebase_uid' => 'required|string|unique:customers,firebase_uid',
         ]);
         $validatedData['password'] = bcrypt($validatedData['password']); 
 
@@ -65,4 +67,13 @@ class AdminController extends Controller{
         return view('admin.adminDashboard', compact('todayCount', 'yesterdayCount', 'percentageChange'));
     }
 
+    public function restaurantOwnerIndex(){
+        $restaurantOwners = RestaurantOwner::all();
+        return view('admin.restaurantOwner', ['restaurantOwners' => $restaurantOwners]);
+    }
+
+    public function restaurantIndex(){
+        $restaurants = Restaurant::all();
+        return view('admin.restaurant', ['restaurants' => $restaurants]);
+    }
 }
