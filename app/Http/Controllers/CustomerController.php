@@ -110,6 +110,8 @@ public function saveGeneralPreferences(Request $request){
 
         $weight = $preferences->weight;
         $height = $preferences->height;
+        $gender = $preferences->gender;
+        $age = $preferences->age;
 
         if ($height <= 0) {
             return response()->json(['error' => 'Invalid height value'], 400);
@@ -126,13 +128,19 @@ public function saveGeneralPreferences(Request $request){
         } elseif ($bmi >= 25 && $bmi <= 29.9) {
             $suggestion = "You are overweight. Focus on high-fiber foods, lean proteins, and portion control.";
         } else {
-            $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods, and aim for a calorie deficit.";
+            $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods, and aim for a calorie deficit. Focus on cardio, strength training, and flexibility exercises regularly.";
         }
 
-        $calories = 0;
-        $protein = 0;
-        $carbs = 0;
-        $fat = 0;
+        $calories = '';
+        if ($gender = 'Male'){
+            $calories = 10*$weight+6.25*($height*100)-5*$age+5;
+        }
+        else if ($gender = 'Female'){
+            $calories = 10*$weight+6.25*($height*100)-5*$age-161;
+        }
+        $fats = round((($calories * 1.55) * 0.3) / 9, 2);
+        $protein = round((($calories * 1.55) * 0.2) / 4, 2);
+        $carbs = round((($calories * 1.55) * 0.5) / 4, 2);
     
         CustomerData::updateOrCreate(
             ['customerID' => $customerID],
@@ -140,25 +148,27 @@ public function saveGeneralPreferences(Request $request){
                 'bmi' => $bmi,
                 'nutritional_suggestions' => $suggestion,
                 'calories' => $calories,
+                'fats' => $fats,
                 'protein' => $protein,
-                'carbs' => $carbs,
-                'fats' => $fat
+                'carbs' => $carbs
             ]
         );
     
         return response()->json([
             'bmi' => $bmi,
             'suggestion' => $suggestion,
+            'calories' => $calories,
+            'fats' => $fats,
+            'protein' => $protein,
+            'carbs' => $carbs,
             'message' => 'BMI stored successfully in CustomerData.'
         ], 200);
     }
-
     
     public function getBMI(){
         $bmi = $this->calculateBMI();
         return response()->json(['bmi' => $bmi], 200);
     }
-
 
     public function updateBMI(Request $request){
         $weight = $request->input('weight');
