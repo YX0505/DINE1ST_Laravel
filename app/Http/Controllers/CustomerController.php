@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use DB;
 use App\Models\Customer;
+use App\Models\CustomerData;
 use App\Models\CustomerGeneralPreferences;
 use App\Models\CustomerExtendedPreferences;
 
@@ -77,13 +79,18 @@ public function saveGeneralPreferences(Request $request){
             'kitchen_tools' => 'nullable|string|max:50',
         ]);
 
+        $customer = Customer::find($validated['customerID']);
+            if (!$customer) {
+                return response()->json(['error' => 'Customer not found'], 404);
+            }
+
         $preferences = CustomerExtendedPreferences::create($validated);
 
         return response()->json(['message' => 'All Preferences saved successfully!', 'data' => $preferences], 201);
     }
 
-    public function getPreferences($id){
-        $preferences = DB::table('customer_general_preferences')->where('customer_id', $id)->first();
+    public function getPreferences($customerID){
+        $preferences = DB::table('customer_general_preferences')->where('customerID', $customerID)->first();
 
         if ($preferences) {
             return response()->json($preferences, 200);
@@ -92,61 +99,68 @@ public function saveGeneralPreferences(Request $request){
         return response()->json(['message' => 'Preferences not found'], 404);
     }
 
-    // public function calculateBMI($weight, $height){
-    //     $bmi = $weight / ($height * $height);
-    //     return round($bmi, 2);
-    // }
+    public function calculateBMI($customerID){
+        $preferences = CustomerGeneralPreferences::where('customerID', $customerID)
+            ->select('weight_(kg) as weight', 'height_(m) as height')
+            ->first();
 
-    public function calculateBMI($customerId)
-{
-    // Fetch weight and height from CustomerGeneralPreferences
-    $preferences = CustomerGeneralPreferences::where('customer_id', $customerId)->first();
+        if (!$preferences) {
+            return response()->json(['error' => 'Preferences not found for this customer.'], 404);
+        }
 
-    if (!$preferences) {
-        return response()->json(['error' => 'Preferences not found for this customer.'], 404);
+        $weight = $preferences->weight;
+        $height = $preferences->height;
+
+        if ($height <= 0) {
+            return response()->json(['error' => 'Invalid height value'], 400);
+        }
+
+        $bmi = $weight / ($height * $height);
+        $bmi = round($bmi, 2);
+            
+        $suggestion = '';
+        if ($bmi < 18.5) {
+            $suggestion = "You are underweight. Increase caloric intake with nutrient-dense foods like nuts, seeds, and lean proteins.";
+        } elseif ($bmi >= 18.5 && $bmi <= 24.9) {
+            $suggestion = "Your BMI is normal. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
+        } elseif ($bmi >= 25 && $bmi <= 29.9) {
+            $suggestion = "You are overweight. Focus on high-fiber foods, lean proteins, and portion control.";
+        } else {
+            $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods, and aim for a calorie deficit.";
+        }
+
+        $calories = 0;
+        $protein = 0;
+        $carbs = 0;
+        $fat = 0;
+    
+        CustomerData::updateOrCreate(
+            ['customerID' => $customerID],
+            [
+                'bmi' => $bmi,
+                'nutritional_suggestions' => $suggestion,
+                'calories' => $calories,
+                'protein' => $protein,
+                'carbs' => $carbs,
+                'fats' => $fat
+            ]
+        );
+    
+        return response()->json([
+            'bmi' => $bmi,
+            'suggestion' => $suggestion,
+            'message' => 'BMI stored successfully in CustomerData.'
+        ], 200);
     }
-
-    $weight = $preferences->weight; // Assuming weight is in kg
-    $height = $preferences->height; // Assuming height is in meters
-
-    // Ensure height is non-zero to prevent division by zero
-    if ($height <= 0) {
-        return response()->json(['error' => 'Invalid height value.'], 400);
-    }
-
-    // Calculate BMI
-    $bmi = $weight / ($height * $height);
-    $bmi = round($bmi, 2);
-
-    // Update or create the CustomerData record with BMI
-    $customerData = CustomerData::updateOrCreate(
-        ['customer_id' => $customerId],
-        ['bmi' => $bmi]
-    );
-
-    return response()->json(['success' => 'BMI updated successfully!', 'bmi' => $bmi]);
-}
 
     
-    public function getBMI($weight, $height){
-        $bmi = $this->calculateBMI($weight, $height);
+    public function getBMI(){
+        $bmi = $this->calculateBMI();
         return response()->json(['bmi' => $bmi], 200);
     }
 
-    public function getNutritionSuggestion($bmi){
-        if ($bmi < 18.5) {
-            return "You are underweight. Increase caloric intake with nutrient-dense foods like nuts, seeds, and lean proteins.";
-        } elseif ($bmi >= 18.5 && $bmi <= 24.9) {
-            return "Your BMI is normal. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
-        } elseif ($bmi >= 25 && $bmi <= 29.9) {
-            return "You are overweight. Focus on high-fiber foods, lean proteins, and portion control.";
-        } else {
-            return "You are obese. Reduce processed carbs, increase high-fiber foods, and aim for a calorie deficit.";
-        }
-    }
 
     public function updateBMI(Request $request){
-        // $user = auth()->user();
         $weight = $request->input('weight');
         $height = $request->input('height');
 

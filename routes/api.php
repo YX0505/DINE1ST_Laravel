@@ -30,8 +30,12 @@ Route::post('/saveGeneralPreferences', [CustomerController::class, 'saveGeneralP
 
 Route::post('/saveExtendedPreferences', [CustomerController::class, 'saveExtendedPreferences']);
 
-Route::get('/getPreferences/{userId}', [CustomerController::class, 'getPreferences']);
+Route::get('/getPreferences/{customerID}', [CustomerController::class, 'getPreferences']);
 
 Route::post('/getCustomerID', [CustomerController::class, 'getCustomerID']);
+
+Route::post('/calculateBMI/{customerID}', [CustomerController::class, 'calculateBMI']);
+
+Route::post('/getNutritionSuggestions/{customerID}', [CustomerController::class, 'getNutritionSuggestions']);
 
 Route::post('/updateBMI', [CustomerController::class, 'updateBMI']);

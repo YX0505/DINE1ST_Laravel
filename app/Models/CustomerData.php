@@ -10,6 +10,7 @@ class CustomerData extends Model
     use HasFactory;
 
     protected $fillable = [
+        'customerID',
         'bmi',
         'nutritional_suggestions',
         'calories',

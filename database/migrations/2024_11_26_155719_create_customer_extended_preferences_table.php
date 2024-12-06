@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('customer_extended_preferences', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->string('customerID');
+            $table->foreignId('customerID')->constrained('customers')->onDelete('cascade');
             $table->string('dining_option1')->nullable();
             $table->string('dining_option2')->nullable();
             $table->string('dining_option3')->nullable();
