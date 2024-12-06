@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\RestaurantOwner;
 use App\Models\Restaurant;
 use App\Models\Customer;
+use App\Models\Feedback;
 use Carbon\Carbon;
 
 class AdminController extends Controller{
@@ -75,5 +76,10 @@ class AdminController extends Controller{
     public function restaurantIndex(){
         $restaurants = Restaurant::all();
         return view('admin.restaurant', ['restaurants' => $restaurants]);
+    }
+
+    public function showFeedback(){
+        $feedbacks = Feedback::all();
+        return view('admin.feedback', ['feedbacks' => $feedbacks]);
     }
 }

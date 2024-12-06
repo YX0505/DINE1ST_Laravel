@@ -59,8 +59,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/admin/restaurantAnalytics', function () {
         return view('admin.restaurantAnalytics');})->name('restaurantAnalytics');
     
-    Route::get('/admin/feedback', function () {
-        return view('admin.feedback');})->name('feedback');
+    Route::get('/admin/feedback', 
+        [App\Http\Controllers\AdminController::class, 'showFeedback'])
+        ->name('feedback');
 });
 
 Route::group(['middleware' => 'auth:restaurantOwner'], function () {

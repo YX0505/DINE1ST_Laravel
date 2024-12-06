@@ -30,7 +30,7 @@ class CustomerGeneralPreferences extends Model
         'allergies',
     ];
 
-    public function menu(){
+    public function customerGeneralPreferences(){
         return $this->belongsTo('App\Models\CustomerGeneralPreferences');
     }
 }

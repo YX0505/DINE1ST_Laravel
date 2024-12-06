@@ -67,8 +67,8 @@
             <thead class="bg-indigo-100">
                <tr>
                   <th class="border px-2 py-2 text-left">ID</th>
-                  <th class="border px-2 py-2 text-left">Title</th>
-                  <th class="border px-2 py-2 text-left">Description</th>
+                  <th class="border px-2 py-2 text-left">Improvement</th>
+                  <th class="border px-2 py-2 text-left">Bugs</th>
                   <th class="border px-2 py-2 text-left">Customer ID</th>
                   <th class="border px-2 py-2 text-left">Posted On</th>
                   <th class="border px-2 py-2 text-left">Status</th>
@@ -76,40 +76,20 @@
                </tr>
             </thead>
             <tbody>
+            @foreach ($feedbacks as $feedback)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">1</td>
-                  <td class="border px-2 py-2">Error</td>
-                  <td class="border px-2 py-2">Error on ...</td>
-                  <td class="border px-2 py-2">CUST005</td>
-                  <td class="border px-2 py-2">10/09/2024</td>
+                  <td class="border px-2 py-2">{{ $feedback->id }}</td>
+                  <td class="border px-2 py-2">{{ $feedback->improvement }}</td>
+                  <td class="border px-2 py-2">{{ $feedback->bugs }}</td>
+                  <td class="border px-2 py-2">{{ $feedback->customerID }}</td>
+                  <td class="border px-2 py-2">{{ $feedback->created_at }}</td>
                   <td class="border px-2 py-2">In Progress</td>
                   <td class="border px-2 py-2">
                      <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
                      <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
                   </td>
                </tr>
-               <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">2</td>
-                  <td class="border px-2 py-2">Bugs</td>
-                  <td class="border px-2 py-2">Log in bugs</td>
-                  <td class="border px-2 py-2">CUST003</td>
-                  <td class="border px-2 py-2">10/09/2024</td>
-                  <td class="border px-2 py-2">Completed</td>
-                  <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
-               </tr>
-               <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">3</td>
-                  <td class="border px-2 py-2">Lag</td>
-                  <td class="border px-2 py-2">Loading time is too long</td>
-                  <td class="border px-2 py-2">CUST001</td>
-                  <td class="border px-2 py-2">10/09/2024</td>
-                  <td class="border px-2 py-2">Completed</td>
-                  <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
-               </tr>
+            @endforeach
             </tbody>
          </table>
    </div>

@@ -26,7 +26,7 @@ class CustomerExtendedPreferences extends Model
         'kitchen_tools'
     ];
 
-    public function menu(){
+    public function customerExtendedPreferences(){
         return $this->belongsTo('App\Models\CustomerExtendedPreferences');
     }
 }

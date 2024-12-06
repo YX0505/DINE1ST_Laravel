@@ -39,3 +39,5 @@ Route::post('/calculateBMI/{customerID}', [CustomerController::class, 'calculate
 Route::post('/getNutritionSuggestions/{customerID}', [CustomerController::class, 'getNutritionSuggestions']);
 
 Route::post('/updateBMI', [CustomerController::class, 'updateBMI']);
+
+Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);

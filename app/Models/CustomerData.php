@@ -19,7 +19,7 @@ class CustomerData extends Model
         'fats',
     ];
 
-    public function menu(){
+    public function customerData(){
         return $this->belongsTo('App\Models\CustomerData');
     }
 }

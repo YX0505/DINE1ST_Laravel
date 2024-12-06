@@ -17,10 +17,10 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->foreignId('customerID')->constrained('customers')->onDelete('cascade');
-            $table->string('gender')->nullable();
-            $table->integer('age')->nullable();
-            $table->double('weight_(kg)')->nullable();
-            $table->double('height_(m)')->nullable();
+            $table->string('gender');
+            $table->integer('age');
+            $table->double('weight_(kg)');
+            $table->double('height_(m)');
             $table->string('occupation')->nullable();
             $table->string('goal')->nullable();
             $table->string('activity_levels')->nullable();
