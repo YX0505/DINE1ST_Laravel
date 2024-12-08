@@ -20,13 +20,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::post('/register', [AdminController::class, 'register']);
-
-Route::get('/customers', [AdminController::class, 'index']);
-
-Route::get('/customersCalculation', [AdminController::class, 'customersCalculation']);
-
-// Route::get('/total-customers', [AdminController::class, 'totalCustomers']);
+Route::post('/register', [CustomerController::class, 'register']);
 
 Route::post('/saveGeneralPreferences', [CustomerController::class, 'saveGeneralPreferences']);
 

@@ -48,7 +48,7 @@
                     @enderror
             </div>
             <div class="relative mb-4">
-                <input id="password-confirm" type="password" class="mb-4 block h-9 w-full rounded-md border border-solid border-gray px-3 py-6 pl-14 text-sm text-black placeholder:text-gray @error('password') is-invalid @enderror" name="password_confirmation" required autocomplete="new-password" placeholder="Confirm Password"/>
+                <input id="password_confirmation" type="password" class="mb-4 block h-9 w-full rounded-md border border-solid border-gray px-3 py-6 pl-14 text-sm text-black placeholder:text-gray @error('password') is-invalid @enderror" name="password_confirmation" required autocomplete="new-password" placeholder="Confirm Password"/>
             </div>
             <div class="relative mb-4 flex justify-center items-center">
                 <label for="role">Role: </label>

@@ -1,17 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Auth\LoginRoleController;
+use App\Http\Controllers\Auth\RegisterRoleController;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\restaurantOwnerController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,48 +13,81 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-use App\Http\Controllers\Auth\LoginRoleController;
+Route::get('/login', [LoginRoleController::class, 'showLoginForm'])->name('login');
 
-Route::get('login', [LoginRoleController::class, 'showLoginForm'])->name('login');
-Route::post('login', [LoginRoleController::class, 'login']);
+Route::post('/login', [LoginRoleController::class, 'login']);
 
-use App\Http\Controllers\Auth\RegisterRoleController;
+Route::get('/register', [RegisterRoleController::class, 'showRegistrationForm'])->name('register');
 
-Route::get('register', [RegisterRoleController::class, 'showRegistrationForm'])->name('register');
-Route::post('register', [RegisterRoleController::class, 'register']);
-
+Route::post('/register', [RegisterRoleController::class, 'register']);
 
 Route::group(['middleware' => 'auth:admin'], function () {
 
     Route::get('/admin/adminDashboard', 
-        [App\Http\Controllers\AdminController::class, 'adminDashboard'])
+        [AdminController::class, 'adminDashboard'])
         ->name('adminDashboard');
 
     Route::get('/admin/customer', 
-        [App\Http\Controllers\AdminController::class, 'customersIndex'])
+        [AdminController::class, 'customersIndex'])
         ->name('customer');
 
     Route::get('/admin/searchCustomer',
-        [App\Http\Controllers\AdminController::class, 'searchCustomer'])
+        [AdminController::class, 'searchCustomer'])
         ->name('searchCustomer');
 
     Route::get('/admin/editCustomerInfo/{id}',
-        [App\Http\Controllers\AdminController::class,'editCustomerInfo'])
+        [AdminController::class,'editCustomerInfo'])
         ->name('editCustomerInfo');
 
     Route::post('/admin/editCustomerInfo',
-        [App\Http\Controllers\AdminController::class,'updateCustomerInfo'])
+        [AdminController::class,'updateCustomerInfo'])
         ->name('updateCustomerInfo');
 
+    Route::get('/admin/deleteCustomer/{id}',
+        [AdminController::class,'deleteCustomer'])
+        ->name('deleteCustomer');
+
     Route::get('/admin/restaurant', 
-        [App\Http\Controllers\AdminController::class, 'restaurantIndex'])
+        [AdminController::class, 'restaurantIndex'])
         ->name('restaurant');
-    
+
+    Route::get('/admin/searchRestaurant',
+        [AdminController::class, 'searchRestaurant'])
+        ->name('searchRestaurant');
+
+    Route::get('/admin/editRestaurantInfo/{id}',
+        [AdminController::class,'editRestaurantInfo'])
+        ->name('adminEditRestaurantInfo');
+
+    Route::post('/admin/editRestaurantInfo',
+        [AdminController::class,'updateRestaurantInfo'])
+        ->name('adminUpdateRestaurantInfo');
+
+    Route::get('/admin/deleteRestaurant/{id}',
+        [AdminController::class,'deleteRestaurant'])
+        ->name('adminDeleteRestaurant');
+
     Route::get('/admin/restaurantOwner', 
-        [App\Http\Controllers\AdminController::class, 'restaurantOwnerIndex'])
+        [AdminController::class, 'restaurantOwnerIndex'])
         ->name('restaurantOwner');
+
+    Route::get('/admin/searchOwner',
+        [AdminController::class, 'searchOwner'])
+        ->name('searchOwner');
+
+    Route::get('/admin/editOwnerInfo/{id}',
+        [AdminController::class,'editOwnerInfo'])
+        ->name('editOwnerInfo');
+
+    Route::post('/admin/editOwnerInfo',
+        [AdminController::class,'updateOwnerInfo'])
+        ->name('updateOwnerInfo');
+
+    Route::get('/admin/deleteOwner/{id}',
+        [AdminController::class,'deleteOwner'])
+        ->name('deleteOwner');
 
     Route::get('/admin/content', function () {
         return view('admin.content');})->name('content');
@@ -72,8 +99,12 @@ Route::group(['middleware' => 'auth:admin'], function () {
         return view('admin.restaurantAnalytics');})->name('restaurantAnalytics');
     
     Route::get('/admin/feedback', 
-        [App\Http\Controllers\AdminController::class, 'showFeedback'])
+        [AdminController::class, 'showFeedback'])
         ->name('feedback');
+
+    Route::post('/admin/feedback/update', 
+        [AdminController::class, 'updateStatus'])
+        ->name('updateStatus');
 });
 
 Route::group(['middleware' => 'auth:restaurantOwner'], function () {
@@ -84,42 +115,42 @@ Route::group(['middleware' => 'auth:restaurantOwner'], function () {
         return view('restaurantOwner.addRestaurantInfo');})->name('addRestaurantInfo');
         
     Route::post('/restaurantOwner/addRestaurantInfo', 
-        [App\Http\Controllers\restaurantOwnerController::class, 'addRestaurantInfo'])
+        [restaurantOwnerController::class, 'addRestaurantInfo'])
         ->name('addRestaurantInfo');
 
     Route::get('/restaurantOwner/restaurantInfo', 
-        [App\Http\Controllers\restaurantOwnerController::class, 'showRestaurantInfo'])
+        [restaurantOwnerController::class, 'showRestaurantInfo'])
         ->name('restaurantInfo');
 
     Route::get('/restaurantOwner/editRestaurantInfo/{id}',
-        [App\Http\Controllers\restaurantOwnerController::class,'editRestaurantInfo'])
+        [restaurantOwnerController::class,'editRestaurantInfo'])
         ->name('editRestaurantInfo');
 
     Route::post('/restaurantOwner/editRestaurantInfo',
-        [App\Http\Controllers\restaurantOwnerController::class,'updateRestaurantInfo'])
+        [restaurantOwnerController::class,'updateRestaurantInfo'])
         ->name('updateRestaurantInfo');
 
     Route::get('/restaurantOwner/addMenu', function () {
         return view('restaurantOwner.addMenu');})->name('addMenu');
         
     Route::post('/restaurantOwner/addMenu', 
-        [App\Http\Controllers\restaurantOwnerController::class, 'addMenu'])
+        [restaurantOwnerController::class, 'addMenu'])
         ->name('addMenu');
 
     Route::get('/restaurantOwner/menu', 
-        [App\Http\Controllers\restaurantOwnerController::class, 'showMenu'])
+        [restaurantOwnerController::class, 'showMenu'])
         ->name('menu');
 
     Route::get('/restaurantOwner/editMenu/{id}',
-        [App\Http\Controllers\restaurantOwnerController::class,'editMenu'])
+        [restaurantOwnerController::class,'editMenu'])
         ->name('editMenu');
 
     Route::post('/restaurantOwner/editMenu',
-        [App\Http\Controllers\restaurantOwnerController::class,'updateMenu'])
+        [restaurantOwnerController::class,'updateMenu'])
         ->name('updateMenu');
 
     Route::get('/restaurantOwner/deleteMenu/{id}',
-        [App\Http\Controllers\restaurantOwnerController::class,'deleteMenu'])
+        [restaurantOwnerController::class,'deleteMenu'])
         ->name('deleteMenu');
 
     Route::get('/restaurantOwner/reservation', function () {

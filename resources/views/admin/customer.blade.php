@@ -62,6 +62,18 @@
             <input type="text" id="keyword-input" name="query" placeholder="Search" class="w-full md:w-1/3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
          </form>
 
+         @if(session('editSuccess'))
+            <div class="alert alert-success">
+                  {{ session('editSuccess') }}
+            </div>
+         @endif
+
+         @if(session('deleteSuccess'))
+            <div class="alert alert-success">
+                  {{ session('deleteSuccess') }}
+            </div>
+         @endif
+         
          <table class="min-w-full divide-y divide-gray-200l">
             <thead class="bg-indigo-100">
                <tr>
@@ -84,8 +96,8 @@
                   <td class="border px-2 py-2 text-left">{{ $customer->email }}</td>
                   <td class="border px-2 py-2 text-left">{{ $customer->created_at }}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('editCustomerInfo', ['id'=>$customer->id])}}">Edit</a></button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
+                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('editCustomerInfo', ['id'=>$customer->id])}}"><i class="fa fa-edit"></i></a></button>
+                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"><a href="{{route('deleteCustomer', ['id'=>$customer->id])}}" onClick ="return confirm('Are you sure to delete this customer?')"><i class="fa fa-trash"></i></a></button>
                   </td>
                </tr>
                @endforeach

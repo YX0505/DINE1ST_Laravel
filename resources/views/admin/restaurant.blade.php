@@ -46,7 +46,7 @@
             <div>
                <label for="order" class="block text-sm font-medium text-gray-700">Order By (Alphabetical)</label>
                <select name="order" id="order" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                  <option value="restaurantID">restaurantID</option>
+                  <option value="restaurantID">Restaurant ID</option>
                   <option value="name">Name</option>
                   <option value="cuisine">Cuisine Type</option>
                </select>
@@ -74,13 +74,27 @@
       </div>
 
       <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
-         <div class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0 mb-4 justify-end">
-            <input type="text" id="keyword-input" placeholder="Search" class="w-full md:w-1/3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-         </div>
+         <form class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0 mb-4 justify-end" method="GET" action="{{route('searchRestaurant')}}">
+            <input type="text" id="keyword-input" name="query" placeholder="Search" class="w-full md:w-1/3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+         </form>
+
+         @if(session('editSuccess'))
+            <div class="alert alert-success">
+                  {{ session('editSuccess') }}
+            </div>
+         @endif
+
+         @if(session('deleteSuccess'))
+            <div class="alert alert-success">
+                  {{ session('deleteSuccess') }}
+            </div>
+         @endif
+
          <table class="min-w-full divide-y divide-gray-200l">
             <thead class="bg-indigo-100">
                <tr>
                   <th class="border px-2 py-2 text-left">Restaurant ID</th>
+                  <th class="border px-2 py-2 text-left">Owner ID</th>
                   <th class="border px-2 py-2 text-left">Restaurant Name</th>
                   <th class="border px-2 py-2 text-left">Cuisine Type</th>
                   <th class="border px-2 py-2 text-left">Opening Hours</th>
@@ -92,13 +106,14 @@
             @foreach ($restaurants as $restaurant)
                <tr class="hover:bg-gray-50">
                   <td class="border px-2 py-2">{{$restaurant->id}}</td>
+                  <td class="border px-2 py-2">{{$restaurant->ownerID}}</td>
                   <td class="border px-2 py-2">{{$restaurant->name}}</td>
                   <td class="border px-2 py-2">{{$restaurant->cuisine}}</td>
                   <td class="border px-2 py-2">{{$restaurant->opening_hour_start}}-{{$restaurant->opening_hour_end}}</td>
                   <td class="border px-2 py-2">{{$restaurant->address}}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
+                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('adminEditRestaurantInfo', ['id'=>$restaurant->id])}}"><i class="fa fa-edit"></a></i></button>
+                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"><a href="{{route('adminDeleteRestaurant', ['id'=>$restaurant->id])}}" onClick ="return confirm('Are you sure to delete this restaurant?')"><i class="fa fa-trash"></i></a></button>
                   </td>
                </tr>
                @endforeach

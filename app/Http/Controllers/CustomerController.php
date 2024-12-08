@@ -12,6 +12,22 @@ use App\Models\Feedback;
 
 class CustomerController extends Controller{
 
+    public function register(Request $request){
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'username' => 'required|string|max:255|unique:customers',
+            'phone' => 'required|string|max:15',
+            'email' => 'required|email|unique:customers',
+            'password' => 'required|string|min:8',
+            'firebase_uid' => 'required|string|unique:customers,firebase_uid',
+        ]);
+        $validatedData['password'] = bcrypt($validatedData['password']); 
+
+        $customers = Customer::create($validatedData);
+
+        return response()->json(['message' => 'Customer registered successfully!', 'customers' => $customers], 201);
+    }
+    
     public function getCustomerID(Request $request){
         $request->validate([
             'firebase_uid' => 'required|string',
@@ -195,6 +211,7 @@ class CustomerController extends Controller{
             'improvement' => 'nullable|string|max:50',
             'bugs' => 'nullable|string|max:50',
             'rating' => 'nullable|string|max:10',
+            'status' => 'Pending Review',
         ]);
     
         $customer = Customer::find($validated['customerID']);

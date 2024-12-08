@@ -12,7 +12,7 @@
             <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 ">
                <div class="flex items-center">
                   <div class="flex-shrink-0">
-                     <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900 block" id="customers-today">Loading...</span>
+                     <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900 block">{{$todayCustomerCount}}</span>
                      <h3 class="text-base font-normal text-gray-500 block">Registered Customer Today</h3><br>
                      <div class="font-bold text-base flex">
                         @if ($customerPercentageChange > 0)
@@ -51,49 +51,30 @@
                      <div class="font-bold text-red-500 text-base flex">
                         <canvas id="pieChart" style="width:100%; max-width: 200px"></canvas>
                            <script>
-                              document.addEventListener("DOMContentLoaded", function () {
-                                 fetch('http://127.0.0.1:8000/api/customersCalculation')
-                                    .then(response => response.json())
-                                    .then(data => {
-                                       const totalCustomersElement = document.getElementById('total-customers');
-                                       if (totalCustomersElement) {
-                                          totalCustomersElement.innerText = data.totalCustomerCount;
-                                             
-                                          var totalCustomerCount = parseInt(totalCustomersElement.textContent); // Ensure it's loaded and available
+                              var xValues = ["Customer", "Restaurant Owner"];
+                              var yValues = [{{$totalCustomerCount}}, {{$totalOwnerCount}}];
+                              var barColors = ["#ffe98a", "#b0e589"];
 
-                                          var xValues = ["Customer", "Restaurant Owner"];
-                                          var yValues = [totalCustomerCount, {{$totalOwnerCount}}];
-                                          var barColors = [
-                                             "#ffe98a",
-                                             "#b0e589"
-                                          ];
-
-                                          new Chart("pieChart", {
-                                             type: "pie",
-                                             data: {
-                                                labels: xValues,
-                                                datasets: [{
-                                                   backgroundColor: barColors,
-                                                   data: yValues
-                                                }]
-                                             },
-                                             options: {
-                                                legend: {
-                                                   position: 'right',
-                                                      labels: {
-                                                         fontSize: 10,
-                                                         padding: 20,
-                                                         boxWidth: 10,
-                                                         usePointStyle: true
-                                                      },
-                                                }  
-                                             }
-                                          });
-                                       } else {
-                                          console.error("Element 'total-customers' not found");
-                                       }
-                                    })
-                                    .catch(error => console.error('Error fetching customers:', error));
+                              new Chart("pieChart", {
+                                 type: "pie",
+                                 data: {
+                                    labels: xValues,
+                                    datasets: [{
+                                       backgroundColor: barColors,
+                                       data: yValues
+                                    }]
+                                 },
+                                 options: {
+                                    legend: {
+                                       position: 'right',
+                                          labels: {
+                                             fontSize: 10,
+                                             padding: 20,
+                                             boxWidth: 10,
+                                             usePointStyle: true
+                                          },
+                                    }  
+                                 }
                               });
                            </script>
                      </div>
@@ -104,55 +85,134 @@
 
          <div class="mt-4 w-full">
             <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8">
-               <h3 class="text-lg font-semibold text-gray-800">Statistics</h3><br>
+               <div class="flex justify-between">
+                  <h3 class="text-lg font-semibold text-gray-800">Statistics</h3><br> 
+                  <select name="year" id="yearSelector" class="form-select w-24 ml-4">
+                     <option value="2024">2024</option>
+                     <option value="2025">2025</option>
+                  </select>
+               </div>
                <canvas id="barChart" style="width:100%; max-width:900px; height: 300px"></canvas>
                   <script>
                      var xValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
-                     var yValues1 = [55, 49, 44, 24, 15, 55, 49, 44, 24, 15, 20, 30];
-                     var yValues2 = [45, 39, 34, 14, 25, 45, 39, 34, 14, 25, 15, 25];
+                     
+                     var monthlyCustomerCountCurrentYear = @json($monthlyCustomerCountCurrentYear);
+                     var monthlyCustomerCountNextYear = @json($monthlyCustomerCountNextYear);
+                     var monthlyOwnerCountCurrentYear = @json($monthlyOwnerCountCurrentYear);
+                     var monthlyOwnerCountNextYear = @json($monthlyOwnerCountNextYear);
 
-                     new Chart("barChart", {
-                        type: "bar",
-                           data: {
-                              labels: xValues,
-                              datasets: [{
-                                 label: "Customer", 
-                                 backgroundColor: "#ffe98a",
-                                 data: yValues1,
-                                 barPercentage: 0.4,
-                                 categoryPercentage: 0.5
-                              },
-                              {
-                                 label: "Restaurant Owner", 
-                                 backgroundColor: "#b0e589",
-                                 data: yValues2,
-                                 barPercentage: 0.4,
-                                 categoryPercentage: 0.5
-                              }]
-                           },
-                           options: {
-                              legend: {
-                                 display: true,
-                                 position: 'right',
-                                 labels: {
-                                    fontSize: 10,
-                                    padding: 20
-                                 }
-                              },
-                              scales: {
-                                 xAxes: [{
-                                    gridLines: {
-                                       display: false
-                                    }
-                                 }],
-                                 yAxes: [{
-                                    gridLines: {
-                                       display: true
-                                    }
+                     function updateChart(year) {
+                        var yValues1;
+                        var yValues2;
+                        if (year === "2024") {
+                           yValues1 = [
+                              monthlyCustomerCountCurrentYear['January'] ?? 0,
+                              monthlyCustomerCountCurrentYear['February'] ?? 0,
+                              monthlyCustomerCountCurrentYear['March'] ?? 0,
+                              monthlyCustomerCountCurrentYear['April'] ?? 0,
+                              monthlyCustomerCountCurrentYear['May'] ?? 0,
+                              monthlyCustomerCountCurrentYear['June'] ?? 0,
+                              monthlyCustomerCountCurrentYear['July'] ?? 0,
+                              monthlyCustomerCountCurrentYear['August'] ?? 0,
+                              monthlyCustomerCountCurrentYear['September'] ?? 0,
+                              monthlyCustomerCountCurrentYear['October'] ?? 0,
+                              monthlyCustomerCountCurrentYear['November'] ?? 0,
+                              monthlyCustomerCountCurrentYear['December'] ?? 0
+                           ];
+                           yValues2 = [
+                              monthlyOwnerCountCurrentYear['January'] ?? 0,
+                              monthlyOwnerCountCurrentYear['February'] ?? 0,
+                              monthlyOwnerCountCurrentYear['March'] ?? 0,
+                              monthlyOwnerCountCurrentYear['April'] ?? 0,
+                              monthlyOwnerCountCurrentYear['May'] ?? 0,
+                              monthlyOwnerCountCurrentYear['June'] ?? 0,
+                              monthlyOwnerCountCurrentYear['July'] ?? 0,
+                              monthlyOwnerCountCurrentYear['August'] ?? 0,
+                              monthlyOwnerCountCurrentYear['September'] ?? 0,
+                              monthlyOwnerCountCurrentYear['October'] ?? 0,
+                              monthlyOwnerCountCurrentYear['November'] ?? 0,
+                              monthlyOwnerCountCurrentYear['December'] ?? 0
+                           ];
+                        } else {
+                           yValues1 = [
+                              monthlyCustomerCountNextYear['January'] ?? 0,
+                              monthlyCustomerCountNextYear['February'] ?? 0,
+                              monthlyCustomerCountNextYear['March'] ?? 0,
+                              monthlyCustomerCountNextYear['April'] ?? 0,
+                              monthlyCustomerCountNextYear['May'] ?? 0,
+                              monthlyCustomerCountNextYear['June'] ?? 0,
+                              monthlyCustomerCountNextYear['July'] ?? 0,
+                              monthlyCustomerCountNextYear['August'] ?? 0,
+                              monthlyCustomerCountNextYear['September'] ?? 0,
+                              monthlyCustomerCountNextYear['October'] ?? 0,
+                              monthlyCustomerCountNextYear['November'] ?? 0,
+                              monthlyCustomerCountNextYear['December'] ?? 0
+                           ];
+                           yValues2 = [
+                              monthlyOwnerCountNextYear['January'] ?? 0,
+                              monthlyOwnerCountNextYear['February'] ?? 0,
+                              monthlyOwnerCountNextYear['March'] ?? 0,
+                              monthlyOwnerCountNextYear['April'] ?? 0,
+                              monthlyOwnerCountNextYear['May'] ?? 0,
+                              monthlyOwnerCountNextYear['June'] ?? 0,
+                              monthlyOwnerCountNextYear['July'] ?? 0,
+                              monthlyOwnerCountNextYear['August'] ?? 0,
+                              monthlyOwnerCountNextYear['September'] ?? 0,
+                              monthlyOwnerCountNextYear['October'] ?? 0,
+                              monthlyOwnerCountNextYear['November'] ?? 0,
+                              monthlyOwnerCountNextYear['December'] ?? 0
+                           ];
+                        }
+                       
+                        new Chart("barChart", {
+                           type: "bar",
+                              data: {
+                                 labels: xValues,
+                                 datasets: [{
+                                    label: "Customer", 
+                                    backgroundColor: "#ffe98a",
+                                    data: yValues1,
+                                    barPercentage: 0.4,
+                                    categoryPercentage: 0.5
+                                 },
+                                 {
+                                    label: "Restaurant Owner", 
+                                    backgroundColor: "#b0e589",
+                                    data: yValues2,
+                                    barPercentage: 0.4,
+                                    categoryPercentage: 0.5
                                  }]
+                              },
+                              options: {
+                                 legend: {
+                                    display: true,
+                                    position: 'right',
+                                    labels: {
+                                       fontSize: 10,
+                                       padding: 20
+                                    }
+                                 },
+                                 scales: {
+                                    xAxes: [{
+                                       gridLines: {
+                                          display: false
+                                       }
+                                    }],
+                                    yAxes: [{
+                                       gridLines: {
+                                          display: true
+                                       }
+                                    }]
+                                 }
                               }
-                           }
+                        });
+                     }
+
+                     document.getElementById("yearSelector").addEventListener("change", function() {
+                        updateChart(this.value);
                      });
+
+                     updateChart("2024");
                   </script>
             </div>
          </div>

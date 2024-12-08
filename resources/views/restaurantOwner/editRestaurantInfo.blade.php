@@ -22,6 +22,10 @@
                     <form action="{{ route('updateRestaurantInfo') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @foreach($restaurants as $restaurant)
+                        @php
+                            $selectedOccasion = json_decode($restaurant->occasion, true) ?? [];
+                            $selectedRequirement = json_decode($restaurant->requirement, true) ?? [];
+                        @endphp
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="col-span-1">
                                 <div class="space-y-4">
@@ -48,6 +52,19 @@
                                     <div>
                                         <label for="address" class="block text-lg font-medium text-gray-700">Address</label>
                                         <textarea type="text" name="address" id="address" rows="3" class="mt-1 pl-2 block w-full rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue">{{$restaurant->address}}</textarea>
+                                    </div>
+
+                                    <div>
+                                        <label for="offday" class="block text-lg font-medium text-gray-700">Day Closed</label>
+                                        <select name="offday" id="offday" class="mt-1 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
+                                            <option value="Monday"  {{ $restaurant->offday == 'Monday' ? 'selected' : '' }}>Monday</option>
+                                            <option value="Tuesday" {{ $restaurant->offday == 'Tuesday' ? 'selected' : '' }}>Tuesday</option>
+                                            <option value="Wednesday" {{ $restaurant->offday == 'Wednesday' ? 'selected' : '' }}>Wednesday</option>
+                                            <option value="Thursday" {{ $restaurant->offday == 'Thursday' ? 'selected' : '' }}>Thursday</option>
+                                            <option value="Friday" {{ $restaurant->offday == 'Friday' ? 'selected' : '' }}>Friday</option>
+                                            <option value="Saturday" {{ $restaurant->offday == 'Saturday' ? 'selected' : '' }}>Saturday</option>
+                                            <option value="Sunday" {{ $restaurant->offday == 'Sunday' ? 'selected' : '' }}>Sunday</option>
+                                        </select>
                                     </div>
 
                                     <div>
@@ -81,14 +98,63 @@
                                     </div>
 
                                     <div>
-                                        <label for="website_link" class="block text-lg font-medium text-gray-700">Website/Social Media Page</label>
-                                        <input type="url" name="website_link" id="website_link" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->website_link}}">
+                                        <label for="ambiance" class="block text-lg font-medium text-gray-700">Ambiance</label>
+                                        <select name="ambiance" id="ambiance" class="mt-1 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
+                                            <option value="1" {{ $restaurant->ambiance == 'Quiet/Elegant' ? 'selected' : '' }}>Quiet/Elegant</option>
+                                            <option value="2" {{ $restaurant->ambiance == 'Casual/Relax' ? 'selected' : '' }}>Casual/Relax</option>
+                                            <option value="3" {{ $restaurant->ambiance == 'Lively/Energetic' ? 'selected' : '' }}>Lively/Energetic</option>
+                                            <option value="4" {{ $restaurant->ambiance == 'Romantic' ? 'selected' : '' }}>Romantic</option>
+                                            <option value="5" {{ $restaurant->ambiance == 'Trendy' ? 'selected' : '' }}>Trendy</option>
+                                        </select>
                                     </div>
+
                                 </div>
                             </div>
 
                             <div class="col-span-1">
                                 <div class="space-y-4">
+                                    
+                                    <div>
+                                        <label for="occasion" class="block text-lg font-medium text-gray-700">Occasion</label><br> 
+                                        <input type="checkbox" id="occasion1" name="occasion[]" value="Business Meeting" 
+                                        {{ in_array('Business Meeting', $selectedOccasion) ? 'checked' : '' }}> Business Meeting <br>
+                                        <input type="checkbox" id="occasion2" name="occasion[]" value="Casual Dining" 
+                                        {{ in_array('Casual Dining', $selectedOccasion) ? 'checked' : '' }}> Casual Dining <br>
+                                        <input type="checkbox" id="occasion3" name="occasion[]" value="Gathering" 
+                                        {{ in_array('Gathering', $selectedOccasion) ? 'checked' : '' }}> Gathering <br>
+                                        <input type="checkbox" id="occasion4" name="occasion[]" value="Date Night" 
+                                        {{ in_array('Date Night', $selectedOccasion) ? 'checked' : '' }}> Date Night <br>
+                                        <input type="checkbox" id="occasion5" name="occasion[]" value="Celebration/Party" 
+                                        {{ in_array('Celebration/Party', $selectedOccasion) ? 'checked' : '' }}> Celebration/Party <br>
+                                    </div>
+
+                                    <div>
+                                        <label for="requirement" class="block text-lg font-medium text-gray-700">Special Requirement</label><br> 
+                                        <input type="checkbox" id="requirement1" name="requirement[]" value="Outdoor Seating" 
+                                        {{ in_array('Outdoor Seating', $selectedRequirement) ? 'checked' : '' }}> Outdoor Seating <br>
+                                        <input type="checkbox" id="requirement2" name="requirement[]" value="Air-Conditioning" 
+                                        {{ in_array('Air-Conditioning', $selectedRequirement) ? 'checked' : '' }}> Air-Conditioning <br>
+                                        <input type="checkbox" id="requirement3" name="requirement[]" value="Pet-Friendly" 
+                                        {{ in_array('Pet-Friendly', $selectedRequirement) ? 'checked' : '' }}> Pet-Friendly <br>
+                                        <input type="checkbox" id="requirement4" name="requirement[]" value="Outside Food Allowed" 
+                                        {{ in_array('Outside Food Allowed', $selectedRequirement) ? 'checked' : '' }}> Outside Food Allowed <br>
+                                        <input type="checkbox" id="requirement5" name="requirement[]" value="Wheelchair Accessible" 
+                                        {{ in_array('Wheelchair Accessible', $selectedRequirement) ? 'checked' : '' }}> Wheelchair Accessible <br>
+                                        <input type="checkbox" id="requirement6" name="requirement[]" value="Free WiFi" 
+                                        {{ in_array('Free WiFi', $selectedRequirement) ? 'checked' : '' }}> Free WiFi <br>
+                                        <input type="checkbox" id="requirement7" name="requirement[]" value="Private Room" 
+                                        {{ in_array('Private Room', $selectedRequirement) ? 'checked' : '' }}> Private Room <br>
+                                        <input type="checkbox" id="requirement8" name="requirement[]" value="Smoking Area" 
+                                        {{ in_array('Smoking Area', $selectedRequirement) ? 'checked' : '' }}> Smoking Area <br>
+                                        <input type="checkbox" id="requirement9" name="requirement[]" value="Live Entertainment" 
+                                        {{ in_array('Live Entertainment', $selectedRequirement) ? 'checked' : '' }}> Live Entertainment <br>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="website_link" class="block text-lg font-medium text-gray-700">Website/Social Media Page</label>
+                                        <input type="url" name="website_link" id="website_link" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->website_link}}">
+                                    </div>
+
                                     <label class="block text-lg font-medium text-gray-700">Images</label>
                                     <div class="mt-1 flex justify-center px-6 pt-6 pb-6 border-2 border-darkBlue border-dashed rounded-md">
                                         <div class="text-center">

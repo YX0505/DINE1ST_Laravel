@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('improvement')->nullable();
             $table->string('bugs')->nullable();
             $table->string('rating')->nullable();
+            $table->enum('status', ['Pending Review', 'In Progress', 'Resolved'])->default('Pending Review');
         });
     }
 

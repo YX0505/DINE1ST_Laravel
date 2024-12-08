@@ -27,6 +27,7 @@ class RegisterRoleController extends Controller
             'phone' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email',
             'password' => 'required|string|min:8|confirmed',
+            'password_confirmation' => 'required|string|min:8',
             'role' => 'required|in:admin,restaurantOwner',
         ]);
 
@@ -51,7 +52,12 @@ class RegisterRoleController extends Controller
         $user->phone = $validated['phone'];
         $user->email = $validated['email'];
         $user->password = Hash::make($validated['password']);
+        $user->password_confirmation = Hash::make($validated['password_confirmation']);
         $user->save();
+
+        if ($validated['password'] !== $validated['password_confirmation']) {
+            return back()->withErrors(['password' => 'Passwords do not match']);
+        }
 
         // After registration, log the user in and redirect them
         auth()->login($user);

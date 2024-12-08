@@ -27,6 +27,16 @@ class restaurantOwnerController extends Controller{
             return redirect()->route('restaurantInfo')->with('addError', 'You can only add one restaurant.');
         }
         
+        $r->validate([
+            'occasion' => 'array',
+            'occasion.*' => 'string',
+        ]); 
+
+        $r->validate([
+            'requirement' => 'array',
+            'requirement.*' => 'string',
+        ]); 
+
         $image = $r->file('image');                                                                                                                    
         $image->move('restaurantImages', $image->getClientOriginalName());           
         $imageName = $image->getClientOriginalName(); 
@@ -37,9 +47,13 @@ class restaurantOwnerController extends Controller{
             'description'=>$r->description,
             'phone'=>$r->phone,
             'address'=>$r->address,
+            'offday'=>$r->offday,
             'opening_hour_start'=>$r->opening_hour_start,
             'opening_hour_end'=>$r->opening_hour_end,  
             'cuisine'=>$r->cuisine,
+            'ambiance'=>$r->ambiance,
+            'occasion'=>$r->input('occasion') ? json_encode($r->input('occasion')) : null,
+            'requirement'=>$r->input('requirement') ? json_encode($r->input('requirement')) : null,
             'website_link'=>$r->website_link,
             'image'=>$imageName,
         ]);
@@ -66,6 +80,16 @@ class restaurantOwnerController extends Controller{
             return redirect()->route('restaurantInfo')->with('error', 'Restaurant not found.');
         }
     
+        $r->validate([
+            'occasion' => 'array',
+            'occasion.*' => 'string',
+        ]); 
+
+        $r->validate([
+            'requirement' => 'array',
+            'requirement.*' => 'string',
+        ]); 
+
         if ($r->hasFile('image')) {
             $image = $r->file('image');
             $image->move('restaurantImages', $image->getClientOriginalName());
@@ -77,9 +101,13 @@ class restaurantOwnerController extends Controller{
         $restaurants->description = $r->description;
         $restaurants->phone = $r->phone;
         $restaurants->address = $r->address;
+        $restaurants->offday = $r->offday;
         $restaurants->opening_hour_start = $r->opening_hour_start;
         $restaurants->opening_hour_end = $r->opening_hour_end;
         $restaurants->cuisine = $r->cuisine;
+        $restaurants->ambiance = $r->ambiance;
+        $restaurants->occasion = $r->input('occasion') ? json_encode($r->input('occasion')) : null;
+        $restaurants->requirement = $r->input('requirement') ? json_encode($r->input('requirement')) : null;
         $restaurants->website_link = $r->website_link;
         $restaurants->save();
     

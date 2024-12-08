@@ -66,6 +66,11 @@
                                     </div>
 
                                     <div>
+                                        <label for="offday" class="block text-lg font-medium text-gray-700">Offday</label>
+                                        <input type="text" name="offday" id="offday" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->offday}}">
+                                    </div>
+
+                                    <div>
                                         <label for="opening_hour" class="block text-lg font-medium text-gray-700">Opening Hour</label>
                                         <div class="mt-1 flex gap-4">
                                             <input type="time" name="opening_hour_start" id="opening_hour_start" class="block w-50 h-10 pl-2 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{ $restaurant->opening_hour_start }}">
@@ -75,35 +80,36 @@
                                     </div>
 
                                     <div>
-                                        <label for="cuisine" class="block text-lg font-medium text-gray-700">Cuisine Type</label>
-                                        <select name="cuisine" id="cuisine" class="mt-1 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue">
-                                            <option value="" disabled selected hidden>Select a cuisine</option>
-                                            <option value="African" {{ $restaurant->cuisine == 'African' ? 'selected' : '' }}>African</option>
-                                            <option value="Arab" {{ $restaurant->cuisine == 'Arab' ? 'selected' : '' }}>Arab</option>
-                                            <option value="Chinese" {{ $restaurant->cuisine == 'Chinese' ? 'selected' : '' }}>Chinese</option>
-                                            <option value="French" {{ $restaurant->cuisine == 'French' ? 'selected' : '' }}>French</option>
-                                            <option value="Filipino" {{ $restaurant->cuisine == 'Filipino' ? 'selected' : '' }}>Filipino</option>
-                                            <option value="Greek" {{ $restaurant->cuisine == 'Greek' ? 'selected' : '' }}>Greek</option>
-                                            <option value="Indian" {{ $restaurant->cuisine == 'Indian' ? 'selected' : '' }}>Indian</option>
-                                            <option value="Italian" {{ $restaurant->cuisine == 'Italian' ? 'selected' : '' }}>Italian</option>
-                                            <option value="Japanese" {{ $restaurant->cuisine == 'Japanese' ? 'selected' : '' }}>Japanese</option>
-                                            <option value="Korean" {{ $restaurant->cuisine == 'Korean' ? 'selected' : '' }}>Korean</option>
-                                            <option value="Mexican" {{ $restaurant->cuisine == 'Mexican' ? 'selected' : '' }}>Mexican</option>
-                                            <option value="Spanish" {{ $restaurant->cuisine == 'Spanish' ? 'selected' : '' }}>Spanish</option>
-                                            <option value="Thai" {{ $restaurant->cuisine == 'Thai' ? 'selected' : '' }}>Thai</option>
-                                            <option value="Vietnamese" {{ $restaurant->cuisine == 'Vietnamese' ? 'selected' : '' }}>Vietnamese</option>
-                                        </select>
+                                        <label for="cuisine" class="block text-lg font-medium text-gray-700">Cuisine</label>
+                                        <input type="text" name="cuisine" id="cuisine" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->cuisine}}">
+                                    </div>
+
+                                    <div>
+                                        <label for="ambiance" class="block text-lg font-medium text-gray-700">Ambiance</label>
+                                        <input type="text" name="ambiance" id="ambiance" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->ambiance}}">
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-span-1">
+                                <div class="space-y-4">
+
+                                    <div>
+                                        <label for="occasion" class="block text-lg font-medium text-gray-700">Occasion</label>
+                                        <input type="text" name="occasion" id="occasion" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->occasion}}">
+                                    </div>
+
+                                    <div>
+                                        <label for="requirement" class="block text-lg font-medium text-gray-700">Requirement</label>
+                                        <input type="text" name="requirement" id="requirement" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->requirement}}">
                                     </div>
 
                                     <div>
                                         <label for="website_link" class="block text-lg font-medium text-gray-700">Website/Social Media Page</label>
                                         <input type="url" name="website_link" id="website_link" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$restaurant->website_link}}">
                                     </div>
-                                </div>
-                            </div>
 
-                            <div class="col-span-1">
-                                <div class="space-y-4">
                                     <label class="block text-lg font-medium text-gray-700">Images</label>
                                     <div class="mt-1 flex justify-center px-6 pt-6 pb-6 border-2 border-darkBlue border-dashed rounded-md">
                                         <div class="text-center">

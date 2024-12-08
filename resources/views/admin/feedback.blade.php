@@ -83,15 +83,46 @@
                   <td class="border px-2 py-2">{{ $feedback->bugs }}</td>
                   <td class="border px-2 py-2">{{ $feedback->customerID }}</td>
                   <td class="border px-2 py-2">{{ $feedback->created_at }}</td>
-                  <td class="border px-2 py-2">In Progress</td>
+                  <td class="border px-2 py-2">{{ $feedback->status }}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
+                     <button
+                        class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded check-btn" data-id="{{ $feedback->id }}" data-status="In Progress">
+                        Check
+                     </button>
+                     <button
+                        class="ml-4 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded solve-btn"  data-id="{{ $feedback->id }}"
+                        data-status="Resolved">
+                        Solve
+                     </button>
                   </td>
                </tr>
             @endforeach
             </tbody>
          </table>
+      </div>
+      <script>
+         document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function () {
+                  const feedbackId = this.getAttribute('data-id');
+                  const newStatus = this.getAttribute('data-status');
+
+                  fetch('/admin/feedback/update', {
+                     method: 'POST',
+                     headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                     },
+                     body: JSON.stringify({ id: feedbackId, status: newStatus })
+                  })
+                  .then(response => response.json())
+                  .then(data => {
+                     if (data.success) {
+                        location.reload();
+                     }
+                  });
+            });
+         });
+      </script>
    </div>
 </div>
 

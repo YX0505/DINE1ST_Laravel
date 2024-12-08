@@ -15,9 +15,13 @@ class Restaurant extends Model
         'description',
         'phone',
         'address',
+        'offday',
         'opening_hour_start',
         'opening_hour_end',
         'cuisine',
+        'ambiance',
+        'occasion',
+        'requirement',
         'website_link',
         'image',
     ];

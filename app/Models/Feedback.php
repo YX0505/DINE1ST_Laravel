@@ -14,6 +14,7 @@ class Feedback extends Model
         'improvement',
         'bugs',
         'rating',
+        'status'
     ];
 
     public function feedback(){

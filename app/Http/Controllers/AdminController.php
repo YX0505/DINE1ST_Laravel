@@ -11,27 +11,6 @@ use Carbon\Carbon;
 
 class AdminController extends Controller{
 
-    public function register(Request $request){
-        $validatedData = $request->validate([
-            'name' => 'required|string|max:255',
-            'username' => 'required|string|max:255|unique:customers',
-            'phone' => 'required|string|max:15',
-            'email' => 'required|email|unique:customers',
-            'password' => 'required|string|min:8',
-            'firebase_uid' => 'required|string|unique:customers,firebase_uid',
-        ]);
-        $validatedData['password'] = bcrypt($validatedData['password']); 
-
-        $customers = Customer::create($validatedData);
-
-        return response()->json(['message' => 'Customer registered successfully!', 'customers' => $customers], 201);
-    }
-    
-    public function index(){
-        $customers = Customer::all();
-        return response()->json($customers);
-    }
-
     public function customersIndex(){
         $customers = Customer::all();
         return view('admin.customer', ['customers' => $customers]);
@@ -46,10 +25,30 @@ class AdminController extends Controller{
 
         $totalCustomerCount = Customer::count();
 
+        $currentYear = Carbon::now()->year;
+        $monthlyCustomerCountCurrentYear = [];
+            for ($month = 1; $month <= 12; $month++) {
+                $monthlyCustomerCountCurrentYear[Carbon::createFromDate($currentYear, $month)
+                    ->format('F')] = Customer::whereYear('created_at', $currentYear)
+                                                    ->whereMonth('created_at', $month)
+                                                    ->count();
+            }
+
+            $monthlyCustomerCountNextYear = [];
+            $nextYear = $currentYear + 1;
+            for ($month = 1; $month <= 12; $month++) {
+                $monthlyCustomerCountNextYear[Carbon::createFromDate($nextYear, $month)
+                    ->format('F')] = Customer::whereYear('created_at', $nextYear)
+                                                    ->whereMonth('created_at', $month)
+                                                    ->count();
+            }
+
         return [
             'todayCustomerCount' => $todayCustomerCount,
             'yesterdayCustomerCount' => $yesterdayCustomerCount,
-            'totalCustomerCount' => $totalCustomerCount
+            'totalCustomerCount' => $totalCustomerCount,
+            'monthlyCustomerCountCurrentYear' => $monthlyCustomerCountCurrentYear,
+            'monthlyCustomerCountNextYear' => $monthlyCustomerCountNextYear
         ];
     }
 
@@ -58,10 +57,30 @@ class AdminController extends Controller{
         $yesterdayOwnerCount = RestaurantOwner::whereDate('created_at', Carbon::yesterday())->count();
         $totalOwnerCount = RestaurantOwner::count();
 
+        $currentYear = Carbon::now()->year;
+        $monthlyOwnerCountCurrentYear = [];
+            for ($month = 1; $month <= 12; $month++) {
+                $monthlyOwnerCountCurrentYear[Carbon::createFromDate($currentYear, $month)
+                    ->format('F')] = RestaurantOwner::whereYear('created_at', $currentYear)
+                                                    ->whereMonth('created_at', $month)
+                                                    ->count();
+            }
+
+            $monthlyOwnerCountNextYear = [];
+            $nextYear = $currentYear + 1;
+            for ($month = 1; $month <= 12; $month++) {
+                $monthlyOwnerCountNextYear[Carbon::createFromDate($nextYear, $month)
+                    ->format('F')] = RestaurantOwner::whereYear('created_at', $nextYear)
+                                                    ->whereMonth('created_at', $month)
+                                                    ->count();
+            }
+
         return [
             'todayOwnerCount' => $todayOwnerCount,
             'yesterdayOwnerCount' => $yesterdayOwnerCount,
-            'totalOwnerCount' => $totalOwnerCount
+            'totalOwnerCount' => $totalOwnerCount,
+            'monthlyOwnerCountCurrentYear' => $monthlyOwnerCountCurrentYear,
+            'monthlyOwnerCountNextYear' => $monthlyOwnerCountNextYear
         ];
     }
     
@@ -70,11 +89,15 @@ class AdminController extends Controller{
         $todayOwnerCount = $ownersData['todayOwnerCount'];
         $yesterdayOwnerCount = $ownersData['yesterdayOwnerCount'];
         $totalOwnerCount = $ownersData['totalOwnerCount'];
+        $monthlyOwnerCountCurrentYear = $ownersData['monthlyOwnerCountCurrentYear'];
+        $monthlyOwnerCountNextYear = $ownersData['monthlyOwnerCountNextYear'];
 
         $customersData = $this->customersCalculation();
         $todayCustomerCount = $customersData['todayCustomerCount'];
         $yesterdayCustomerCount = $customersData['yesterdayCustomerCount'];
         $totalCustomerCount = $customersData['totalCustomerCount'];
+        $monthlyCustomerCountCurrentYear = $customersData['monthlyCustomerCountCurrentYear'];
+        $monthlyCustomerCountNextYear = $customersData['monthlyCustomerCountNextYear'];
 
         if ($yesterdayOwnerCount > 0) {
             $ownerPercentageChange = (($todayOwnerCount - $yesterdayOwnerCount) / $yesterdayOwnerCount) * 100;
@@ -88,7 +111,8 @@ class AdminController extends Controller{
             $customerPercentageChange = $todayCustomerCount > 0 ? 100 : 0;
         }
 
-        return view('admin.adminDashboard', compact('todayOwnerCount', 'yesterdayOwnerCount', 'ownerPercentageChange', 'totalOwnerCount', 'todayCustomerCount', 'yesterdayCustomerCount', 'customerPercentageChange', 'totalCustomerCount'));
+        return view('admin.adminDashboard', compact('todayOwnerCount', 'yesterdayOwnerCount', 'ownerPercentageChange', 'totalOwnerCount', 'monthlyOwnerCountCurrentYear', 'monthlyOwnerCountNextYear', 
+        'todayCustomerCount', 'yesterdayCustomerCount', 'customerPercentageChange', 'totalCustomerCount', 'monthlyCustomerCountCurrentYear', 'monthlyCustomerCountNextYear'));
     }
 
     public function restaurantOwnerIndex(){
@@ -129,8 +153,116 @@ class AdminController extends Controller{
         return redirect()->route('customer')->with('editSuccess', 'Customer Info edited successfully!');
     }
 
+    public function deleteCustomer($id){
+        $customers = Customer::find($id);
+        $customers->delete();
+
+        return redirect()->route('customer')->with('deleteSuccess', 'Customer deleted successfully!');
+    }
+
+    public function searchOwner(Request $request){
+        $search = $request->input('query');
+        $restaurantOwners = RestaurantOwner::where('name', 'LIKE', "%{$search}%")->get();
+        return view ('admin.restaurantOwner')->with('restaurantOwners', $restaurantOwners);
+    }
+
+    public function editOwnerInfo($id) {
+        $restaurantOwners = RestaurantOwner::all()->where('id',$id);
+        return view('admin.editOwnerInfo')->with('restaurantOwners', $restaurantOwners);
+    }
+    
+    public function updateOwnerInfo() {
+        $r = request();
+        $restaurantOwners = RestaurantOwner::find($r->id);
+
+        if (!$restaurantOwners) {
+            return redirect()->route('admin.restaurantOwner')->with('error', 'Restaurant Owner not found.');
+        }
+    
+        $restaurantOwners->name = $r->name;
+        $restaurantOwners->phone = $r->phone;
+        $restaurantOwners->email = $r->email;
+        $restaurantOwners->save();
+    
+        return redirect()->route('restaurantOwner')->with('editSuccess', 'Restaurant Owner Info edited successfully!');
+    }
+
+    public function deleteOwner($id){
+        $restaurantOwners = RestaurantOwner::find($id);
+        $restaurantOwners->delete();
+
+        return redirect()->route('restaurantOwner')->with('deleteSuccess', 'Restaurant Owner deleted successfully!');
+    }
+
+    public function searchRestaurant(Request $request){
+        $search = $request->input('query');
+        $restaurants = Restaurant::where('name', 'LIKE', "%{$search}%")->get();
+        return view ('admin.restaurant')->with('restaurants', $restaurants);
+    }
+
+    public function editRestaurantInfo($id) {
+        $restaurants = Restaurant::all()->where('id',$id);
+        return view('admin.editRestaurantInfo')->with('restaurants', $restaurants);
+    }
+    
+    public function updateRestaurantInfo() {
+        $r = request();
+        $restaurants = Restaurant::find($r->id);
+
+        if (!$restaurants) {
+            return redirect()->route('admin.restaurant')->with('error', 'Restaurant not found.');
+        }
+    
+        $r->validate([
+            'occasion' => 'array',
+            'occasion.*' => 'string',
+        ]); 
+
+        $r->validate([
+            'requirement' => 'array',
+            'requirement.*' => 'string',
+        ]); 
+
+        if ($r->hasFile('image')) {
+            $image = $r->file('image');
+            $image->move('restaurantImages', $image->getClientOriginalName());
+            $imageName = $image->getClientOriginalName();
+            $restaurants->image = $imageName;
+        }
+    
+        $restaurants->name = $r->name;
+        $restaurants->description = $r->description;
+        $restaurants->phone = $r->phone;
+        $restaurants->address = $r->address;
+        $restaurants->offday = $r->offday;
+        $restaurants->opening_hour_start = $r->opening_hour_start;
+        $restaurants->opening_hour_end = $r->opening_hour_end;
+        $restaurants->cuisine = $r->cuisine;
+        $restaurants->ambiance = $r->ambiance;
+        $restaurants->occasion = $r->input('occasion') ? json_encode($r->input('occasion')) : null;
+        $restaurants->requirement = $r->input('requirement') ? json_encode($r->input('requirement')) : null;
+        $restaurants->website_link = $r->website_link;
+        $restaurants->save();
+    
+        return redirect()->route('restaurant')->with('editSuccess', 'Restaurant Info edited successfully!');
+    }
+
+    public function deleteRestaurant($id){
+        $restaurants = Restaurant::find($id);
+        $restaurants->delete();
+
+        return redirect()->route('restaurant')->with('deleteSuccess', 'Restaurant deleted successfully!');
+    }
     public function showFeedback(){
         $feedbacks = Feedback::all();
         return view('admin.feedback', ['feedbacks' => $feedbacks]);
+    }
+
+    public function updateStatus(Request $request){
+        $feedback = Feedback::find($request->id);
+        $feedback->status = $request->status;
+        $feedback->save();
+
+        return response()->json(['success' => true, 'message' => 'Status updated successfully.']);
     }
 }

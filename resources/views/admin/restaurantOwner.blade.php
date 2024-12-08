@@ -58,9 +58,22 @@
       </div>
 
       <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
-         <div class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0 mb-4 justify-end">
-            <input type="text" id="keyword-input" placeholder="Search" class="w-full md:w-1/3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-         </div>
+         <form class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0 mb-4 justify-end" method="GET" action="{{route('searchOwner')}}">
+            <input type="text" id="keyword-input" name="query" placeholder="Search" class="w-full md:w-1/3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+         </form>
+
+         @if(session('editSuccess'))
+            <div class="alert alert-success">
+                  {{ session('editSuccess') }}
+            </div>
+         @endif
+
+         @if(session('deleteSuccess'))
+            <div class="alert alert-success">
+                  {{ session('deleteSuccess') }}
+            </div>
+         @endif
+
          <table class="min-w-full divide-y divide-gray-200l">
             <thead class="bg-indigo-100">
                <tr>
@@ -69,8 +82,6 @@
                   <th class="border px-2 py-2 text-left">Phone Number</th>
                   <th class="border px-2 py-2 text-left">Email</th>
                   <th class="border px-2 py-2 text-left">Registered On</th>
-                  <th class="border px-2 py-2 text-left">Status</th>
-                  <th class="border px-2 py-2 text-left">Last Login</th>
                   <th class="border px-2 py-2 text-left">Action</th>
                </tr>
             </thead>
@@ -82,11 +93,9 @@
                   <td class="border px-2 py-2">{{$restaurantOwner->phone}}</td>
                   <td class="border px-2 py-2">{{$restaurantOwner->email}}</td>
                   <td class="border px-2 py-2">{{$restaurantOwner->created_at}}</td>
-                  <td class="border px-2 py-2">Active</td>
-                  <td class="border px-2 py-2">{{$restaurantOwner->updated_at}}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
+                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('editOwnerInfo', ['id'=>$restaurantOwner->id])}}"><i class="fa fa-edit"></i></a></button>
+                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"><a href="{{route('deleteOwner', ['id'=>$restaurantOwner->id])}}" onClick ="return confirm('Are you sure to delete this restaurant owner?')"><i class="fa fa-trash"></i></a></button>
                   </td>
                </tr>
                @endforeach
