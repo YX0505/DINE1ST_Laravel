@@ -24,6 +24,7 @@
                     <option value="Italian">Italian</option>
                     <option value="Japanese">Japanese</option>
                     <option value="Korean">Korean</option>
+                     <option value="Malay">Malay</option>
                     <option value="Mexican">Mexican</option>
                     <option value="Spanish">Spanish</option>
                     <option value="Thai">Thai</option>

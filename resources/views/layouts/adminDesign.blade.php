@@ -27,12 +27,14 @@
             }
         }
 
-        fetch('http://127.0.0.1:8000/api/customers-today')
+        fetch('http://127.0.0.1:8000/api/customersCalculation')
         .then(response => response.json())
         .then(data => {
-            document.getElementById('customers-today').innerText = data.total_customers_today;
+            document.getElementById('customers-today').innerText = data.todayCustomerCount;
+            document.getElementById('total-customers').innerText = data.totalCustomerCount;
         })
         .catch(error => console.error('Error fetching customers:', error));
+        
     </script>
 
 </head>

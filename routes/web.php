@@ -42,6 +42,18 @@ Route::group(['middleware' => 'auth:admin'], function () {
         [App\Http\Controllers\AdminController::class, 'customersIndex'])
         ->name('customer');
 
+    Route::get('/admin/searchCustomer',
+        [App\Http\Controllers\AdminController::class, 'searchCustomer'])
+        ->name('searchCustomer');
+
+    Route::get('/admin/editCustomerInfo/{id}',
+        [App\Http\Controllers\AdminController::class,'editCustomerInfo'])
+        ->name('editCustomerInfo');
+
+    Route::post('/admin/editCustomerInfo',
+        [App\Http\Controllers\AdminController::class,'updateCustomerInfo'])
+        ->name('updateCustomerInfo');
+
     Route::get('/admin/restaurant', 
         [App\Http\Controllers\AdminController::class, 'restaurantIndex'])
         ->name('restaurant');

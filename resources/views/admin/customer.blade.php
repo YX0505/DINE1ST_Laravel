@@ -11,8 +11,8 @@
       <div class="bg-white p-4 mb-4 rounded-lg shadow-sm">
          <form id="filterForm" class="grid grid-cols-3 md:grid-cols-3 gap-4">
             <div>
-               <label for="start_date" class="block text-sm font-medium text-gray-700">Registration Date</label>
-               <input type="date" name="start_date" id="start_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+               <label for="register_date" class="block text-sm font-medium text-gray-700">Registration Date</label>
+               <input type="date" name="register_date" id="register_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
             </div>
             <div>
                <label for="status" class="block text-sm font-medium text-gray-700">Status</label>
@@ -58,9 +58,10 @@
       </div>
 
       <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
-         <div class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0 mb-4 justify-end">
-            <input type="text" id="keyword-input" placeholder="Search" class="w-full md:w-1/3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-         </div>
+         <form class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0 mb-4 justify-end" method="GET" action="{{route('searchCustomer')}}">
+            <input type="text" id="keyword-input" name="query" placeholder="Search" class="w-full md:w-1/3 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+         </form>
+
          <table class="min-w-full divide-y divide-gray-200l">
             <thead class="bg-indigo-100">
                <tr>
@@ -70,8 +71,6 @@
                   <th class="border px-2 py-2 text-left">Phone Number</th>
                   <th class="border px-2 py-2 text-left">Email</th>
                   <th class="border px-2 py-2 text-left">Registered On</th>
-                  <th class="border px-2 py-2 text-left">Status</th>
-                  <th class="border px-2 py-2 text-left">Last Login</th>
                   <th class="border px-2 py-2 text-left">Action</th>
                </tr>
             </thead>
@@ -84,11 +83,9 @@
                   <td class="border px-2 py-2 text-left">{{ $customer->phone }}</td>
                   <td class="border px-2 py-2 text-left">{{ $customer->email }}</td>
                   <td class="border px-2 py-2 text-left">{{ $customer->created_at }}</td>
-                  <td class="border px-2 py-2 text-left">Active</td>
-                  <td class="border px-2 py-2 text-left">{{ $customer->updated_at }}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-2 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-2 rounded">Delete</button>
+                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('editCustomerInfo', ['id'=>$customer->id])}}">Edit</a></button>
+                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
                   </td>
                </tr>
                @endforeach

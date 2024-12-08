@@ -72,6 +72,7 @@
                                             <option value="Italian" {{ $restaurant->cuisine == 'Italian' ? 'selected' : '' }}>Italian</option>
                                             <option value="Japanese" {{ $restaurant->cuisine == 'Japanese' ? 'selected' : '' }}>Japanese</option>
                                             <option value="Korean" {{ $restaurant->cuisine == 'Korean' ? 'selected' : '' }}>Korean</option>
+                                            <option value="Malay" {{ $restaurant->cuisine == 'Malay' ? 'selected' : '' }}>Malay</option>
                                             <option value="Mexican" {{ $restaurant->cuisine == 'Mexican' ? 'selected' : '' }}>Mexican</option>
                                             <option value="Spanish" {{ $restaurant->cuisine == 'Spanish' ? 'selected' : '' }}>Spanish</option>
                                             <option value="Thai" {{ $restaurant->cuisine == 'Thai' ? 'selected' : '' }}>Thai</option>

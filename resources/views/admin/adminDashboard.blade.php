@@ -14,8 +14,14 @@
                   <div class="flex-shrink-0">
                      <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900 block" id="customers-today">Loading...</span>
                      <h3 class="text-base font-normal text-gray-500 block">Registered Customer Today</h3><br>
-                     <div class="font-bold text-green-500 text-base flex">
-                        <span>14.6% <i class='fas fa-arrow-down'></i></span>
+                     <div class="font-bold text-base flex">
+                        @if ($customerPercentageChange > 0)
+                           <span style="color: green;"><i class='fas fa-arrow-up'></i> {{number_format($customerPercentageChange, 2)}}%</span>
+                        @elseif ($customerPercentageChange < 0)
+                           <span style="color: red;"><i class='fas fa-arrow-down'></i> {{number_format(abs($customerPercentageChange), 2)}}%</span>
+                        @else
+                           <span>No change</span>
+                        @endif
                      </div>
                   </div>
                </div>
@@ -23,13 +29,13 @@
             <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 ">
                <div class="flex items-center">
                   <div class="flex-shrink-0">
-                     <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900">{{$todayCount}}</span>
+                     <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900">{{$todayOwnerCount}}</span>
                      <h3 class="text-base font-normal text-gray-500">Registered Restaurant Owner Today</h3><br>
                      <div class="font-bold text-base flex">
-                        @if ($percentageChange > 0)
-                           <span style="color: green;"><i class='fas fa-arrow-up'></i> {{number_format($percentageChange, 2)}}%</span>
-                        @elseif ($percentageChange < 0)
-                           <span style="color: red;"><i class='fas fa-arrow-down'></i> {{number_format(abs($percentageChange), 2)}}%</span>
+                        @if ($ownerPercentageChange > 0)
+                           <span style="color: green;"><i class='fas fa-arrow-up'></i> {{number_format($ownerPercentageChange, 2)}}%</span>
+                        @elseif ($ownerPercentageChange < 0)
+                           <span style="color: red;"><i class='fas fa-arrow-down'></i> {{number_format(abs($ownerPercentageChange), 2)}}%</span>
                         @else
                            <span>No change</span>
                         @endif
@@ -41,36 +47,53 @@
                <div class="flex items-center">
                   <div class="flex-shrink-0">
                      <h3 class="text-base font-normal text-gray-900">Total Users</h3>
+                     <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900" id="total-customers" hidden>Loading...</span><br>
                      <div class="font-bold text-red-500 text-base flex">
                         <canvas id="pieChart" style="width:100%; max-width: 200px"></canvas>
                            <script>
-                              var xValues = ["Customer", "Restaurant Owner"];
-                              var yValues = [79, 49];
-                              var barColors = [
-                                 "#ffe98a",
-                                 "#b0e589"
-                              ];
+                              document.addEventListener("DOMContentLoaded", function () {
+                                 fetch('http://127.0.0.1:8000/api/customersCalculation')
+                                    .then(response => response.json())
+                                    .then(data => {
+                                       const totalCustomersElement = document.getElementById('total-customers');
+                                       if (totalCustomersElement) {
+                                          totalCustomersElement.innerText = data.totalCustomerCount;
+                                             
+                                          var totalCustomerCount = parseInt(totalCustomersElement.textContent); // Ensure it's loaded and available
 
-                              new Chart("pieChart", {
-                                 type: "pie",
-                                 data: {
-                                    labels: xValues,
-                                    datasets: [{
-                                       backgroundColor: barColors,
-                                       data: yValues
-                                    }]
-                                 },
-                                 options: {
-                                    legend: {
-                                       position: 'right',
-                                          labels: {
-                                             fontSize: 10,
-                                             padding: 20,
-                                             boxWidth: 10,
-                                             usePointStyle: true
-                                          },
-                                    }  
-                                 }
+                                          var xValues = ["Customer", "Restaurant Owner"];
+                                          var yValues = [totalCustomerCount, {{$totalOwnerCount}}];
+                                          var barColors = [
+                                             "#ffe98a",
+                                             "#b0e589"
+                                          ];
+
+                                          new Chart("pieChart", {
+                                             type: "pie",
+                                             data: {
+                                                labels: xValues,
+                                                datasets: [{
+                                                   backgroundColor: barColors,
+                                                   data: yValues
+                                                }]
+                                             },
+                                             options: {
+                                                legend: {
+                                                   position: 'right',
+                                                      labels: {
+                                                         fontSize: 10,
+                                                         padding: 20,
+                                                         boxWidth: 10,
+                                                         usePointStyle: true
+                                                      },
+                                                }  
+                                             }
+                                          });
+                                       } else {
+                                          console.error("Element 'total-customers' not found");
+                                       }
+                                    })
+                                    .catch(error => console.error('Error fetching customers:', error));
                               });
                            </script>
                      </div>

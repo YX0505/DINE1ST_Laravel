@@ -24,7 +24,9 @@ Route::post('/register', [AdminController::class, 'register']);
 
 Route::get('/customers', [AdminController::class, 'index']);
 
-Route::get('/customers-today', [AdminController::class, 'customersToday']);
+Route::get('/customersCalculation', [AdminController::class, 'customersCalculation']);
+
+// Route::get('/total-customers', [AdminController::class, 'totalCustomers']);
 
 Route::post('/saveGeneralPreferences', [CustomerController::class, 'saveGeneralPreferences']);
 
