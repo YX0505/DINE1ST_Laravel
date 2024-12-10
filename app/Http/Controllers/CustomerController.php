@@ -55,7 +55,7 @@ class CustomerController extends Controller{
             'height_(m)' => 'required|numeric',
             'occupation' => 'nullable|string|max:50',
             'meal_times_in_a_day' => 'nullable|string|max:20',
-            'activity_levels' => 'nullable|string|max:50',
+            'activity_levels' => 'required|string|max:50',
             'goal' => 'nullable|string|max:50',
             'preferred_flavour' => 'nullable|string|max:50',
             'preferred_flavour_level' => 'nullable|integer',
@@ -107,13 +107,46 @@ class CustomerController extends Controller{
     }
 
     public function getPreferences($customerID){
-        $preferences = DB::table('customer_general_preferences')->where('customerID', $customerID)->first();
+        $preferences = CustomerGeneralPreferences::where('customerID', $customerID)->first();
 
         if ($preferences) {
             return response()->json($preferences, 200);
         }
 
         return response()->json(['message' => 'Preferences not found'], 404);
+    }
+
+    public function updatePreferences(Request $request)
+    {
+        $validated = $request->validate([
+            'customerID' => 'required|integer',
+            'gender' => 'nullable|string|max:20',
+            'age' => 'nullable|integer',
+            'weight_(kg)' => 'nullable|numeric',
+            'height_(m)' => 'nullable|numeric',
+            'occupation' => 'nullable|string|max:50',
+            'meal_times_in_a_day' => 'nullable|string|max:20',
+            'activity_levels' => 'nullable|string|max:50',
+            'goal' => 'nullable|string|max:50',
+            'preferred_flavour' => 'nullable|string|max:50',
+            'preferred_flavour_level' => 'nullable|integer',
+            'favourite_cuisine1' => 'nullable|string|max:50',
+            'favourite_cuisine2' => 'nullable|string|max:50',
+            'favourite_cuisine3' => 'nullable|string|max:50',
+            'favourite_food' => 'nullable|string|max:50',
+            'diet_restrictions' => 'nullable|string|max:50',
+            'allergies' => 'nullable|string|max:50',
+        ]);
+
+        $preferences = CustomerGeneralPreferences::where('customerID', $validated['customerID'])->first();
+
+        if ($preferences) {
+            $preferences->update($validated);
+
+            return response()->json(['success' => true, 'message' => 'Preferences updated successfully'], 200);
+        } else {
+            return response()->json(['error' => 'Preferences not found'], 404);
+        }
     }
 
     public function calculateBMI($customerID){
@@ -129,6 +162,7 @@ class CustomerController extends Controller{
         $height = $preferences->height;
         $gender = $preferences->gender;
         $age = $preferences->age;
+        $activity_levels = $preferences->activity_levels;
 
         if ($height <= 0) {
             return response()->json(['error' => 'Invalid height value'], 400);
@@ -137,24 +171,40 @@ class CustomerController extends Controller{
         $bmi = $weight / ($height * $height);
         $bmi = round($bmi, 2);
             
-        $suggestion = '';
-        if ($bmi < 18.5) {
+        if ($bmi < 18.5){
             $suggestion = "You are underweight. Increase caloric intake with nutrient-dense foods like nuts, seeds, and lean proteins.";
-        } elseif ($bmi >= 18.5 && $bmi <= 24.9) {
+        } 
+        elseif ($bmi >= 18.5 && $bmi <= 24.9){
             $suggestion = "Your BMI is normal. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
-        } elseif ($bmi >= 25 && $bmi <= 29.9) {
+        } 
+        elseif ($bmi >= 25 && $bmi <= 29.9){
             $suggestion = "You are overweight. Focus on high-fiber foods, lean proteins, and portion control.";
-        } else {
+        } 
+        else{
             $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods, and aim for a calorie deficit. Focus on cardio, strength training, and flexibility exercises regularly.";
         }
 
-        $calories = '';
         if ($gender = 'Male'){
-            $calories = 10*$weight+6.25*($height*100)-5*$age+5;
+            $bmr = 10*$weight+6.25*($height*100)-5*$age+5;
         }
-        else if ($gender = 'Female'){
-            $calories = 10*$weight+6.25*($height*100)-5*$age-161;
+        elseif ($gender = 'Female'){
+            $bmr = 10*$weight+6.25*($height*100)-5*$age-161;
         }
+
+        if ($activity_levels = 'Sedentary'){
+            $tdee = $bmr*1.2;
+        }
+        elseif ($activity_levels = 'Lightly Active'){
+            $tdee = $bmr*1.375;
+        }
+        elseif ($activity_levels = 'Moderately Active'){
+            $tdee = $bmr*1.55;
+        }
+        elseif ($activity_levels = 'Very Active'){
+            $tdee = $bmr*1.725;
+        }
+
+        $calories = $tdee;
         $fats = round((($calories * 1.55) * 0.3) / 9, 2);
         $protein = round((($calories * 1.55) * 0.2) / 4, 2);
         $carbs = round((($calories * 1.55) * 0.5) / 4, 2);
