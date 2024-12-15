@@ -46,6 +46,42 @@ class CustomerController extends Controller{
         }
     }
 
+    public function getCustomerInfo($id){
+        $customer = Customer::find($id);
+        
+        if ($customer) {
+            return response()->json([
+                'name' => $customer->name,
+                'username' => $customer->username,
+                'phone' => $customer->phone,
+                'email' => $customer->email,
+            ]);
+        } else {
+            return response()->json(['error' => 'Customer not found'], 404);
+        }
+    }
+
+    public function updateCustomerInfo(Request $request) {
+        $validated = $request->validate([
+            'id' => 'required|integer|exists:customers,id',
+            'name' => 'nullable|string|max:255',
+            'username' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:20',
+            'email' => 'nullable|string|email|max:255'
+        ]);
+    
+        $customer = Customer::find($request->id);
+
+        if ($customer) {
+            $customer->update($validated);
+
+            return response()->json(['success' => true, 'message' => 'Customer Info updated successfully'], 200);
+        } else {
+            return response()->json(['error' => 'Customer not found'], 404);
+        }
+    }
+    
+
     public function saveGeneralPreferences(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',
@@ -116,8 +152,7 @@ class CustomerController extends Controller{
         return response()->json(['message' => 'Preferences not found'], 404);
     }
 
-    public function updatePreferences(Request $request)
-    {
+    public function updatePreferences(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',
             'gender' => 'nullable|string|max:20',
