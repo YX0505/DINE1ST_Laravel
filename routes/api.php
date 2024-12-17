@@ -22,24 +22,36 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::post('/register', [CustomerController::class, 'register']);
 
+Route::post('/getCustomerID', [CustomerController::class, 'getCustomerID']);
+
+Route::get('/getCustomerInfo/{customerID}', [CustomerController::class, 'getCustomerInfo']);
+
+Route::post('/updateCustomerInfo', [CustomerController::class, 'updateCustomerInfo']);
+
 Route::post('/saveGeneralPreferences', [CustomerController::class, 'saveGeneralPreferences']);
 
 Route::post('/saveExtendedPreferences', [CustomerController::class, 'saveExtendedPreferences']);
 
 Route::get('/getPreferences/{customerID}', [CustomerController::class, 'getPreferences']);
 
-Route::get('/getCustomerInfo/{customerID}', [CustomerController::class, 'getCustomerInfo']);
-
-Route::post('/updateCustomerInfo', [CustomerController::class, 'updateCustomerInfo']);
+Route::get('/getExtendedPreferences/{customerID}', [CustomerController::class, 'getExtendedPreferences']);
 
 Route::post('/updatePreferences', [CustomerController::class, 'updatePreferences']);
 
-Route::post('/getCustomerID', [CustomerController::class, 'getCustomerID']);
+Route::post('/updateExtendedPreferences', [CustomerController::class, 'updateExtendedPreferences']);
 
 Route::post('/calculateBMI/{customerID}', [CustomerController::class, 'calculateBMI']);
 
 Route::post('/getNutritionSuggestions/{customerID}', [CustomerController::class, 'getNutritionSuggestions']);
 
 Route::post('/updateBMI', [CustomerController::class, 'updateBMI']);
+
+Route::get('/restaurantIndex', [CustomerController::class, 'restaurantIndex']);
+
+// Route::get('/getRestaurantInfo/{restaurantID}', [CustomerController::class, 'getRestaurantInfo']);
+
+// Route::get('/restaurantImages/{filename}', function ($filename) {
+//     return response()->file(public_path("restaurantImages/{$filename}"));
+// });
 
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);

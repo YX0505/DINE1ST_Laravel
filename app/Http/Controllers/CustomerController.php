@@ -8,6 +8,7 @@ use App\Models\Customer;
 use App\Models\CustomerData;
 use App\Models\CustomerGeneralPreferences;
 use App\Models\CustomerExtendedPreferences;
+use App\Models\Restaurant;
 use App\Models\Feedback;
 
 class CustomerController extends Controller{
@@ -81,7 +82,6 @@ class CustomerController extends Controller{
         }
     }
     
-
     public function saveGeneralPreferences(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',
@@ -152,6 +152,16 @@ class CustomerController extends Controller{
         return response()->json(['message' => 'Preferences not found'], 404);
     }
 
+    public function getExtendedPreferences($customerID){
+        $preferences = CustomerExtendedPreferences::where('customerID', $customerID)->first();
+
+        if ($preferences) {
+            return response()->json($preferences, 200);
+        }
+
+        return response()->json(['message' => 'Preferences not found'], 404);
+    }
+
     public function updatePreferences(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',
@@ -174,6 +184,36 @@ class CustomerController extends Controller{
         ]);
 
         $preferences = CustomerGeneralPreferences::where('customerID', $validated['customerID'])->first();
+
+        if ($preferences) {
+            $preferences->update($validated);
+
+            return response()->json(['success' => true, 'message' => 'Preferences updated successfully'], 200);
+        } else {
+            return response()->json(['error' => 'Preferences not found'], 404);
+        }
+    }
+
+    public function updateExtendedPreferences(Request $request){
+        $validated = $request->validate([
+            'customerID' => 'required|integer',
+            'social_dining_preference' => 'nullable|string|max:50',
+            'dining_option1' => 'nullable|string|max:50',
+            'dining_option2' => 'nullable|string|max:50',
+            'dining_option3' => 'nullable|string|max:50',
+            'preferred_dining_location' => 'nullable|string|max:50',
+            'occasion' => 'nullable|string|max:50',
+            'ambiance' => 'nullable|string|max:50',
+            'specific_requirements' => 'nullable|string|max:50',
+            'acceptable_price_range' => 'nullable|string|max:50',
+            'interested_recipe' => 'nullable|string|max:50',
+            'cooking_skills' => 'nullable|string|max:50',
+            'cooking_goals' => 'nullable|string|max:50',
+            'unwanted_ingredients' => 'nullable|string|max:50',
+            'kitchen_tools' => 'nullable|string|max:50',
+        ]);
+
+        $preferences = CustomerExtendedPreferences::where('customerID', $validated['customerID'])->first();
 
         if ($preferences) {
             $preferences->update($validated);
@@ -288,6 +328,30 @@ class CustomerController extends Controller{
             'bmi' => $bmi,
             'nutrition_suggestion' => $nutritionSuggestion,
         ]);
+    }
+
+    // public function restaurantIndex(){
+    //     $restaurants = Restaurant::all();
+    //     return response()->json($restaurants);
+    // }
+
+    public function restaurantIndex() {
+        $restaurants = Restaurant::all()->map(function ($restaurant) {
+            // $restaurant->image = url('restaurantImages/' . $restaurant->image);
+            // return $restaurant;
+        });
+        return response()->json($restaurants);
+    }
+
+    
+    public function getRestaurantInfo($restaurantID){
+        $restaurant = Restaurant::where('id', $restaurantID)->first();
+
+        if ($restaurant) {
+            return response()->json($restaurant, 200);
+        }
+
+        return response()->json(['message' => 'Restaurant not found'], 404);
     }
 
     public function saveFeedback(Request $request){
