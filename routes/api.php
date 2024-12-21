@@ -46,12 +46,9 @@ Route::post('/getNutritionSuggestions/{customerID}', [CustomerController::class,
 
 Route::post('/updateBMI', [CustomerController::class, 'updateBMI']);
 
-Route::get('/restaurantIndex', [CustomerController::class, 'restaurantIndex']);
+Route::get('/getAllRestaurantInfo', [CustomerController::class, 'getAllRestaurantInfo']);
 
-// Route::get('/getRestaurantInfo/{restaurantID}', [CustomerController::class, 'getRestaurantInfo']);
-
-// Route::get('/restaurantImages/{filename}', function ($filename) {
-//     return response()->file(public_path("restaurantImages/{$filename}"));
-// });
+Route::get('/searchRestaurant', [CustomerController::class, 'searchRestaurant']);
 
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
+

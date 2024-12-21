@@ -330,21 +330,27 @@ class CustomerController extends Controller{
         ]);
     }
 
-    // public function restaurantIndex(){
-    //     $restaurants = Restaurant::all();
-    //     return response()->json($restaurants);
-    // }
-
-    public function restaurantIndex() {
-        $restaurants = Restaurant::all()->map(function ($restaurant) {
-            // $restaurant->image = url('restaurantImages/' . $restaurant->image);
-            // return $restaurant;
-        });
+    public function getAllRestaurantInfo() {
+        $restaurants = Restaurant::all();
         return response()->json($restaurants);
     }
 
-    
-    public function getRestaurantInfo($restaurantID){
+    public function searchRestaurant(Request $request){
+        $query = $request->query('query');
+
+        if (!$query) {
+            return response()->json([], 200);
+        }
+
+        $restaurants = Restaurant::where('name', 'LIKE', '%' . $query . '%')
+            ->orWhere('description', 'LIKE', '%' . $query . '%')
+            ->orWhere('cuisine', 'LIKE', '%' . $query . '%')
+            ->get();
+
+        return response()->json($restaurants, 200);
+    }
+
+    public function getRestaurantInfoByID($restaurantID){
         $restaurant = Restaurant::where('id', $restaurantID)->first();
 
         if ($restaurant) {
