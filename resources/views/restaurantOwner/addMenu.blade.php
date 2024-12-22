@@ -139,9 +139,8 @@
                                                     class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
                                                 Auto-Filled
                                             </button>
-                                            <!-- Tooltip (now correctly positioned) -->
-                                            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full mt-2 px-3 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 w-max z-50">
-                                                You can click this button to auto-fill the nutrients info.
+                                            <div class="mt-2 px-3 py-2 text-sm font-medium text-white rounded-lg absolute z-10 hidden group-hover:block group-hover:bg-gray-400">
+                                                You can click this button to auto-fill nutritional information.
                                             </div>
                                         </div>
                                     </div>
