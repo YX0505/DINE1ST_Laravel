@@ -17,11 +17,17 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->string('name');
+            $table->foreignId('restaurantID')->constrained('restaurants')->onDelete('cascade');
+            $table->string('description');
             $table->string('cuisine');
             $table->string('category');
             $table->string('price');
-            $table->string('nutrition');
             $table->string('diet_restriction');
+            $table->string('ingredients');
+            $table->float('calories', 8, 2);
+            $table->float('protein', 8, 2);
+            $table->float('carbs', 8, 2);
+            $table->float('fats', 8, 2);
             $table->string('image');
         });
     }

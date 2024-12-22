@@ -34,6 +34,10 @@
                                         <input type="text" name="name" id="name" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->name}}">
                                     </div>
                                     <div>
+                                        <label for="description" class="block text-lg font-medium text-gray-700">Description</label>
+                                        <textarea name="description" id="description" rows="3" class="mt-1 pl-2 block w-full rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>{{$menu->description}}</textarea>
+                                    </div>
+                                    <div>
                                         <label for="cuisine" class="block text-lg font-medium text-gray-700">Cuisine</label>
                                         <select name="cuisine" id="cuisine" class="mt-1 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue">
                                             <option value="African" {{ $menu->cuisine == 'African' ? 'selected' : '' }}>African</option>
@@ -74,14 +78,8 @@
 
                                     <div>
                                         <label for="price" class="block text-lg font-medium text-gray-700">Price</label>
-                                        <input type="text" name="price" id="price" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->price}}">
+                                        <input type="number" name="price" id="price" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->price}}">
                                     </div>
-
-                                    <div>
-                                        <label for="nutrition" class="block text-lg font-medium text-gray-700">Nutrition</label>
-                                        <input type="text" name="nutrition" id="nutrition" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->nutrition}}">
-                                    </div>
-
                                     <div>
                                         <label for="diet_restriction" class="block pb-2 text-lg font-medium text-gray-700">Diet Restriction</label>
                                         <input type="checkbox" id="restriction1" name="diet_restriction[]" value="Vegetarian" 
@@ -96,6 +94,10 @@
                                             {{ in_array('Dairy-Free', $selectedRestrictions) ? 'checked' : '' }}> Dairy-Free <br>
                                         <input type="checkbox" id="restriction6" name="diet_restriction[]" value="Alcohol-Free" 
                                             {{ in_array('Alcohol-Free', $selectedRestrictions) ? 'checked' : '' }}> Alcohol-Free
+                                    </div>
+                                    <div>
+                                        <label for="ingredients" class="block text-lg font-medium text-gray-700">List of Main Ingredients</label>
+                                        <textarea name="ingredients" id="ingredients" rows="3" class="mt-1 pl-2 block w-full rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>{{$menu->ingredients}}</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -112,6 +114,22 @@
                                                 </label>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div>
+                                        <label for="calories" class="block text-lg font-medium text-gray-700">Calories (g)</label>
+                                        <input type="number" name="calories" id="calories" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->calories}}">
+                                    </div> 
+                                    <div>
+                                        <label for="protein" class="block text-lg font-medium text-gray-700">Protein (g)</label>
+                                        <input type="number" name="protein" id="protein" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->protein}}">
+                                    </div>
+                                    <div>
+                                        <label for="carbs" class="block text-lg font-medium text-gray-700">Carbs (g)</label>
+                                        <input type="number" name="carbs" id="carbs" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->carbs}}">
+                                    </div>
+                                    <div>
+                                        <label for="fats" class="block text-lg font-medium text-gray-700">Fats (g)</label>
+                                        <input type="number" name="fats" id="fats" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" value="{{$menu->fats}}">
                                     </div>
                                 </div>
                             </div>

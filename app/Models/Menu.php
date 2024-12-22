@@ -11,11 +11,17 @@ class Menu extends Model
     
     protected $fillable = [
         'name',
+        'restaurantID',
+        'description',
         'cuisine',
         'category',
         'price',
-        'nutrition',
         'diet_restriction',
+        'ingredients',
+        'calories',
+        'protein',
+        'carbs',
+        'fats',
         'image',
     ];
 

@@ -366,7 +366,7 @@ class CustomerController extends Controller{
             'improvement' => 'nullable|string|max:50',
             'bugs' => 'nullable|string|max:50',
             'rating' => 'nullable|string|max:10',
-            'status' => 'Pending Review',
+            'status' => ['Pending Review'],
         ]);
     
         $customer = Customer::find($validated['customerID']);

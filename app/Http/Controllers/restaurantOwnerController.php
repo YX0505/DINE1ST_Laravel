@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Restaurant;
 use App\Models\Menu;
+use App\Services\NutritionService;
+use Illuminate\Support\Facades\Http;
 use DB;
 use Auth;
 
@@ -115,6 +117,14 @@ class restaurantOwnerController extends Controller{
     }
     
     public function addMenu(){
+        $ownerID = auth()->user()->id;
+
+        // Fetch the restaurant for this owner
+        $restaurant = Restaurant::where('ownerID', $ownerID)->first();
+        if (!$restaurant) {
+            return redirect()->back()->withErrors('You need to add a restaurant first.');
+        }
+
         $r=request();
 
         $r->validate([
@@ -128,15 +138,46 @@ class restaurantOwnerController extends Controller{
 
         $add=Menu::create([
             'name'=>$r->name,
+            'restaurantID'=>$restaurant->id,
+            'description'=>$r->description,
             'cuisine'=>$r->cuisine,
             'category'=>$r->category,
             'price'=>$r->price,
-            'nutrition'=>$r->nutrition,
             'diet_restriction'=>$r->input('diet_restriction') ? json_encode($r->input('diet_restriction')) : null, // Store as JSON
+            'ingredients'=>$r->ingredients,
+            'calories'=>$r->calories,
+            'protein'=>$r->protein,
+            'carbs'=>$r->carbs,
+            'fats'=>$r->fats,
             'image'=>$imageName,
         ]);
 
-        return redirect()->route('menu')->with('addSuccess', 'Menu added successfully!');
+        return redirect()->route('menu')->with('addSuccess', 'Menu item added successfully!');
+    }
+
+    public function aiAutoFill(Request $request)
+    {
+        $input = $request->only(['name', 'description', 'ingredients', 'cuisine', 'category', 'diet_restriction']);
+    
+        // Call the Hugging Face API
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer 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',
+        ])->post('https://api-inference.huggingface.co/models/meta-llama/Llama-3.2-3B-Instruct/v1/chat/completions', [
+            'inputs' => $input,
+        ]);
+    
+        if ($response->successful()) {
+            $data = $response->json();
+            return response()->json([
+                'success' => true,
+                'calories' => $data['calories'] ?? 0,
+                'protein' => $data['protein'] ?? 0,
+                'carbs' => $data['carbs'] ?? 0,
+                'fats' => $data['fats'] ?? 0,
+            ]);
+        }
+    
+        return response()->json(['success' => false], 500);
     }
 
     public function showMenu(){
@@ -166,24 +207,29 @@ class restaurantOwnerController extends Controller{
             $image=$r->file('image'); 
             $image->move('menuImages',$image->getClientOriginalName());                   
             $imageName=$image->getClientOriginalName(); 
-            $recipes->image=$imageName;
+            $menus->image=$imageName;
         } 
 
         $menus->name=$r->name;
+        $menus->description=$r->description;
         $menus->cuisine=$r->cuisine;
         $menus->category=$r->category;
         $menus->price=$r->price;
-        $menus->nutrition=$r->nutrition;
         $menus->diet_restriction=$r->diet_restriction ? json_encode($r->input('diet_restriction')) : null;
+        $menus->ingredients=$r->ingredients;
+        $menus->calories=$r->calories;
+        $menus->protein=$r->protein;
+        $menus->carbs=$r->carbs;
+        $menus->fats=$r->fats;
         $menus->save();
         
-        return redirect()->route('menu')->with('editSuccess', 'Recipe edited successfully!');
+        return redirect()->route('menu')->with('editSuccess', 'Menu item edited successfully!');
     }
 
     public function deleteMenu($id){
         $menu = Menu::find($id);
         $menu->delete();
-        return redirect()->route('menu')->with('deleteSuccess', 'Recipe deleted successfully!');
+        return redirect()->route('menu')->with('deleteSuccess', 'Menu item deleted successfully!');
     }
 
 }

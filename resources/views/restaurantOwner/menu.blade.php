@@ -121,7 +121,7 @@
                   <th class="border px-2 py-2 text-left">Cuisine</th>
                   <th class="border px-2 py-2 text-left">Category</th>
                   <th class="border px-2 py-2 text-left">Price</th>
-                  <th class="border px-2 py-2 text-left">Nutrition</th>
+                  <th class="border px-2 py-2 text-left">Calories</th>
                   <th class="border px-2 py-2 text-left">Action</th>
                </tr>
             </thead>
@@ -133,10 +133,10 @@
                   <td class="border px-2 py-2">{{$menu->cuisine}}</td>
                   <td class="border px-2 py-2">{{$menu->category}}</td>
                   <td class="border px-2 py-2">{{$menu->price}}</td>
-                  <td class="border px-2 py-2">{{$menu->nutrition}}</td>
+                  <td class="border px-2 py-2">{{$menu->calories}}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('editMenu', $menu->id)}}">Edit</a></button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"><a href="{{route('deleteMenu', ['id'=>$menu->id])}}" onClick ="return confirm('Are you sure to delete this item')">Delete</a></button>
+                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('editMenu', $menu->id)}}"><i class="fa fa-edit"></a></i></button>
+                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"><a href="{{route('deleteMenu', ['id'=>$menu->id])}}" onClick ="return confirm('Are you sure to delete this item')"><i class="fa fa-trash"></a></i></button>
                   </td>
                </tr>
                @endforeach

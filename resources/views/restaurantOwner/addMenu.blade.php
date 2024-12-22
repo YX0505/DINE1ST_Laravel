@@ -30,6 +30,11 @@
                                     </div>
 
                                     <div>
+                                        <label for="description" class="block text-lg font-medium text-gray-700">Description</label>
+                                        <textarea name="description" id="description" rows="3" class="mt-1 pl-2 block w-full rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required></textarea>
+                                    </div>
+
+                                    <div>
                                         <label for="cuisine" class="block text-lg font-medium text-gray-700">Cuisine</label>
                                         <select name="cuisine" id="cuisine" class="mt-1 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
                                             <option value="" disabled selected hidden>Select a cuisine</option>
@@ -72,16 +77,11 @@
 
                                     <div>
                                         <label for="price" class="block text-lg font-medium text-gray-700">Price</label>
-                                        <input type="text" name="price" id="price" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
+                                        <input type="number" name="price" id="price" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
                                     </div>
 
                                     <div>
-                                        <label for="nutrition" class="block text-lg font-medium text-gray-700">Nutrition</label>
-                                        <input type="text" name="nutrition" id="nutrition" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
-                                    </div>    
-
-                                    <div>
-                                        <label for="diet_restriction" class="block pb-2 text-lg font-medium text-gray-700">Diet Restriction</label>
+                                        <label for="diet_restriction" class="block pb-2 text-lg font-medium text-gray-700" required>Diet Restriction</label>
                                         <input type="checkbox" id="restriction1" name="diet_restriction[]" value="Vegetarian"> Vegetarian <br>
                                         <input type="checkbox" id="restriction2" name="diet_restriction[]" value="Vegan"> Vegan <br>
                                         <input type="checkbox" id="restriction3" name="diet_restriction[]" value="Halal"> Halal <br>
@@ -90,6 +90,10 @@
                                         <input type="checkbox" id="restriction7" name="diet_restriction[]" value="Alcohol-Free"> Alcohol-Free
                                     </div>
 
+                                    <div>
+                                        <label for="ingredients" class="block text-lg font-medium text-gray-700">List of Main Ingredients</label>
+                                        <textarea name="ingredients" id="ingredients" rows="3" class="mt-1 pl-2 block w-full rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required></textarea>
+                                    </div>
                                 </div>
                             </div>
 
@@ -108,10 +112,42 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div>
+                                        <label for="calories" class="block text-lg font-medium text-gray-700">Calories (g)</label>
+                                        <input type="number" name="calories" id="calories" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
+                                    </div>    
+
+                                    <div>
+                                        <label for="protein" class="block text-lg font-medium text-gray-700">Protein (g)</label>
+                                        <input type="number" name="protein" id="protein" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
+                                    </div>    
+
+                                    <div>
+                                        <label for="carbs" class="block text-lg font-medium text-gray-700">Carbs (g)</label>
+                                        <input type="number" name="carbs" id="carbs" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
+                                    </div>    
+
+                                    <div>
+                                        <label for="fats" class="block text-lg font-medium text-gray-700">Fats (g)</label>
+                                        <input type="number" name="fats" id="fats" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
+                                    </div>
+                                    
+                                    <div class="flex justify-end space-x-2">
+                                        <div class="relative inline-block group">
+                                            <button type="button" 
+                                                    id="AutoFilledButton" 
+                                                    class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                                                Auto-Filled
+                                            </button>
+                                            <!-- Tooltip (now correctly positioned) -->
+                                            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-full mt-2 px-3 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 w-max z-50">
+                                                You can click this button to auto-fill the nutrients info.
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-
                         <div class="mt-6 flex justify-end space-x-3">
                             <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                                 Create
@@ -123,4 +159,35 @@
         </div>
     </div>
 </div>
+<script>
+    document.getElementById('AutoFilledButton').addEventListener('click', async () => {
+    const formData = new FormData(document.querySelector('form'));
+    const API_URL_PREFIX = "{{ config('app.flask.host') }}";
+    const API_URL = `${API_URL_PREFIX}/filled`;
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "X-CSRF-TOKEN": "{{ csrf_token() }}",
+            },
+            body: formData,
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            document.getElementById('calories').value = data.calories;
+            document.getElementById('protein').value = data.protein;
+            document.getElementById('carbs').value = data.carbs;
+            document.getElementById('fats').value = data.fats;
+        } else {
+            alert('Auto-Fill failed. Please try again.');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Something went wrong. Please try again.');
+    }
+});
+</script>
 @endsection
