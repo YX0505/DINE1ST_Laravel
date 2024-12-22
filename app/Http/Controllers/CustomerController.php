@@ -9,6 +9,7 @@ use App\Models\CustomerData;
 use App\Models\CustomerGeneralPreferences;
 use App\Models\CustomerExtendedPreferences;
 use App\Models\Restaurant;
+use App\Models\Menu;
 use App\Models\Feedback;
 
 class CustomerController extends Controller{
@@ -358,6 +359,16 @@ class CustomerController extends Controller{
         }
 
         return response()->json(['message' => 'Restaurant not found'], 404);
+    }
+
+    public function getRestaurantMenu($restaurantID){
+        $menu = Menu::where('restaurantID', $restaurantID)->get();
+
+        if ($menu) {
+            return response()->json($menu, 200);
+        }
+
+        return response()->json(['message' => 'Menu not found'], 404);
     }
 
     public function saveFeedback(Request $request){

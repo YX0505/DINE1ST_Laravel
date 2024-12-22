@@ -52,7 +52,7 @@ Route::get('/searchRestaurant', [CustomerController::class, 'searchRestaurant'])
 
 Route::get('/getRestaurantInfoByID/{restaurantID}', [CustomerController::class, 'getRestaurantInfoByID']);
 
-// Route::post('/getRestaurantID', [CustomerController::class, 'getRestaurantID']);
+Route::get('/getRestaurantMenu/{restaurantID}', [CustomerController::class, 'getRestaurantMenu']);
 
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
 
