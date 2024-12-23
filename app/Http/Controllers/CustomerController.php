@@ -11,6 +11,7 @@ use App\Models\CustomerExtendedPreferences;
 use App\Models\Restaurant;
 use App\Models\Menu;
 use App\Models\Feedback;
+use App\Models\ReviewRating;
 
 class CustomerController extends Controller{
 
@@ -369,6 +370,49 @@ class CustomerController extends Controller{
         }
 
         return response()->json(['message' => 'Menu not found'], 404);
+    }
+
+    public function saveReviewRating(Request $request){
+        $validated = $request->validate([
+            'customerID' => 'required|integer',
+            'restaurantID' => 'required|integer',
+            'review' => 'nullable|string|max:50',
+            'rating' => 'nullable|string|max:10',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $request->validate([
+                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,mp4|max:102400',
+            ]);
+        
+            $image = $request->file('image');
+            $imageName = time() . '.' . $image->extension();
+            $image->move(public_path('reviewImages'), $imageName);
+            $imagePath = $imageName;
+            
+        } else {
+            $imagePath = null;
+        }
+    
+        $review = Customer::find($validated['customerID']);
+        if (!$review) {
+            return response()->json(['error' => 'Customer not found'], 404);
+        }
+
+        $review = Restaurant::find($validated['restaurantID']);
+        if (!$review) {
+            return response()->json(['error' => 'Restaurant not found'], 404);
+        }
+        
+        $review = ReviewRating::create([
+            'customerID' => $request->customerID,
+            'restaurantID' => $request->restaurantID,
+            'review' => $request->review,
+            'image' => $imagePath,
+            'rating' => $request->rating,
+        ]);
+
+        return response()->json(['message' => 'Review and Rating saved successfully!', 'data' => $review], 201);
     }
 
     public function saveFeedback(Request $request){

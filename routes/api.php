@@ -54,5 +54,7 @@ Route::get('/getRestaurantInfoByID/{restaurantID}', [CustomerController::class, 
 
 Route::get('/getRestaurantMenu/{restaurantID}', [CustomerController::class, 'getRestaurantMenu']);
 
+Route::post('/saveReviewRating', [CustomerController::class, 'saveReviewRating']);
+
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
 
