@@ -415,6 +415,106 @@ class CustomerController extends Controller{
         return response()->json(['message' => 'Review and Rating saved successfully!', 'data' => $review], 201);
     }
 
+    public function checkReview(Request $request){
+        $customerID = $request->input('customerID');
+        $restaurantID = $request->input('restaurantID');
+
+        $existingReview = ReviewRating::where('customerID', $customerID)
+                                ->where('restaurantID', $restaurantID)
+                                ->first();
+
+        if ($existingReview) {
+            return response()->json(['exists' => true]);
+        }
+
+        return response()->json(['exists' => false]);
+    }
+
+    public function getReviewRating($restaurantID){
+        $reviews = ReviewRating::where('restaurantID', $restaurantID)->get();
+
+        if ($reviews) {
+            return response()->json($reviews, 200);
+        }
+
+        return response()->json(['message' => 'Reviews not found'], 404);
+    }
+
+    public function getReviewRatingByID(Request $request){
+        $restaurantID = $request->input('restaurantID');
+        $customerID = $request->input('customerID');
+
+        $validated = $request->validate([
+            'restaurantID' => 'required|integer',
+            'customerID' => 'required|integer',
+        ]);
+
+        $review = ReviewRating::where('restaurantID', $restaurantID)
+                            ->where('customerID', $customerID)
+                            ->first();
+
+        if ($review) {
+            return response()->json($review, 200);
+        }
+
+        return response()->json(['message' => 'Review not found'], 404);
+    }
+
+    public function updateReviewRating(Request $request){
+        $validated = $request->validate([
+            'restaurantID' => 'required|integer',
+            'customerID' => 'required|integer',
+            'review' => 'nullable|string',
+            'rating' => 'nullable|numeric|min:1|max:5',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:10240',
+        ]);
+
+        $review = ReviewRating::where('restaurantID', $request->restaurantID)
+                            ->where('customerID', $request->customerID)
+                            ->first();
+
+        if ($review) {
+            $review->review = $request->review;
+            $review->rating = $request->rating;
+
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                $imageName = time() . '.' . $image->getClientOriginalExtension();
+                $image->move(public_path('reviewImages'), $imageName);
+                $review->image = $imageName;
+            }
+
+            $review->save();
+
+            return response()->json(['message' => 'Review updated successfully'], 200);
+        }
+
+        return response()->json(['message' => 'Review not found'], 404);
+    }
+
+    public function deleteReviewRating(Request $request){
+        $validated = $request->validate([
+            'restaurantID' => 'required|integer',
+            'customerID' => 'required|integer',
+        ]);
+
+        $review = ReviewRating::where('restaurantID', $request->restaurantID)
+                            ->where('customerID', $request->customerID)
+                            ->first();
+
+        if ($review) {
+            if ($review->imagePath) {
+                Storage::disk('public')->delete($review->imagePath);
+            }
+
+            $review->delete();
+
+            return response()->json(['message' => 'Review deleted successfully'], 200);
+        }
+
+        return response()->json(['message' => 'Review not found'], 404);
+    }
+
     public function saveFeedback(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',

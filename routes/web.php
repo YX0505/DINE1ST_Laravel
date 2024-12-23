@@ -156,6 +156,7 @@ Route::group(['middleware' => 'auth:restaurantOwner'], function () {
     Route::get('/restaurantOwner/reservation', function () {
         return view('restaurantOwner.reservation');})->name('reservation');
 
-    Route::get('/restaurantOwner/reviewRating', function () {
-        return view('restaurantOwner.reviewRating');})->name('reviewRating');
+    Route::get('/restaurantOwner/reviewRating', 
+        [restaurantOwnerController::class, 'showReviewRating'])
+        ->name('reviewRating');
 });

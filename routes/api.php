@@ -52,9 +52,19 @@ Route::get('/searchRestaurant', [CustomerController::class, 'searchRestaurant'])
 
 Route::get('/getRestaurantInfoByID/{restaurantID}', [CustomerController::class, 'getRestaurantInfoByID']);
 
+Route::post('/checkReview', [CustomerController::class, 'checkReview']);
+
 Route::get('/getRestaurantMenu/{restaurantID}', [CustomerController::class, 'getRestaurantMenu']);
 
 Route::post('/saveReviewRating', [CustomerController::class, 'saveReviewRating']);
+
+Route::get('/getReviewRating/{restaurantID}', [CustomerController::class, 'getReviewRating']);
+
+Route::post('/getReviewRatingByID', [CustomerController::class, 'getReviewRatingByID']);
+
+Route::post('/updateReviewRating', [CustomerController::class, 'updateReviewRating']);
+
+Route::post('/deleteReviewRating', [CustomerController::class, 'deleteReviewRating']);
 
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
 

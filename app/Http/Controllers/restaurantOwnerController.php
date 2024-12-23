@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Restaurant;
 use App\Models\Menu;
-use App\Services\NutritionService;
+use App\Models\ReviewRating;
 use Illuminate\Support\Facades\Http;
 use DB;
 use Auth;
@@ -181,7 +181,7 @@ class restaurantOwnerController extends Controller{
     }
 
     public function showMenu(){
-        $menus = Menu::all();
+        $menus = Menu::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
         foreach ($menus as $menu) {
             $dietRestrictions = json_decode($menu->diet_restriction, true);
         }
@@ -230,6 +230,11 @@ class restaurantOwnerController extends Controller{
         $menu = Menu::find($id);
         $menu->delete();
         return redirect()->route('menu')->with('deleteSuccess', 'Menu item deleted successfully!');
+    }
+
+    public function showReviewRating(){
+        $reviews = ReviewRating::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
+        return view('restaurantOwner.reviewRating')->with('reviews', $reviews);        
     }
 
 }

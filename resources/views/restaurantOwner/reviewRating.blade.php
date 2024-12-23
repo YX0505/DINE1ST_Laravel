@@ -73,17 +73,21 @@
                <tr>
                   <th class="border px-2 py-2 text-left">Review ID</th>
                   <th class="border px-2 py-2 text-left">Customer ID</th>
+                  <th class="border px-2 py-2 text-left">Restaurant ID</th>
                   <th class="border px-2 py-2 text-left">Review</th>
                   <th class="border px-2 py-2 text-left">Rating</th>
                </tr>
             </thead>
             <tbody>
+            @foreach ($reviews as $review)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">REV001</td>
-                  <td class="border px-2 py-2">CUST002</td>
-                  <td class="border px-2 py-2">Good</td>
-                  <td class="border px-2 py-2">**</td>
+                  <td class="border px-2 py-2">{{ $review->id }}</td>
+                  <td class="border px-2 py-2">{{ $review->customerID }}</td>
+                  <td class="border px-2 py-2">{{ $review->restaurantID }}</td>
+                  <td class="border px-2 py-2">{{ $review->review }}</td>
+                  <td class="border px-2 py-2">{{ $review->rating }}</td>
                </tr>
+            @endforeach
             </tbody>
          </table>
    </div>
