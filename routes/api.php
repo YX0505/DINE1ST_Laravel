@@ -70,5 +70,11 @@ Route::get('/calculateAverageRating/{restaurantID}', [CustomerController::class,
 
 Route::get('/countTotalReviews/{restaurantID}', [CustomerController::class, 'countTotalReviews']);
 
+Route::post('/addToFavouriteRestaurant', [CustomerController::class, 'addToFavouriteRestaurant']);
+
+Route::post('/removeFromFavouriteRestaurant', [CustomerController::class, 'removeFromFavouriteRestaurant']);
+
+Route::get('/getFavouriteRestaurants/{customerID}', [CustomerController::class, 'getFavouriteRestaurants']);
+
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
 

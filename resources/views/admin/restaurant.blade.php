@@ -105,13 +105,13 @@
             <tbody>
             @foreach ($restaurants as $restaurant)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">{{$restaurant->id}}</td>
+                  <td class="border px-2 py-2">REST {{$restaurant->id}}</td>
                   <td class="border px-2 py-2">{{$restaurant->ownerID}}</td>
                   <td class="border px-2 py-2">{{$restaurant->name}}</td>
                   <td class="border px-2 py-2">{{$restaurant->cuisine}}</td>
                   <td class="border px-2 py-2">{{$restaurant->opening_hour_start}}-{{$restaurant->opening_hour_end}}</td>
                   <td class="border px-2 py-2">{{$restaurant->address}}</td>
-                  <td class="border px-2 py-2">
+                  <td class="border px-2 py-2 flex flex-row ">
                      <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded"><a href="{{route('adminEditRestaurantInfo', ['id'=>$restaurant->id])}}"><i class="fa fa-edit"></a></i></button>
                      <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded"><a href="{{route('adminDeleteRestaurant', ['id'=>$restaurant->id])}}" onClick ="return confirm('Are you sure to delete this restaurant?')"><i class="fa fa-trash"></i></a></button>
                   </td>

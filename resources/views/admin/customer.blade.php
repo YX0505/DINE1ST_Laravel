@@ -89,7 +89,7 @@
             <tbody>
                @foreach ($customers as $customer)
                <tr>
-                  <td class="border px-2 py-2 text-left">{{ $customer->id }}</td>
+                  <td class="border px-2 py-2 text-left">CUST {{ $customer->id }}</td>
                   <td class="border px-2 py-2 text-left">{{ $customer->name }}</td>
                   <td class="border px-2 py-2 text-left">{{ $customer->username }}</td>
                   <td class="border px-2 py-2 text-left">{{ $customer->phone }}</td>

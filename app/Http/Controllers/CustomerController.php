@@ -12,6 +12,7 @@ use App\Models\Restaurant;
 use App\Models\Menu;
 use App\Models\Feedback;
 use App\Models\ReviewRating;
+use App\Models\FavouriteRestaurant;
 
 class CustomerController extends Controller{
 
@@ -534,6 +535,50 @@ class CustomerController extends Controller{
         $totalReviews = ReviewRating::where('restaurantID', $restaurantID)->count();
         return response()->json(['totalReviews' => $totalReviews], 200);
     }
+
+    public function addToFavouriteRestaurant(Request $request) {
+        $request->validate([
+            'restaurantID' => 'required|integer',
+            'customerID' => 'required|integer',
+        ]);
+    
+        $favorite = new FavouriteRestaurant();
+        $favorite->restaurantID = $request->restaurantID;
+        $favorite->customerID = $request->customerID;
+        $favorite->save();
+    
+        return response()->json(['message' => 'Restaurant added to favorites'], 200);
+    }
+
+    public function removeFromFavouriteRestaurant(Request $request){
+        $validated = $request->validate([
+            'restaurantID' => 'required|integer',
+            'customerID' => 'required|integer',
+        ]);
+
+        $favorite = FavouriteRestaurant::where('restaurantID', $request->restaurantID)
+                            ->where('customerID', $request->customerID)
+                            ->first();
+
+        if ($favorite) {
+            $favorite->delete();
+
+            return response()->json(['message' => 'Restaurant removed from favorites'], 200);
+        } else {
+            return response()->json(['message' => 'Favorite not found'], 404);
+        }
+    }
+
+    public function getFavouriteRestaurants($customerID){
+        $favorite = FavouriteRestaurant::where('customerID', $customerID)->first();
+
+        if ($favorite) {
+            return response()->json($favorite, 200);
+        }
+
+        return response()->json(['message' => 'No Favourite Restaurants'], 404);
+    }
+
     public function saveFeedback(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',

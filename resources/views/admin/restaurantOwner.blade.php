@@ -88,7 +88,7 @@
             <tbody>
             @foreach ($restaurantOwners as $restaurantOwner)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">{{$restaurantOwner->id}}</td>
+                  <td class="border px-2 py-2">OWNER {{$restaurantOwner->id}}</td>
                   <td class="border px-2 py-2">{{$restaurantOwner->name}}</td>
                   <td class="border px-2 py-2">{{$restaurantOwner->phone}}</td>
                   <td class="border px-2 py-2">{{$restaurantOwner->email}}</td>
