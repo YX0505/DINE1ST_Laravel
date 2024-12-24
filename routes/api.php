@@ -66,5 +66,9 @@ Route::post('/updateReviewRating', [CustomerController::class, 'updateReviewRati
 
 Route::post('/deleteReviewRating', [CustomerController::class, 'deleteReviewRating']);
 
+Route::get('/calculateAverageRating/{restaurantID}', [CustomerController::class, 'calculateAverageRating']);
+
+Route::get('/countTotalReviews/{restaurantID}', [CustomerController::class, 'countTotalReviews']);
+
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
 

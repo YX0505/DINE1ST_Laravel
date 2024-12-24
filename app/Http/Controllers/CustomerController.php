@@ -515,6 +515,25 @@ class CustomerController extends Controller{
         return response()->json(['message' => 'Review not found'], 404);
     }
 
+    public function calculateAverageRating($restaurantID){
+        $ratings = ReviewRating::where('restaurantID', $restaurantID)->pluck('rating');
+    
+        if ($ratings->isEmpty()) {
+            return response()->json(['message' => 'No ratings available for this restaurant.'], 404);
+        }
+    
+        $averageRating = $ratings->avg();
+    
+        return response()->json([
+            'restaurantID' => $restaurantID,
+            'averageRating' => round($averageRating, 2)
+        ], 200);
+    }
+    
+    public function countTotalReviews($restaurantID){
+        $totalReviews = ReviewRating::where('restaurantID', $restaurantID)->count();
+        return response()->json(['totalReviews' => $totalReviews], 200);
+    }
     public function saveFeedback(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',
