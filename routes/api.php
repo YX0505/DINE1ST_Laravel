@@ -2,8 +2,10 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\Customer\CustomerController;
+use App\Http\Controllers\Customer\PreferencesController;
+use App\Http\Controllers\Customer\RestaurantController;
+use App\Http\Controllers\Customer\FavouriteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,53 +30,53 @@ Route::get('/getCustomerInfo/{customerID}', [CustomerController::class, 'getCust
 
 Route::post('/updateCustomerInfo', [CustomerController::class, 'updateCustomerInfo']);
 
-Route::post('/saveGeneralPreferences', [CustomerController::class, 'saveGeneralPreferences']);
+Route::post('/saveGeneralPreferences', [PreferencesController::class, 'saveGeneralPreferences']);
 
-Route::post('/saveExtendedPreferences', [CustomerController::class, 'saveExtendedPreferences']);
+Route::post('/saveExtendedPreferences', [PreferencesController::class, 'saveExtendedPreferences']);
 
-Route::get('/getPreferences/{customerID}', [CustomerController::class, 'getPreferences']);
+Route::get('/getPreferences/{customerID}', [PreferencesController::class, 'getPreferences']);
 
-Route::get('/getExtendedPreferences/{customerID}', [CustomerController::class, 'getExtendedPreferences']);
+Route::get('/getExtendedPreferences/{customerID}', [PreferencesController::class, 'getExtendedPreferences']);
 
-Route::post('/updatePreferences', [CustomerController::class, 'updatePreferences']);
+Route::post('/updatePreferences', [PreferencesController::class, 'updatePreferences']);
 
-Route::post('/updateExtendedPreferences', [CustomerController::class, 'updateExtendedPreferences']);
+Route::post('/updateExtendedPreferences', [PreferencesController::class, 'updateExtendedPreferences']);
 
-Route::post('/calculateBMI/{customerID}', [CustomerController::class, 'calculateBMI']);
+Route::post('/calculateBMI/{customerID}', [PreferencesController::class, 'calculateBMI']);
 
-Route::post('/getNutritionSuggestions/{customerID}', [CustomerController::class, 'getNutritionSuggestions']);
+Route::post('/updateBMI', [PreferencesController::class, 'updateBMI']);
 
-Route::post('/updateBMI', [CustomerController::class, 'updateBMI']);
+Route::get('/getAllRestaurantInfo', [RestaurantController::class, 'getAllRestaurantInfo']);
 
-Route::get('/getAllRestaurantInfo', [CustomerController::class, 'getAllRestaurantInfo']);
+Route::get('/searchRestaurant', [RestaurantController::class, 'searchRestaurant']);
 
-Route::get('/searchRestaurant', [CustomerController::class, 'searchRestaurant']);
+Route::get('/getRestaurantInfoByID/{restaurantID}', [RestaurantController::class, 'getRestaurantInfoByID']);
 
-Route::get('/getRestaurantInfoByID/{restaurantID}', [CustomerController::class, 'getRestaurantInfoByID']);
+Route::get('/getRestaurantMenu/{restaurantID}', [RestaurantController::class, 'getRestaurantMenu']);
 
-Route::post('/checkReview', [CustomerController::class, 'checkReview']);
+Route::post('/saveReviewRating', [RestaurantController::class, 'saveReviewRating']);
 
-Route::get('/getRestaurantMenu/{restaurantID}', [CustomerController::class, 'getRestaurantMenu']);
+Route::post('/checkReview', [RestaurantController::class, 'checkReview']);
 
-Route::post('/saveReviewRating', [CustomerController::class, 'saveReviewRating']);
+Route::get('/getReviewRating/{restaurantID}', [RestaurantController::class, 'getReviewRating']);
 
-Route::get('/getReviewRating/{restaurantID}', [CustomerController::class, 'getReviewRating']);
+Route::post('/getReviewRatingByID', [RestaurantController::class, 'getReviewRatingByID']);
 
-Route::post('/getReviewRatingByID', [CustomerController::class, 'getReviewRatingByID']);
+Route::post('/updateReviewRating', [RestaurantController::class, 'updateReviewRating']);
 
-Route::post('/updateReviewRating', [CustomerController::class, 'updateReviewRating']);
+Route::post('/deleteReviewRating', [RestaurantController::class, 'deleteReviewRating']);
 
-Route::post('/deleteReviewRating', [CustomerController::class, 'deleteReviewRating']);
+Route::get('/calculateAverageRating/{restaurantID}', [RestaurantController::class, 'calculateAverageRating']);
 
-Route::get('/calculateAverageRating/{restaurantID}', [CustomerController::class, 'calculateAverageRating']);
+Route::get('/countTotalReviews/{restaurantID}', [RestaurantController::class, 'countTotalReviews']);
 
-Route::get('/countTotalReviews/{restaurantID}', [CustomerController::class, 'countTotalReviews']);
+Route::post('/addToFavouriteRestaurant', [FavouriteController::class, 'addToFavouriteRestaurant']);
 
-Route::post('/addToFavouriteRestaurant', [CustomerController::class, 'addToFavouriteRestaurant']);
+Route::post('/removeFromFavouriteRestaurant', [FavouriteController::class, 'removeFromFavouriteRestaurant']);
 
-Route::post('/removeFromFavouriteRestaurant', [CustomerController::class, 'removeFromFavouriteRestaurant']);
+Route::get('/getFavouriteRestaurants/{customerID}', [FavouriteController::class, 'getFavouriteRestaurants']);
 
-Route::get('/getFavouriteRestaurants/{customerID}', [CustomerController::class, 'getFavouriteRestaurants']);
+Route::get('/checkFavouriteRestaurant/{customerID}/{restaurantID}', [FavouriteController::class, 'checkFavouriteRestaurant']);
 
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
 
