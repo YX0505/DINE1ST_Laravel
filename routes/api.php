@@ -6,6 +6,7 @@ use App\Http\Controllers\Customer\CustomerController;
 use App\Http\Controllers\Customer\PreferencesController;
 use App\Http\Controllers\Customer\RestaurantController;
 use App\Http\Controllers\Customer\FavouriteController;
+use App\Http\Controllers\Customer\ReservationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -77,6 +78,8 @@ Route::post('/removeFromFavouriteRestaurant', [FavouriteController::class, 'remo
 Route::get('/getFavouriteRestaurants/{customerID}', [FavouriteController::class, 'getFavouriteRestaurants']);
 
 Route::get('/checkFavouriteRestaurant/{customerID}/{restaurantID}', [FavouriteController::class, 'checkFavouriteRestaurant']);
+
+Route::post('/saveReservation', [ReservationController::class, 'saveReservation']);
 
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
 

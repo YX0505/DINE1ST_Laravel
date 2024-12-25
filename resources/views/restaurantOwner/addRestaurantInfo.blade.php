@@ -47,6 +47,7 @@
                                         <label for="offday" class="block text-lg font-medium text-gray-700">Day Closed</label>
                                         <select name="offday" id="offday" class="mt-1 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
                                             <option value="" disabled selected hidden>Select rest day</option>
+                                            <option value="None">No Off Day</option>
                                             <option value="Monday">Monday</option>
                                             <option value="Tuesday">Tuesday</option>
                                             <option value="Wednesday">Wednesday</option>
