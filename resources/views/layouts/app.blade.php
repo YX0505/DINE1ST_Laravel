@@ -19,8 +19,8 @@
 </head>
 <body>
     <div id="app">
-        <div class="grid gap-0 md:h-screen md:grid-cols-3">
-            <div class="col-span-1 md:col-span-1 flex items-center justify-center bg-customBlue">
+        <div class="grid gap-0 md:h-screen md:grid-cols-4">
+            <div class="col-span-2 md:col-span-2 flex items-center justify-center bg-customBlue">
                 <div class="mx-auto max-w-md px-5 py-16 md:px-10 md:py-10">
                     <div class="mb-6 flex h-[250px] w-[250px] flex-col items-center justify-center md:mb-6 lg:mb-8">
                         <h2 class="text-center text-4xl font-bold mb-4 md:mb-6">WELCOME TO</h2>

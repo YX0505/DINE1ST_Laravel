@@ -33,7 +33,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
         [AdminController::class, 'customersIndex'])
         ->name('customer');
 
-    Route::get('/admin/searchCustomer',
+    Route::post('/admin/searchCustomer',
         [AdminController::class, 'searchCustomer'])
         ->name('searchCustomer');
 
@@ -53,7 +53,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
         [AdminController::class, 'restaurantIndex'])
         ->name('restaurant');
 
-    Route::get('/admin/searchRestaurant',
+    Route::post('/admin/searchRestaurant',
         [AdminController::class, 'searchRestaurant'])
         ->name('searchRestaurant');
 
@@ -73,7 +73,7 @@ Route::group(['middleware' => 'auth:admin'], function () {
         [AdminController::class, 'restaurantOwnerIndex'])
         ->name('restaurantOwner');
 
-    Route::get('/admin/searchOwner',
+    Route::post('/admin/searchOwner',
         [AdminController::class, 'searchOwner'])
         ->name('searchOwner');
 
@@ -88,19 +88,33 @@ Route::group(['middleware' => 'auth:admin'], function () {
     Route::get('/admin/deleteOwner/{id}',
         [AdminController::class,'deleteOwner'])
         ->name('deleteOwner');
+       
+    Route::get('/admin/content', 
+        [AdminController::class, 'showReviewRating'])
+        ->name('content');
+    
+     Route::post('/admin/searchReviewRating',
+        [AdminController::class, 'searchReviewRating'])
+        ->name('searchReviewRating');
 
-    Route::get('/admin/content', function () {
-        return view('admin.content');})->name('content');
+    Route::get('/admin/deleteReviewRating/{id}',
+        [AdminController::class,'deleteReviewRating'])
+        ->name('deleteReviewRating');
     
-    Route::get('/admin/customerAnalytics', function () {
-        return view('admin.customerAnalytics');})->name('customerAnalytics');
-    
+    Route::get('/admin/customerAnalytics', 
+        [AdminController::class, 'customerAnalytics'])
+        ->name('customerAnalytics');
+
     Route::get('/admin/restaurantAnalytics', function () {
         return view('admin.restaurantAnalytics');})->name('restaurantAnalytics');
     
     Route::get('/admin/feedback', 
         [AdminController::class, 'showFeedback'])
         ->name('feedback');
+
+    Route::post('/admin/searchFeedback',
+        [AdminController::class, 'searchFeedback'])
+        ->name('searchFeedback');
 
     Route::post('/admin/feedback/update', 
         [AdminController::class, 'updateStatus'])
@@ -153,10 +167,16 @@ Route::group(['middleware' => 'auth:restaurantOwner'], function () {
         [restaurantOwnerController::class,'deleteMenu'])
         ->name('deleteMenu');
 
-    Route::get('/restaurantOwner/reservation', function () {
-        return view('restaurantOwner.reservation');})->name('reservation');
+    Route::get('/restaurantOwner/reservation', 
+        [restaurantOwnerController::class, 'showReservation'])
+        ->name('reservation');
 
     Route::get('/restaurantOwner/reviewRating', 
         [restaurantOwnerController::class, 'showReviewRating'])
         ->name('reviewRating');
+
+    Route::post('/restaurantOwner/reservation/update', 
+        [restaurantOwnerController::class, 'updateStatus'])
+        ->name('updateStatus');
+
 });

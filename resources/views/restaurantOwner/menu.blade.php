@@ -128,7 +128,7 @@
             <tbody>
                @foreach ($menus as $menu)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">{{$menu->id}}</td>
+                  <td class="border px-2 py-2">M {{$menu->id}}</td>
                   <td class="border px-2 py-2">{{$menu->name}}</td>
                   <td class="border px-2 py-2">{{$menu->cuisine}}</td>
                   <td class="border px-2 py-2">{{$menu->category}}</td>

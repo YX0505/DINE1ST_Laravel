@@ -3,22 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Restaurant;
-use App\Models\Menu;
-use App\Models\ReviewRating;
 use Illuminate\Support\Facades\Http;
 use DB;
 use Auth;
+use App\Models\Restaurant;
+use App\Models\Menu;
+use App\Models\ReviewRating;
+use App\Models\Reservation;
 
 class restaurantOwnerController extends Controller{
 
     public function __construct(){
         $this->middleware('auth');
     }
-
-    public function index(){
-        return view('restaurant');
-    }   
 
     public function addRestaurantInfo(){
         $r = request();
@@ -119,7 +116,6 @@ class restaurantOwnerController extends Controller{
     public function addMenu(){
         $ownerID = auth()->user()->id;
 
-        // Fetch the restaurant for this owner
         $restaurant = Restaurant::where('ownerID', $ownerID)->first();
         if (!$restaurant) {
             return redirect()->back()->withErrors('You need to add a restaurant first.');
@@ -235,6 +231,19 @@ class restaurantOwnerController extends Controller{
     public function showReviewRating(){
         $reviews = ReviewRating::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
         return view('restaurantOwner.reviewRating')->with('reviews', $reviews);        
+    }
+
+    public function showReservation(){
+        $reservations = Reservation::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
+        return view('restaurantOwner.reservation')->with('reservations', $reservations);        
+    }
+
+    public function updateStatus(Request $request){
+        $reservation = Reservation::find($request->id);
+        $reservation->status = $request->status;
+        $reservation->save();
+
+        return response()->json(['success' => true, 'message' => 'Status updated successfully.']);
     }
 
 }

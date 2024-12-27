@@ -3,13 +3,21 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\RestaurantOwner;
-use App\Models\Restaurant;
+use Illuminate\Support\Facades\Http;
+use DB;
+use Auth;
 use App\Models\Customer;
+use App\Models\Restaurant;
+use App\Models\RestaurantOwner;
+use App\Models\ReviewRating;
 use App\Models\Feedback;
 use Carbon\Carbon;
 
 class AdminController extends Controller{
+
+    public function __construct(){
+        $this->middleware('auth');
+    }
 
     public function customersIndex(){
         $customers = Customer::all();
@@ -115,6 +123,12 @@ class AdminController extends Controller{
         'todayCustomerCount', 'yesterdayCustomerCount', 'customerPercentageChange', 'totalCustomerCount', 'monthlyCustomerCountCurrentYear', 'monthlyCustomerCountNextYear'));
     }
 
+    public function customerAnalytics(){
+        $customersData = $this->customersCalculation();
+        $totalCustomerCount = $customersData['totalCustomerCount'];
+        return view('admin.customerAnalytics', compact('totalCustomerCount'));
+    }
+    
     public function restaurantOwnerIndex(){
         $restaurantOwners = RestaurantOwner::all();
         return view('admin.restaurantOwner', ['restaurantOwners' => $restaurantOwners]);
@@ -124,11 +138,47 @@ class AdminController extends Controller{
         $restaurants = Restaurant::all();
         return view('admin.restaurant', ['restaurants' => $restaurants]);
     }
+    
+    public function searchCustomer(){
+        $r = request();
+        $name = $r->input('name');
+        $username = $r->input('username');
+        $phone = $r->input('phone');
+        $email = $r->input('email');
+        $datetime = $r->input('datetime');
 
-    public function searchCustomer(Request $request){
-        $search = $request->input('query');
-        $customers = Customer::where('name', 'LIKE', "%{$search}%")->get();
-        return view ('admin.customer')->with('customers', $customers);
+        $query = DB::table('customers');
+
+        if ($name != null && $name != '') {
+            $query->where('name', 'LIKE', '%' . $name . '%');
+        }
+
+        if ($username != null && $username != '') {
+            $query->where('username', 'LIKE', '%' . $username . '%');
+        }
+
+        if ($phone != null && $phone != '') {
+            $query->where('phone', 'LIKE', '%' . $phone . '%');
+        }
+
+        if ($email != null && $email != '') {
+            $query->where('email', 'LIKE', '%' . $email . '%');
+        }
+
+        $startDate = substr($datetime, 0, 16);
+        $endDate = substr($datetime, 20, 16);
+        $startDate = date('Y-m-d H:i:s', strtotime($startDate));
+        $endDate = date('Y-m-d H:i:s', strtotime($endDate));
+
+        if ($datetime != null && $datetime != '') {
+            $query->whereBetween('customers.created_at', [$startDate, $endDate]);
+        }
+
+        $customers = $query->get();
+
+        return view('admin.customer', [
+            'customers' => $customers,
+        ]);
     }
 
     public function editCustomerInfo($id) {
@@ -160,10 +210,46 @@ class AdminController extends Controller{
         return redirect()->route('customer')->with('deleteSuccess', 'Customer deleted successfully!');
     }
 
-    public function searchOwner(Request $request){
-        $search = $request->input('query');
-        $restaurantOwners = RestaurantOwner::where('name', 'LIKE', "%{$search}%")->get();
-        return view ('admin.restaurantOwner')->with('restaurantOwners', $restaurantOwners);
+    public function searchOwner(){
+        $r = request();
+        $name = $r->input('name');
+        $username = $r->input('username');
+        $phone = $r->input('phone');
+        $email = $r->input('email');
+        $datetime = $r->input('datetime');
+
+        $query = DB::table('restaurant_owners');
+
+        if ($name != null && $name != '') {
+            $query->where('name', 'LIKE', '%' . $name . '%');
+        }
+
+        if ($username != null && $username != '') {
+            $query->where('username', 'LIKE', '%' . $username . '%');
+        }
+
+        if ($phone != null && $phone != '') {
+            $query->where('phone', 'LIKE', '%' . $phone . '%');
+        }
+
+        if ($email != null && $email != '') {
+            $query->where('email', 'LIKE', '%' . $email . '%');
+        }
+
+        $startDate = substr($datetime, 0, 16);
+        $endDate = substr($datetime, 20, 16);
+        $startDate = date('Y-m-d H:i:s', strtotime($startDate));
+        $endDate = date('Y-m-d H:i:s', strtotime($endDate));
+
+        if ($datetime != null && $datetime != '') {
+            $query->whereBetween('restaurant_owners.created_at', [$startDate, $endDate]);
+        }
+
+        $restaurantOwners = $query->get();
+
+        return view('admin.restaurantOwner', [
+            'restaurantOwners' => $restaurantOwners,
+        ]);
     }
 
     public function editOwnerInfo($id) {
@@ -194,10 +280,37 @@ class AdminController extends Controller{
         return redirect()->route('restaurantOwner')->with('deleteSuccess', 'Restaurant Owner deleted successfully!');
     }
 
-    public function searchRestaurant(Request $request){
-        $search = $request->input('query');
-        $restaurants = Restaurant::where('name', 'LIKE', "%{$search}%")->get();
-        return view ('admin.restaurant')->with('restaurants', $restaurants);
+    public function searchRestaurant(){
+        $r = request();
+
+        $name = $r->input('name');
+        $cuisine = $r->input('cuisine');
+        $offday = $r->input('offday');
+        $address = $r->input('address');
+
+        $query = DB::table('restaurants');
+
+        if ($name != null && $name != '') {
+            $query->where('name', 'LIKE', '%' . $name . '%');
+        }
+
+        if ($cuisine != null && $cuisine != '') {
+            $query->where('restaurants.cuisine', '=', $cuisine);
+        }
+
+        if ($offday != null && $offday != '') {
+            $query->where('restaurants.offday', '=', $offday);
+        }
+
+        if ($address != null && $address != '') {
+            $query->where('address', 'LIKE', '%' . $address . '%');
+        }
+
+        $restaurants = $query->get();
+
+        return view('admin.restaurant', [
+            'restaurants' => $restaurants,
+        ]);
     }
 
     public function editRestaurantInfo($id) {
@@ -253,9 +366,97 @@ class AdminController extends Controller{
 
         return redirect()->route('restaurant')->with('deleteSuccess', 'Restaurant deleted successfully!');
     }
+
+    public function showReviewRating(){
+        $reviews = ReviewRating::all();
+        return view('admin.content')->with('reviews', $reviews);        
+    }
+
+    public function searchReviewRating(){
+        $r = request();
+
+        $customerID = $r->input('customerID');
+        $restaurantID = $r->input('restaurantID');
+        $review = $r->input('review');
+        $rating = $r->input('rating');
+
+        $query = DB::table('review_ratings');
+
+        if ($customerID != null && $customerID != '') {
+            $query->where('customerID', 'LIKE', '%' . $customerID . '%');
+        }
+
+        if ($restaurantID != null && $restaurantID != '') {
+            $query->where('restaurantID', 'LIKE', '%' . $restaurantID . '%');
+        }
+
+        if ($review != null && $review != '') {
+            $query->where('review', 'LIKE', '%' . $review . '%');
+        }
+
+        if ($rating != null && $rating != '') {
+            $query->where('restaurants.rating', '=', $rating);
+        }
+
+        $reviews = $query->get();
+
+        return view('admin.content', [
+            'reviews' => $reviews,
+        ]);
+    }
+
+    public function deleteReviewRating($id){
+        $reviews = ReviewRating::find($id);
+        $reviews->delete();
+
+        return redirect()->route('content')->with('deleteSuccess', 'Review deleted successfully!');
+    }
+
     public function showFeedback(){
         $feedbacks = Feedback::all();
         return view('admin.feedback', ['feedbacks' => $feedbacks]);
+    }
+
+    public function searchFeedback(){
+        $r = request();
+        $improvement = $r->input('improvement');
+        $bugs = $r->input('bugs');
+        $rating = $r->input('rating');
+        $status = $r->input('status');
+        $datetime = $r->input('datetime');
+
+        $query = DB::table('feedback');
+
+        if ($improvement != null && $improvement != '') {
+            $query->where('improvement', 'LIKE', '%' . $improvement . '%');
+        }
+
+        if ($bugs != null && $bugs != '') {
+            $query->where('bugs', 'LIKE', '%' . $bugs . '%');
+        }
+
+        if ($rating != null && $rating != '') {
+            $query->where('feedback.rating', '=', $rating);
+        }
+
+        if ($status != null && $status != '') {
+            $query->where('feedback.status', '=', $status);
+        }
+
+        $startDate = substr($datetime, 0, 16);
+        $endDate = substr($datetime, 20, 16);
+        $startDate = date('Y-m-d H:i:s', strtotime($startDate));
+        $endDate = date('Y-m-d H:i:s', strtotime($endDate));
+
+        if ($datetime != null && $datetime != '') {
+            $query->whereBetween('feedback.created_at', [$startDate, $endDate]);
+        }
+
+        $feedbacks = $query->get();
+
+        return view('admin.feedback', [
+            'feedbacks' => $feedbacks,
+        ]);
     }
 
     public function updateStatus(Request $request){

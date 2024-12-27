@@ -71,25 +71,68 @@
                   <th class="border px-2 py-2 text-left">Date</th>
                   <th class="border px-2 py-2 text-left">Time</th>
                   <th class="border px-2 py-2 text-left">Num Of Pax</th>
+                  <th class="border px-2 py-2 text-left">Special Requests</th>
                   <th class="border px-2 py-2 text-left">Status</th>
                   <th class="border px-2 py-2 text-left">Action</th>
                </tr>
             </thead>
             <tbody>
+               @foreach ($reservations as $reservation)
                <tr class="hover:bg-gray-50">
-                  <td class="border px-2 py-2">1</td>
-                  <td class="border px-2 py-2">CUST002</td>
-                  <td class="border px-2 py-2">13/09/2024</td>
-                  <td class="border px-2 py-2">10:00am</td>
-                  <td class="border px-2 py-2">4</td>
-                  <td class="border px-2 py-2">In Progress</td>
+                  <td class="border px-2 py-2">RE {{ $reservation->id }}</td>
+                  <td class="border px-2 py-2">{{ $reservation->customerID }}</td>
+                  <td class="border px-2 py-2">{{ $reservation->date }}</td>
+                  <td class="border px-2 py-2">{{ $reservation->time }}</td>
+                  <td class="border px-2 py-2">{{ $reservation->numPax }}</td>
+                  <td class="border px-2 py-2">{{ $reservation->special_requests }}</td>
                   <td class="border px-2 py-2">
-                     <button class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded">Edit</button>
-                     <button class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">Delete</button>
+                     @if ($reservation->status == 'Pending')
+                        <span class="bg-gray-200 text-gray-800 px-3 py-1 rounded-full">{{ $reservation->status }}</span>
+                     @elseif ($reservation->status == 'Approve')
+                        <span class="bg-green-200 text-green-800 px-3 py-1 rounded-full">{{ $reservation->status }}</span>
+                     @elseif ($reservation->status == 'Reject')
+                        <span class="bg-red-200 text-red-800 px-3 py-1 rounded-full">{{ $reservation->status }}</span>
+                     @endif
+                  </td>
+                  <td class="border px-2 py-2">
+                     <button
+                        class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded approve-btn" data-id="{{ $reservation->id }}" data-status="Approve">
+                        Approve
+                     </button>
+                     <button
+                        class="ml-4 bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded reject-btn"  data-id="{{ $reservation->id }}"
+                        data-status="Reject">
+                        Reject
+                     </button>
                   </td>
                </tr>
+               @endforeach
             </tbody>
          </table>
+      </div>
+      <script>
+         document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function () {
+               const reservationID = this.getAttribute('data-id');
+               const newStatus = this.getAttribute('data-status');
+
+               fetch('/restaurantOwner/reservation/update', {
+                  method: 'POST',
+                  headers: {
+                     'Content-Type': 'application/json',
+                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                  },
+                  body: JSON.stringify({ id: reservationID, status: newStatus })
+               })
+               .then(response => response.json())
+               .then(data => {
+                  if (data.success) {
+                     location.reload();
+                  }
+               });
+            });
+         });
+      </script>
    </div>
 </div>
 

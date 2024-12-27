@@ -82,4 +82,21 @@ class ReservationController extends Controller{
         return response()->json(['success' => true, 'reservation' => $reservation], 201);
     }
 
+    public function getReservations($customerID){
+        $reservations= Reservation::where('customerID', $customerID)->get();
+        return response()->json(['reservations' => $reservations], 200);
+    }
+
+    public function deleteReservation($reservationID){
+        $reservation = Reservation::find($reservationID);
+
+        if (!$reservation) {
+            return response()->json(['error' => 'Reservation not found'], 404);
+        }
+
+        $reservation->delete();
+
+        return response()->json(['success' => true, 'message' => 'Reservation deleted successfully'], 200);
+    }
+
 }

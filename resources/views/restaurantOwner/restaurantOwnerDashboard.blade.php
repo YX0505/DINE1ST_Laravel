@@ -13,7 +13,7 @@
                <div class="flex items-center">
                   <div class="flex-shrink-0">
                      <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900 block">10</span>
-                     <h3 class="text-base font-normal text-gray-500 block">Customer Views (Today)</h3><br>
+                     <h3 class="text-base font-normal text-gray-500 block">Customers Favourites</h3><br>
                      <div class="font-bold text-green-500 text-base flex">
                         <span>14.6% <i class='fas fa-arrow-up'></i></span>
                      </div>

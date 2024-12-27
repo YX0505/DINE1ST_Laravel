@@ -81,5 +81,8 @@ Route::get('/checkFavouriteRestaurant/{customerID}/{restaurantID}', [FavouriteCo
 
 Route::post('/saveReservation', [ReservationController::class, 'saveReservation']);
 
-Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
+Route::get('/getReservations/{customerID}', [ReservationController::class, 'getReservations']);
 
+Route::post('/deleteReservation/{reservationID}', [ReservationController::class, 'deleteReservation']);
+
+Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);

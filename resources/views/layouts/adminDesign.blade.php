@@ -25,6 +25,10 @@
             } else {
                 menu.classList.add("hidden");
             }
+            const details = document.querySelectorAll("details");
+            details.forEach((detail) => {
+                detail.removeAttribute("open");
+            });
         }        
     </script>
 
@@ -45,10 +49,18 @@
                 </a>
                 <a href="{{ route('customer') }}"
                     class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ Route::current()->getName() == 'customer' ? 'bg-darkBlue text-white' : '' }}">
+                        {{ Route::current()->getName() == 'customer' || Route::current()->getName() == 'searchCustomer' || Route::current()->getName() == 'editCustomerInfo' ? 'bg-darkBlue text-white' : '' }}">
                     <i class="fa-solid fa-user pr-2"></i>Customer
                 </a>
-                <details class="group" {{ Route::current()->getName() == 'restaurantOwner' || Route::current()->getName() == 'restaurant' ? 'open' : '' }}>
+                <details class="group" {{ Route::current()->getName() == 'restaurantOwner' || 
+                                        Route::current()->getName() == 'searchOwner' || 
+                                        Route::current()->getName() == 'editOwnerInfo' || 
+                                        Route::current()->getName() == 'restaurant' || 
+                                        Route::current()->getName() == 'searchRestaurant' || 
+                                        Route::current()->getName() == 'adminEditRestaurantInfo' || 
+                                        Route::current()->getName() == 'content' ||
+                                        Route::current()->getName() == 'searchReviewRating'
+                                        ? 'open' : '' }}>
                     <summary class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white cursor-pointer">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
@@ -62,24 +74,27 @@
                         <li>
                             <a href="{{ route('restaurantOwner') }}"
                             class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                                    {{ Route::current()->getName() == 'restaurantOwner' ? 'bg-darkBlue text-white' : '' }}">
+                                    {{ Route::current()->getName() == 'restaurantOwner' || Route::current()->getName() == 'searchOwner' || Route::current()->getName() == 'editOwnerInfo' ? 'bg-darkBlue text-white' : '' }}">
                                 <i class="fa-solid fa-address-card pr-2"></i>Restaurant Owner
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('restaurant') }}"
                             class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                                    {{ Route::current()->getName() == 'restaurant' ? 'bg-darkBlue text-white' : '' }}">
+                                    {{ Route::current()->getName() == 'restaurant' || Route::current()->getName() == 'searchRestaurant' || Route::current()->getName() == 'adminEditRestaurantInfo' ? 'bg-darkBlue text-white' : '' }}">
                                 <i class="fa-solid fa-utensils pr-2"></i>Restaurant List
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('content') }}"
+                            class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
+                                {{ Route::current()->getName() == 'content' || Route::current()->getName() == 'searchReviewRating' ? 'bg-darkBlue text-white' : '' }}">
+                                <i class="fa-solid fa-file-lines pr-2"></i>Review and Rating
                             </a>
                         </li>
                     </ul>
                 </details>
-                <a href="{{ route('content') }}"
-                    class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ Route::current()->getName() == 'content' ? 'bg-darkBlue text-white' : '' }}">
-                    <i class="fa-solid fa-file-lines pr-2"></i>Content
-                </a>
+               
                 <details class="group" {{ Route::current()->getName() == 'customerAnalytics' || Route::current()->getName() == 'restaurantAnalytics' ? 'open' : '' }}>
                     <summary class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white cursor-pointer">
                         <div class="flex items-center justify-between">
@@ -109,13 +124,13 @@
                 </details>
                 <a href="{{ route('feedback') }}"
                     class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ Route::current()->getName() == 'feedback' ? 'bg-darkBlue text-white' : '' }}">
+                        {{ Route::current()->getName() == 'feedback' || Route::current()->getName() == 'searchFeedback' ? 'bg-darkBlue text-white' : '' }}">
                     <i class="fa-solid fa-comment pr-2"></i>Feedback
                 </a>
                 
-                <div class="p-2 border-t border-gray-300 mt-24">
+                <div class="p-2 border-t border-gray-300 mt-32">
                     <div class="flex items-center pr-2">
-                        <div class="absolute -bottom-1 left-5 w-36 origin-bottom-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5 focus:outline-none hidden" 
+                        <div class="absolute bottom-0 left-5 w-36 origin-bottom-right rounded-md bg-white py-2 shadow-lg ring-1 ring-black/5 focus:outline-none hidden" 
                                 id="user-menu" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -130,7 +145,7 @@
                                     <button type="button" class="relative flex max-w-xs items-center rounded-full bg-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
                                             id="user-menu-button" aria-expanded="false" aria-haspopup="true" onclick="toggleMenu()">
                                         <span class="sr-only">Open user menu</span>
-                                        <img class="size-10 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="User profile"/>
+                                        <img class="size-10 rounded-full" src="https://pics.craiyon.com/2024-12-27/36sGvc-AS-y2ZcYg457LUw.webp" alt="Profile Pic"/>
                                     </button>
                                 @endauth
                             @else
@@ -144,7 +159,7 @@
                                         {{ Auth::user()->name }} 
                             </div>
                             <div class="text-sm text-gray-400 pl-4">Admin</div>
-                            @endauth
+                                    @endauth
                                 @endif
                         </div>
                     </div>
@@ -167,9 +182,20 @@
         </div>
 
         <script>
-        document.getElementById('menu-toggle').addEventListener('click', () => {
-            document.querySelector('aside').classList.toggle('-translate-x-full');
-        });
+            document.getElementById('menu-toggle').addEventListener('click', () => {
+                document.querySelector('aside').classList.toggle('-translate-x-full');
+            });
+        </script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                flatpickr("#date_range", {
+                        mode: "range",
+                        enableTime: true,
+                        dateFormat: "Y-m-d H:i",
+                        time_24hr: true,
+                });
+            });
         </script>
 
     </div>

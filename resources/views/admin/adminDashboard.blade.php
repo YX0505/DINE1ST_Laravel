@@ -1,5 +1,40 @@
 @extends('layouts.adminDesign')
 @section('content')
+<script>
+   document.addEventListener('DOMContentLoaded', () => {
+      const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+      const storageKey = 'dailyTasks';
+      const resetKey = 'tasksResetTime';
+      const resetInterval = 24 * 60 * 60 * 1000; 
+
+      const loadCheckboxStates = () => {
+         const savedStates = JSON.parse(localStorage.getItem(storageKey)) || {};
+         const lastReset = parseInt(localStorage.getItem(resetKey), 10) || 0;
+         const now = Date.now();
+
+         if (now - lastReset > resetInterval) {
+               localStorage.setItem(resetKey, now);
+               localStorage.removeItem(storageKey);
+               return {};
+         }
+         return savedStates;
+      };
+
+      const saveCheckboxStates = (states) => {
+         localStorage.setItem(storageKey, JSON.stringify(states));
+      };
+
+      const states = loadCheckboxStates();
+      checkboxes.forEach((checkbox, index) => {
+         checkbox.checked = states[index] || false;
+
+         checkbox.addEventListener('change', () => {
+               states[index] = checkbox.checked;
+               saveCheckboxStates(states);
+         });
+      });
+   });
+</script>
 
 <div class="flex-1 flex flex-col">
    <header class="bg-white shadow-md py-4 px-6 flex items-center justify-between border-b border-gray-200">
@@ -86,7 +121,7 @@
          <div class="mt-4 w-full">
             <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8">
                <div class="flex justify-between">
-                  <h3 class="text-lg font-semibold text-gray-800">Statistics</h3><br> 
+                  <h3 class="text-lg font-semibold text-gray-800">Statistics (Total Customers vs Total Restaurant Owners)</h3><br> 
                   <select name="year" id="yearSelector" class="form-select w-24 ml-4">
                      <option value="2024">2024</option>
                      <option value="2025">2025</option>
@@ -217,56 +252,46 @@
             </div>
          </div>
 
-         <div class="mt-4 grid gap-4 md:grid-cols-3">
-            <div class="col-span-2 md:col-span-2 flex">
+         <div class="mt-4 w-full gap-4">
+            <div class="flex">
                <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
-                  <h3 class="text-lg font-semibold text-gray-800">Recent Tasks</h3>
+                  <h3 class="text-lg font-semibold text-gray-800">Daily Tasks</h3>
                   <table class="border-collapse md:table w-full">
                      <thead class="bg-gray-200 text-gray-600">
                         <tr>
                            <th class="border px-2 py-2 text-left">Activity</th>
-                           <th class="border px-2 py-2 text-left">Date</th>
                            <th class="border px-2 py-2 text-left">Reason</th>
                            <th class="border px-2 py-2 text-left">Status</th>
                         </tr>
                      </thead>
                      <tbody>
                         <tr class="hover:bg-gray-50">
-                           <td class="border px-2 py-2">Approved Restaurant</td>
-                           <td class="border px-2 py-2">02/08/2024</td>
-                           <td class="border px-2 py-2">Tally with SSM</td>
-                           <td class="border px-2 py-2">Completed</td>
+                           <td class="border px-2 py-2">Check Customer</td>
+                           <td class="border px-2 py-2">Check if there is any illegal action</td>
+                           <td class="border px-2 py-2"><input type="checkbox"></td>
                         </tr>
                         <tr class="hover:bg-gray-50">
-                           <td class="border px-2 py-2">Review Review & Rating</td>
-                           <td class="border px-2 py-2">10/09/2024</td>
-                           <td class="border px-2 py-2">Check Comment</td>
-                           <td class="border px-2 py-2">In Progress</td>
+                           <td class="border px-2 py-2">Check Restaurant</td>
+                           <td class="border px-2 py-2">Check if there is no fake restaurants registered</td>
+                           <td class="border px-2 py-2"><input type="checkbox"></td>
                         </tr>
                         <tr class="hover:bg-gray-50">
-                           <td class="border px-2 py-2">Delete user</td>
-                           <td class="border px-2 py-2">15/12/2024</td>
-                           <td class="border px-2 py-2">Illegal Action</td>
-                           <td class="border px-2 py-2">Completed</td>
+                           <td class="border px-2 py-2">Check Restaurant Owner</td>
+                           <td class="border px-2 py-2">Check if there is any illegal action</td>
+                           <td class="border px-2 py-2"><input type="checkbox"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                           <td class="border px-2 py-2">Check Review and Rating</td>
+                           <td class="border px-2 py-2">Check if there is any sensitive content</td>
+                           <td class="border px-2 py-2"><input type="checkbox"></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                           <td class="border px-2 py-2">Review feedback</td>
+                           <td class="border px-2 py-2">Do amendment if needed</td>
+                           <td class="border px-2 py-2"><input type="checkbox"></td>
                         </tr>
                      </tbody>
                   </table>
-               </div>
-            </div>
-            <div class="col-span-1 md:col-span-1 flex">
-               <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8">
-                  <h3 class="text-lg font-semibold text-gray-800">Activities</h3><br>
-                  <div class="flex items-center p-4">
-                     <img src="/images/profile.jpeg" alt="" class="h-10 w-10 flex-none rounded-full">
-                     <div class="flex-auto">
-                        <div class="font-medium">
-                           Emily Selman
-                        </div>
-                        <div class="mt-1 text-slate-700 text-gray-500">
-                           Check user activity and restaurant
-                        </div>
-                     </div>
-                  </div>
                </div>
             </div>
          </div>
