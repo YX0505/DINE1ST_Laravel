@@ -4,8 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\LoginRoleController;
 use App\Http\Controllers\Auth\RegisterRoleController;
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\restaurantOwnerController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\RestaurantOwner\restaurantOwnerController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -101,12 +101,13 @@ Route::group(['middleware' => 'auth:admin'], function () {
         [AdminController::class,'deleteReviewRating'])
         ->name('deleteReviewRating');
     
-    Route::get('/admin/customerAnalytics', 
-        [AdminController::class, 'customerAnalytics'])
-        ->name('customerAnalytics');
+    Route::get('/admin/userAnalytics', 
+        [AdminController::class, 'userAnalytics'])
+        ->name('userAnalytics');
 
-    Route::get('/admin/restaurantAnalytics', function () {
-        return view('admin.restaurantAnalytics');})->name('restaurantAnalytics');
+    Route::get('/admin/restaurantAnalytics', 
+        [AdminController::class, 'restaurantAnalytics'])
+        ->name('restaurantAnalytics');
     
     Route::get('/admin/feedback', 
         [AdminController::class, 'showFeedback'])

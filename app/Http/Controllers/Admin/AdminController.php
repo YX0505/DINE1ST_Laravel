@@ -1,15 +1,17 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use App\Http\Controllers\Controller;
 use DB;
 use Auth;
 use App\Models\Customer;
 use App\Models\Restaurant;
 use App\Models\RestaurantOwner;
 use App\Models\ReviewRating;
+use App\Models\Reservation;
 use App\Models\Feedback;
 use Carbon\Carbon;
 
@@ -94,12 +96,20 @@ class AdminController extends Controller{
     
     public function adminDashboard(){
         $ownersData = $this->restaurantOwnersCalculation();
-        $todayOwnerCount = $ownersData['todayOwnerCount'];
-        $yesterdayOwnerCount = $ownersData['yesterdayOwnerCount'];
         $totalOwnerCount = $ownersData['totalOwnerCount'];
         $monthlyOwnerCountCurrentYear = $ownersData['monthlyOwnerCountCurrentYear'];
         $monthlyOwnerCountNextYear = $ownersData['monthlyOwnerCountNextYear'];
 
+        $customersData = $this->customersCalculation();
+        $totalCustomerCount = $customersData['totalCustomerCount'];
+        $monthlyCustomerCountCurrentYear = $customersData['monthlyCustomerCountCurrentYear'];
+        $monthlyCustomerCountNextYear = $customersData['monthlyCustomerCountNextYear'];
+
+        return view('admin.adminDashboard', compact('totalOwnerCount', 'monthlyOwnerCountCurrentYear', 'monthlyOwnerCountNextYear', 
+        'totalCustomerCount', 'monthlyCustomerCountCurrentYear', 'monthlyCustomerCountNextYear'));
+    }
+
+    public function userAnalytics(){
         $customersData = $this->customersCalculation();
         $todayCustomerCount = $customersData['todayCustomerCount'];
         $yesterdayCustomerCount = $customersData['yesterdayCustomerCount'];
@@ -107,28 +117,153 @@ class AdminController extends Controller{
         $monthlyCustomerCountCurrentYear = $customersData['monthlyCustomerCountCurrentYear'];
         $monthlyCustomerCountNextYear = $customersData['monthlyCustomerCountNextYear'];
 
-        if ($yesterdayOwnerCount > 0) {
-            $ownerPercentageChange = (($todayOwnerCount - $yesterdayOwnerCount) / $yesterdayOwnerCount) * 100;
-        } else {
-            $ownerPercentageChange = $todayOwnerCount > 0 ? 100 : 0; 
-        }
+        $ownersData = $this->restaurantOwnersCalculation();
+        $todayOwnerCount = $ownersData['todayOwnerCount'];
+        $yesterdayOwnerCount = $ownersData['yesterdayOwnerCount'];
+        $totalOwnerCount = $ownersData['totalOwnerCount'];
+        $monthlyOwnerCountCurrentYear = $ownersData['monthlyOwnerCountCurrentYear'];
+        $monthlyOwnerCountNextYear = $ownersData['monthlyOwnerCountNextYear'];
 
         if ($yesterdayCustomerCount > 0) {
             $customerPercentageChange = (($todayCustomerCount - $yesterdayCustomerCount) / $yesterdayCustomerCount) * 100;
         } else {
             $customerPercentageChange = $todayCustomerCount > 0 ? 100 : 0;
         }
+        
+        if ($yesterdayOwnerCount > 0) {
+            $ownerPercentageChange = (($todayOwnerCount - $yesterdayOwnerCount) / $yesterdayOwnerCount) * 100;
+        } else {
+            $ownerPercentageChange = $todayOwnerCount > 0 ? 100 : 0; 
+        }
 
-        return view('admin.adminDashboard', compact('todayOwnerCount', 'yesterdayOwnerCount', 'ownerPercentageChange', 'totalOwnerCount', 'monthlyOwnerCountCurrentYear', 'monthlyOwnerCountNextYear', 
-        'todayCustomerCount', 'yesterdayCustomerCount', 'customerPercentageChange', 'totalCustomerCount', 'monthlyCustomerCountCurrentYear', 'monthlyCustomerCountNextYear'));
-    }
+        $r= request();
+        $datetime = $r->input('datetime');
+        $xValues = [];
+        $yValues1 = [];
+        $yValues2 = [];
+    
+        if ($datetime) {
+            $startDate = substr($datetime, 0, 16);
+            $endDate = substr($datetime, 20, 16);
+            $startDate = date('Y-m-d', strtotime($startDate));
+            $endDate = date('Y-m-d', strtotime($endDate));
+    
+            $period = new \DatePeriod(
+                new \DateTime($startDate),
+                new \DateInterval('P1D'),
+                (new \DateTime($endDate))->modify('+1 day')
+            );
+    
+            foreach ($period as $date) {
+                $currentDate = $date->format('Y-m-d');
+                $xValues[] = $currentDate;
+    
+                $yValues1[] = DB::table('customers')
+                    ->whereDate('created_at', $currentDate)
+                    ->count();
+    
+                $yValues2[] = DB::table('restaurant_owners')
+                    ->whereDate('created_at', $currentDate)
+                    ->count();
+            }
+        }
+        
+        $generalPreferences = DB::table('customer_general_preferences')->get();
+    
+        $GPfields = [
+            'gender', 'age', 'weight_(kg)', 'height_(m)', 'occupation', 'goal', 
+            'activity_levels', 'meal_times_in_a_day', 'social_dining_preference', 
+            'preferred_flavour', 'preferred_flavour_level', 'favourite_cuisine1', 
+            'favourite_cuisine2', 'favourite_cuisine3', 'favourite_food', 
+            'diet_restrictions', 'allergies'
+        ];
+    
+        $totalGPFields = count($GPfields);
+        $results = [];
+    
+        foreach ($generalPreferences as $generalPreference) {
+            $totalGPFilledFields = 0;
+    
+            foreach ($GPfields as $GPfield) {
+                if (!empty($generalPreference->$GPfield) && ($generalPreference->$GPfield!='null')) {
+                    $totalGPFilledFields++;
+                }
+            }
+            
+            $GPpercentage = ($totalGPFilledFields / $totalGPFields) * 100;
+    
+            $extendedPreferences = DB::table('customer_extended_preferences')
+                ->where('customerID', $generalPreference->customerID)
+                ->first();
+            
+            $EPfields = [
+                'dining_option1', 'dining_option2', 'dining_option3', 'preferred_dining_location', 
+                'occasion', 'ambiance', 'special_requirements', 'acceptable_price_range', 
+                'interested_recipe', 'cooking_skills', 'cooking_goals', 'unwanted_ingredients', 
+                'kitchen_tools'
+            ];
+    
+            $totalEPFields = count($EPfields);
+    
+            $totalEPFilledFields = 0;
+    
+            foreach ($EPfields as $EPfield) {
+                if (!empty($extendedPreferences->$EPfield) && ($extendedPreferences->$EPfield!='null')) {
+                    $totalEPFilledFields++;
+                }
+            }
+    
+            $EPpercentage = ($totalEPFilledFields / $totalEPFields) * 100;
+    
+            $results[] = [
+                'customerID' => $generalPreference->customerID,
+                'GPcompletion' => round($GPpercentage, 2),
+                'EPcompletion' => round($EPpercentage, 2),
+            ];
+        }
 
-    public function customerAnalytics(){
-        $customersData = $this->customersCalculation();
-        $totalCustomerCount = $customersData['totalCustomerCount'];
-        return view('admin.customerAnalytics', compact('totalCustomerCount'));
+        return view('admin.userAnalytics', compact('todayOwnerCount', 'yesterdayOwnerCount', 'ownerPercentageChange', 'totalOwnerCount', 'monthlyOwnerCountCurrentYear', 'monthlyOwnerCountNextYear', 
+            'todayCustomerCount', 'yesterdayCustomerCount', 'customerPercentageChange', 'totalCustomerCount', 'monthlyCustomerCountCurrentYear', 'monthlyCustomerCountNextYear',
+            'xValues', 'yValues1', 'yValues2'), ['results' => $results]);
     }
     
+    public function restaurantCalculation(){
+        $totalRestaurants = Restaurant::count();
+        $totalReviews = ReviewRating::count();
+        $totalReservations = Reservation::count();
+        
+        return [
+            'totalRestaurants' => $totalRestaurants,
+            'totalReviews' => $totalReviews,
+            'totalReservations' => $totalReservations
+        ];
+    }
+
+    public function restaurantAnalytics(){
+        $restaurantData = $this->restaurantCalculation();
+        $totalRestaurants = $restaurantData['totalRestaurants'];
+        $totalReviews = $restaurantData['totalReviews'];
+        $totalReservations = $restaurantData['totalReservations'];
+        
+        $r = request();        
+        $restaurants = Restaurant::all();
+        $restaurantName = '';
+        $reviewRating = 0;
+        $reservationCount = 0;
+
+        if ($r->has('restaurantID')) {
+            $restaurantID = $r->input('restaurantID');
+            $restaurant = Restaurant::find($restaurantID);
+
+            if ($restaurant) {
+                $restaurantName = $restaurant->name;
+                $reviewRating = ReviewRating::where('restaurantID', $restaurantID)->count();
+                $reservationCount = Reservation::where('restaurantID', $restaurantID)->count();
+            }
+        }
+        return view('admin.restaurantAnalytics', compact('totalRestaurants', 'totalReviews', 'totalReservations', 'restaurants', 'restaurantName', 'reviewRating', 'reservationCount'), ['restaurants' => $restaurants]);
+    }
+
     public function restaurantOwnerIndex(){
         $restaurantOwners = RestaurantOwner::all();
         return view('admin.restaurantOwner', ['restaurantOwners' => $restaurantOwners]);

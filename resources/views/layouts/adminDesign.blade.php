@@ -95,7 +95,7 @@
                     </ul>
                 </details>
                
-                <details class="group" {{ Route::current()->getName() == 'customerAnalytics' || Route::current()->getName() == 'restaurantAnalytics' ? 'open' : '' }}>
+                <details class="group" {{ Route::current()->getName() == 'userAnalytics' || Route::current()->getName() == 'restaurantAnalytics' ? 'open' : '' }}>
                     <summary class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white cursor-pointer">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
@@ -107,10 +107,10 @@
                     </summary>
                     <ul class="py-2">
                         <li>
-                            <a href="{{ route('customerAnalytics') }}"
+                            <a href="{{ route('userAnalytics') }}"
                             class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                                    {{ Route::current()->getName() == 'customerAnalytics' ? 'bg-darkBlue text-white' : '' }}">
-                                <i class="fa-solid fa-user pr-2"></i>Customer Activities
+                                    {{ Route::current()->getName() == 'userAnalytics' ? 'bg-darkBlue text-white' : '' }}">
+                                <i class="fa-solid fa-user pr-2"></i>User Activities
                             </a>
                         </li>
                         <li>
