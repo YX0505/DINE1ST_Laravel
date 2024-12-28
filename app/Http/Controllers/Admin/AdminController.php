@@ -76,14 +76,14 @@ class AdminController extends Controller{
                                                     ->count();
             }
 
-            $monthlyOwnerCountNextYear = [];
-            $nextYear = $currentYear + 1;
+        $monthlyOwnerCountNextYear = [];
+        $nextYear = $currentYear + 1;
             for ($month = 1; $month <= 12; $month++) {
-                $monthlyOwnerCountNextYear[Carbon::createFromDate($nextYear, $month)
-                    ->format('F')] = RestaurantOwner::whereYear('created_at', $nextYear)
-                                                    ->whereMonth('created_at', $month)
-                                                    ->count();
-            }
+            $monthlyOwnerCountNextYear[Carbon::createFromDate($nextYear, $month)
+                ->format('F')] = RestaurantOwner::whereYear('created_at', $nextYear)
+                                                ->whereMonth('created_at', $month)
+                                                ->count();
+        }
 
         return [
             'todayOwnerCount' => $todayOwnerCount,
@@ -507,7 +507,7 @@ class AdminController extends Controller{
         return view('admin.content')->with('reviews', $reviews);        
     }
 
-    public function searchReviewRating(){
+    public function searchContent(){
         $r = request();
 
         $customerID = $r->input('customerID');
@@ -530,7 +530,7 @@ class AdminController extends Controller{
         }
 
         if ($rating != null && $rating != '') {
-            $query->where('restaurants.rating', '=', $rating);
+            $query->where('review_ratings.rating', '=', $rating);
         }
 
         $reviews = $query->get();

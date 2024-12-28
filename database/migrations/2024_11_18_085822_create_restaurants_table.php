@@ -13,11 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('restaurants', function (Blueprint $table) {
+        Schema::table('restaurants', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
             $table->string('name');
-            $table->string('ownerID');
+            $table->foreignId('ownerID')->constrained('restaurant_owners')->onDelete('cascade');
             $table->string('description');
             $table->string('phone');
             $table->string('address');

@@ -11,11 +11,89 @@ use App\Models\Restaurant;
 use App\Models\Menu;
 use App\Models\ReviewRating;
 use App\Models\Reservation;
+use Carbon\Carbon;
 
 class restaurantOwnerController extends Controller{
 
     public function __construct(){
         $this->middleware('auth');
+    }
+
+    public function restaurantCalculation(){
+        $restaurantID = Restaurant::where('ownerID', Auth::id())->first()->id;
+
+        $countFavourites = DB::table('favourite_restaurants')
+            ->where('restaurantID', $restaurantID)
+            ->count('customerID');
+        
+        $totalReview = DB::table('review_ratings')
+            ->where('restaurantID', $restaurantID)
+            ->count('customerID');
+
+        $totalReservation = DB::table('reservations')
+            ->where('restaurantID', $restaurantID)
+            ->count('customerID');
+
+        $currentYear = 2024;
+        $nextYear = 2025;
+        
+        $monthlyAvgReviewCurrentYear = [];
+        $monthlyAvgReviewNextYear = [];
+        
+        for ($month = 1; $month <= 12; $month++) {
+            $monthlyAvgReviewCurrentYear[Carbon::createFromDate($currentYear, $month)->format('F')] = ReviewRating::whereYear('created_at', $currentYear)
+                ->whereMonth('created_at', $month)
+                ->avg('rating');
+        
+            $monthlyAvgReviewNextYear[Carbon::createFromDate($nextYear, $month)->format('F')] = ReviewRating::whereYear('created_at', $nextYear)
+                ->whereMonth('created_at', $month)
+                ->avg('rating');
+        }
+
+        $todayReservationCount = Reservation::whereDate('created_at', Carbon::today())->count();
+        $yesterdayReservationCount = Reservation::whereDate('created_at', Carbon::yesterday())->count();
+
+        $todayReviewCount = ReviewRating::whereDate('created_at', Carbon::today())->count();
+        $yesterdayReviewCount = ReviewRating::whereDate('created_at', Carbon::yesterday())->count();
+
+        return [
+            'countFavourites' => $countFavourites,
+            'totalReview' => $totalReview,
+            'totalReservation' => $totalReservation,
+            'todayReservationCount' => $todayReservationCount,
+            'yesterdayReservationCount' => $yesterdayReservationCount,
+            'todayReviewCount' => $todayReviewCount,
+            'yesterdayReviewCount' => $yesterdayReviewCount,
+            'monthlyAvgReviewCurrentYear' => $monthlyAvgReviewCurrentYear,
+            'monthlyAvgReviewNextYear' => $monthlyAvgReviewNextYear,
+        ];
+    }
+
+    public function restaurantOwnerDashboard(){
+        $customersData = $this->restaurantCalculation();
+        $countFavourites = $customersData['countFavourites'];
+        $totalReview = $customersData['totalReview'];
+        $totalReservation = $customersData['totalReservation'];
+        $monthlyAvgReviewCurrentYear = $customersData['monthlyAvgReviewCurrentYear'];
+        $monthlyAvgReviewNextYear = $customersData['monthlyAvgReviewNextYear'];
+        $todayReservationCount = $customersData['todayReservationCount'];
+        $yesterdayReservationCount = $customersData['yesterdayReservationCount'];
+        $todayReviewCount = $customersData['todayReviewCount'];
+        $yesterdayReviewCount = $customersData['yesterdayReviewCount'];
+
+        if ($yesterdayReservationCount > 0) {
+            $reservationPercentageChange = (($todayReservationCount - $yesterdayReservationCount) / $yesterdayReservationCount) * 100;
+        } else {
+            $reservationPercentageChange = $todayReservationCount > 0 ? 100 : 0;
+        }
+        
+        if ($yesterdayReviewCount > 0) {
+            $reviewPercentageChange = (($todayReviewCount - $yesterdayReviewCount) / $yesterdayReviewCount) * 100;
+        } else {
+            $reviewPercentageChange = $todayReviewCount > 0 ? 100 : 0; 
+        }
+
+        return view('restaurantOwner.restaurantOwnerDashboard', compact('countFavourites', 'totalReview', 'totalReservation', 'todayReservationCount', 'todayReviewCount','reservationPercentageChange', 'reviewPercentageChange', 'monthlyAvgReviewCurrentYear', 'monthlyAvgReviewNextYear'));
     }
 
     public function addRestaurantInfo(){
@@ -125,8 +203,8 @@ class restaurantOwnerController extends Controller{
         $r=request();
 
         $r->validate([
-            'diet_restriction' => 'array', // Ensure it’s an array
-            'diet_restriction.*' => 'string', // Each value in the array should be a string
+            'diet_restriction' => 'array',
+            'diet_restriction.*' => 'string',
         ]); 
 
         $image=$r->file('image');                                                                                                                    
@@ -152,29 +230,41 @@ class restaurantOwnerController extends Controller{
         return redirect()->route('menu')->with('addSuccess', 'Menu item added successfully!');
     }
 
-    public function aiAutoFill(Request $request)
-    {
-        $input = $request->only(['name', 'description', 'ingredients', 'cuisine', 'category', 'diet_restriction']);
-    
-        // Call the Hugging Face API
-        $response = Http::withHeaders([
-            'Authorization' => 'Bearer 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',
-        ])->post('https://api-inference.huggingface.co/models/meta-llama/Llama-3.2-3B-Instruct/v1/chat/completions', [
-            'inputs' => $input,
-        ]);
-    
-        if ($response->successful()) {
-            $data = $response->json();
-            return response()->json([
-                'success' => true,
-                'calories' => $data['calories'] ?? 0,
-                'protein' => $data['protein'] ?? 0,
-                'carbs' => $data['carbs'] ?? 0,
-                'fats' => $data['fats'] ?? 0,
-            ]);
+    public function searchMenu(){
+        $r = request();
+
+        $name = $r->input('name');
+        $category = $r->input('category');
+        $cuisine = $r->input('cuisine');
+        $minPrice = $r->input('min_price');
+        $maxPrice = $r->input('max_price');
+
+        $query = DB::table('menus')->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
+
+        if ($name != null && $name != '') {
+            $query->where('name', 'LIKE', '%' . $name . '%');
+        }
+
+        if ($category != null && $category != '') {
+            $query->where('menus.category', '=', $category);
+        }
+
+        if ($cuisine != null && $cuisine != '') {
+            $query->where('menus.cuisine', '=', $cuisine);
+        }
+        
+        if ($minPrice != null) {
+            $query->where('price', '>=', $minPrice);
         }
     
-        return response()->json(['success' => false], 500);
+        if ($maxPrice != null) {
+            $query->where('price', '<=', $maxPrice);
+        }
+        $menus = $query->get();
+
+        return view('restaurantOwner.menu', [
+            'menus' => $menus,
+        ]);
     }
 
     public function showMenu(){
@@ -229,18 +319,115 @@ class restaurantOwnerController extends Controller{
         return redirect()->route('menu')->with('deleteSuccess', 'Menu item deleted successfully!');
     }
 
+    public function aiAutoFill(Request $request)
+    {
+        $input = $request->only(['name', 'description', 'ingredients', 'cuisine', 'category', 'diet_restriction']);
+    
+        // Call the Hugging Face API
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer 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',
+        ])->post('https://api-inference.huggingface.co/models/meta-llama/Llama-3.2-3B-Instruct/v1/chat/completions', [
+            'inputs' => $input,
+        ]);
+    
+        if ($response->successful()) {
+            $data = $response->json();
+            return response()->json([
+                'success' => true,
+                'calories' => $data['calories'] ?? 0,
+                'protein' => $data['protein'] ?? 0,
+                'carbs' => $data['carbs'] ?? 0,
+                'fats' => $data['fats'] ?? 0,
+            ]);
+        }
+    
+        return response()->json(['success' => false], 500);
+    }
+
     public function showReviewRating(){
         $reviews = ReviewRating::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
         return view('restaurantOwner.reviewRating')->with('reviews', $reviews);        
     }
 
+    public function searchReviewRating(){
+        $r = request();
+
+        $review = $r->input('review');
+        $rating = $r->input('rating');
+
+        $query = DB::table('review_ratings')->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
+
+        if ($review != null && $review != '') {
+            $query->where('review', 'LIKE', '%' . $review . '%');
+        }
+
+        if ($rating != null && $rating != '') {
+            $query->where('review_ratings.rating', '=', $rating);
+        }
+
+        $reviews = $query->get();
+
+        return view('restaurantOwner.reviewRating', [
+            'reviews' => $reviews,
+        ]);
+    }
+
     public function showReservation(){
-        $reservations = Reservation::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
+        $reservations = Reservation::join('customers', 'reservations.customerID', '=', 'customers.id')
+                                    ->where('reservations.restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id)
+                                    ->select('reservations.*', 'customers.name as customerName')
+                                    ->get();
+    
         return view('restaurantOwner.reservation')->with('reservations', $reservations);        
     }
 
+    public function searchReservation(){
+        $r = request();
+    
+        $name = $r->input('name');
+        $datetime = $r->input('datetime');
+        $numPax = $r->input('numPax');
+        $status = $r->input('status');
+    
+        $query = DB::table('reservations')
+                    ->join('customers', 'reservations.customerID', '=', 'customers.id')
+                    ->where('reservations.restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id)
+                    ->select('reservations.*', 'customers.name as customerName');
+    
+        if ($name != null && $name != '') {
+            $query->where('customers.name', 'LIKE', '%' . $name . '%');
+        }    
+    
+        if ($numPax != null && $numPax != '') {
+            $query->where('numPax', '=', $numPax);
+        }
+    
+        if ($status != null && $status != '') {
+            $query->where('reservations.status', '=', $status);
+        }
+    
+        if ($datetime != null && $datetime != '') {
+            $startDateTime = substr($datetime, 0, 16);
+            $endDateTime = substr($datetime, 20, 16);
+    
+            $startDateTime = date('Y-m-d H:i:s', strtotime($startDateTime));
+            $endDateTime = date('Y-m-d H:i:s', strtotime($endDateTime));
+    
+            $query->whereBetween(DB::raw('CONCAT(reservations.date, " ", reservations.time)'), [$startDateTime, $endDateTime]);
+        }
+    
+        $reservations = $query->get();
+    
+        return view('restaurantOwner.reservation', [
+            'reservations' => $reservations,
+        ]);
+    }
+    
     public function updateStatus(Request $request){
         $reservation = Reservation::find($request->id);
+        if ($reservation->status !== "Pending") {
+            return response()->json(['success' => false, 'message' => 'This reservation has already been processed.']);
+        }
         $reservation->status = $request->status;
         $reservation->save();
 

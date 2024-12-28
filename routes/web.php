@@ -93,9 +93,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
         [AdminController::class, 'showReviewRating'])
         ->name('content');
     
-     Route::post('/admin/searchReviewRating',
-        [AdminController::class, 'searchReviewRating'])
-        ->name('searchReviewRating');
+     Route::post('/admin/searchContent',
+        [AdminController::class, 'searchContent'])
+        ->name('searchContent');
 
     Route::get('/admin/deleteReviewRating/{id}',
         [AdminController::class,'deleteReviewRating'])
@@ -123,8 +123,9 @@ Route::group(['middleware' => 'auth:admin'], function () {
 });
 
 Route::group(['middleware' => 'auth:restaurantOwner'], function () {
-    Route::get('/restaurantOwner/restaurantOwnerDashboard', function () {
-        return view('restaurantOwner.restaurantOwnerDashboard');})->name('restaurantOwnerDashboard');
+    Route::get('/restaurantOwner/restaurantOwnerDashboard', 
+        [restaurantOwnerController::class, 'restaurantOwnerDashboard'])
+        ->name('restaurantOwnerDashboard');
 
     Route::get('/restaurantOwner/addRestaurantInfo', function () {
         return view('restaurantOwner.addRestaurantInfo');})->name('addRestaurantInfo');
@@ -152,6 +153,10 @@ Route::group(['middleware' => 'auth:restaurantOwner'], function () {
         [restaurantOwnerController::class, 'addMenu'])
         ->name('addMenu');
 
+    Route::post('/restaurantOwner/searchMenu',
+        [restaurantOwnerController::class, 'searchMenu'])
+        ->name('searchMenu');
+
     Route::get('/restaurantOwner/menu', 
         [restaurantOwnerController::class, 'showMenu'])
         ->name('menu');
@@ -171,10 +176,18 @@ Route::group(['middleware' => 'auth:restaurantOwner'], function () {
     Route::get('/restaurantOwner/reservation', 
         [restaurantOwnerController::class, 'showReservation'])
         ->name('reservation');
+    
+    Route::post('/restaurantOwner/searchReservation',
+        [restaurantOwnerController::class, 'searchReservation'])
+        ->name('searchReservation');
 
     Route::get('/restaurantOwner/reviewRating', 
         [restaurantOwnerController::class, 'showReviewRating'])
         ->name('reviewRating');
+
+    Route::post('/admin/searchReviewRating',
+        [restaurantOwnerController::class, 'searchReviewRating'])
+        ->name('searchReviewRating');
 
     Route::post('/restaurantOwner/reservation/update', 
         [restaurantOwnerController::class, 'updateStatus'])

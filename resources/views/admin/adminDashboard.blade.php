@@ -1,5 +1,6 @@
 @extends('layouts.adminDesign')
 @section('content')
+
 <script>
    document.addEventListener('DOMContentLoaded', () => {
       const checkboxes = document.querySelectorAll('input[type="checkbox"]');
@@ -253,7 +254,7 @@
          <div class="mt-4 w-full gap-4">
             <div class="flex">
                <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
-                  <h3 class="text-lg font-semibold text-gray-800">Daily Tasks</h3>
+                  <h3 class="text-lg font-semibold text-gray-800 mb-2">Daily Tasks</h3>
                   <table class="border-collapse md:table w-full">
                      <thead class="bg-gray-200 text-gray-600">
                         <tr>

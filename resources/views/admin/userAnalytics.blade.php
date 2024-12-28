@@ -48,9 +48,9 @@
          <div class="mt-4 w-full">
             <div class="flex">
                <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
+                  <h3 class="text-lg font-semibold text-gray-800">Weekly Statistics (Total Customers VS. Total Restaurant Owners)</h3>
                   <form method="GET" action="{{ route('userAnalytics') }}">
-                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Weekly Statistics (Total Customers VS. Total Restaurant Owners)</h3>
+                     <div class="flex justify-end mb-4">
                         <div class="relative w-96 pr-20">
                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                               <i class="fas fa-calendar" style="color:gray"></i>

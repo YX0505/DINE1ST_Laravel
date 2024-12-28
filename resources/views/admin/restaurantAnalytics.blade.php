@@ -37,7 +37,7 @@
                   </div>
                   <div>
                      <span class="text-4xl sm:text-3xl font-bold text-gray-900 block mb-2">{{ $totalReviews }}</span>
-                     <h3 class="text-base text-gray-600 font-medium">Total Review and Rating</h3>
+                     <h3 class="text-base text-gray-600 font-medium">Total Review and Rating <br> (All Restaurants)</h3>
                   </div>
                </div>
             </div>
@@ -52,31 +52,32 @@
                   </div>
                   <div>
                      <span class="text-4xl sm:text-3xl font-bold text-gray-900 block mb-2">{{ $totalReservations }}</span>
-                     <h3 class="text-base text-gray-600 font-medium">Total Reservations</h3>
+                     <h3 class="text-base text-gray-600 font-medium">Total Reservations <br> (All Restaurants)</h3>
                   </div>
                </div>
             </div>
          </div>
          <div class="mt-4 w-full">
-            <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
-               <div class="flex justify-between">
+            <div class="flex">
+               <div class="bg-white shadow rounded-lg p-4 sm:p-6 xl:p-8 w-full">
                   <h3 class="text-lg font-semibold text-gray-800">Statistics (Number of Review and Rating VS. Number of Reservation)</h3><br>
                   <form method="GET" action="{{ route('restaurantAnalytics') }}">
-                     <div class="flex justify-end">
-                        <select name="restaurantID" id="restaurantSelector" class="form-select w-64 ml-4 mr-2">
-                           @foreach($restaurants as $restaurant)
-                              <option value="{{ $restaurant->id }}" {{ request('restaurantID') == $restaurant->id ? 'selected' : '' }}>
-                                 {{ $restaurant->name }}
-                              </option>
-                           @endforeach                  
-                        </select>
-                        <button type="submit" class="h-12 inline-flex items-center px-4 py-1 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring ring-indigo-300 disabled:opacity-25 transition ease-in-out duration-150">
-                           Filter
-                        </button>
-                     </div>   
+                     <div class="flex justify-end mb-4">
+                        <div class="flex items-center gap-2 mr-4">
+                           <select name="restaurantID" id="restaurantSelector" class="form-select">
+                              @foreach($restaurants as $restaurant)
+                                 <option value="{{ $restaurant->id }}" {{ request('restaurantID') == $restaurant->id ? 'selected' : '' }}>
+                                    {{ $restaurant->name }}
+                                 </option>
+                              @endforeach                  
+                           </select>
+                           <button type="submit" class="h-12 inline-flex items-center px-4 py-1 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 active:bg-indigo-900 focus:outline-none focus:border-indigo-900 focus:ring ring-indigo-300 disabled:opacity-25 transition ease-in-out duration-150">
+                              <i class="fas fa-filter"></i>
+                           </button>
+                        </div>      
+                     </div>
                   </form>
-               </div>
-               <canvas id="barChart" style="width:100%; max-width:900px; height: 300px"></canvas>
+                  <canvas id="barChart" style="width:100%; max-width:900px; height: 300px"></canvas>
                   <script>
                      @if(isset($restaurantName))
                         var xValues = ["{{ $restaurantName }}"];

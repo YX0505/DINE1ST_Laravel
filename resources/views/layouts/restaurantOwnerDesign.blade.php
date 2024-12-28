@@ -49,17 +49,17 @@
                 </a>
                 <a href="{{ route('menu') }}"
                     class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ in_array(Route::current()->getName(), ['menu', 'addMenu']) ? 'bg-darkBlue text-white' : '' }}">
+                        {{ in_array(Route::current()->getName(), ['menu', 'addMenu', 'editMenu', 'searchMenu']) ? 'bg-darkBlue text-white' : '' }}">
                     <i class="fa-solid fa-file-lines pr-2"></i>Menu
                 </a>
                 <a href="{{ route('reservation') }}"
                     class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ Route::current()->getName() == 'reservation' ? 'bg-darkBlue text-white' : '' }}">
+                        {{ in_array(Route::current()->getName(), ['reservation', 'searchReservation']) ? 'bg-darkBlue text-white' : '' }}">
                     <i class="fa-solid fa-calendar-check pr-2"></i>Reservation
                 </a>
                 <a href="{{ route('reviewRating') }}"
                     class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ Route::current()->getName() == 'reviewRating' ? 'bg-darkBlue text-white' : '' }}">
+                        {{ in_array(Route::current()->getName(), ['reviewRating', 'searchReviewRating']) ? 'bg-darkBlue text-white' : '' }}">
                     <i class="fa-solid fa-comment pr-2"></i>Review and Rating
                 </a>
 
@@ -120,6 +120,17 @@
         document.getElementById('menu-toggle').addEventListener('click', () => {
             document.querySelector('aside').classList.toggle('-translate-x-full');
         });
+        </script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                flatpickr("#date_range", {
+                    mode: "range",
+                    enableTime: true,
+                    dateFormat: "Y-m-d H:i",
+                    time_24hr: true,
+                });
+            });
         </script>
 
     </div>

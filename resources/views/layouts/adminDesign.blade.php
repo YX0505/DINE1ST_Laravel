@@ -49,7 +49,7 @@
                 </a>
                 <a href="{{ route('customer') }}"
                     class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ Route::current()->getName() == 'customer' || Route::current()->getName() == 'searchCustomer' || Route::current()->getName() == 'editCustomerInfo' ? 'bg-darkBlue text-white' : '' }}">
+                        {{ in_array(Route::current()->getName(), ['customer', 'searchCustomer', 'editCustomerInfo']) ? 'bg-darkBlue text-white' : '' }}">
                     <i class="fa-solid fa-user pr-2"></i>Customer
                 </a>
                 <details class="group" {{ Route::current()->getName() == 'restaurantOwner' || 
@@ -74,21 +74,21 @@
                         <li>
                             <a href="{{ route('restaurantOwner') }}"
                             class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                                    {{ Route::current()->getName() == 'restaurantOwner' || Route::current()->getName() == 'searchOwner' || Route::current()->getName() == 'editOwnerInfo' ? 'bg-darkBlue text-white' : '' }}">
+                                    {{ in_array(Route::current()->getName(), ['restaurantOwner', 'searchOwner', 'editOwnerInfo']) ? 'bg-darkBlue text-white' : '' }}">
                                 <i class="fa-solid fa-address-card pr-2"></i>Restaurant Owner
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('restaurant') }}"
                             class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                                    {{ Route::current()->getName() == 'restaurant' || Route::current()->getName() == 'searchRestaurant' || Route::current()->getName() == 'adminEditRestaurantInfo' ? 'bg-darkBlue text-white' : '' }}">
+                                    {{ in_array(Route::current()->getName(), ['restaurant', 'searchRestaurant', 'adminEditRestaurantInfo']) ? 'bg-darkBlue text-white' : '' }}">
                                 <i class="fa-solid fa-utensils pr-2"></i>Restaurant List
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('content') }}"
                             class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                                {{ Route::current()->getName() == 'content' || Route::current()->getName() == 'searchReviewRating' ? 'bg-darkBlue text-white' : '' }}">
+                                    {{ in_array(Route::current()->getName(), ['content', 'searchReviewRating']) ? 'bg-darkBlue text-white' : '' }}">
                                 <i class="fa-solid fa-file-lines pr-2"></i>Review and Rating
                             </a>
                         </li>
@@ -124,7 +124,7 @@
                 </details>
                 <a href="{{ route('feedback') }}"
                     class="block py-3 px-4 rounded hover:bg-darkBlue hover:text-white
-                        {{ Route::current()->getName() == 'feedback' || Route::current()->getName() == 'searchFeedback' ? 'bg-darkBlue text-white' : '' }}">
+                        {{ in_array(Route::current()->getName(), ['feedback', 'searchFeedback']) ? 'bg-darkBlue text-white' : '' }}">
                     <i class="fa-solid fa-comment pr-2"></i>Feedback
                 </a>
                 
@@ -190,10 +190,10 @@
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 flatpickr("#date_range", {
-                        mode: "range",
-                        enableTime: true,
-                        dateFormat: "Y-m-d H:i",
-                        time_24hr: true,
+                    mode: "range",
+                    enableTime: true,
+                    dateFormat: "Y-m-d H:i",
+                    time_24hr: true,
                 });
             });
         </script>

@@ -41,6 +41,7 @@
                         <option value="Italian" {{ request('cuisine') == 'Italian' ? 'selected' : '' }}>Italian</option>
                         <option value="Japanese" {{ request('cuisine') == 'Japanese' ? 'selected' : '' }}>Japanese</option>
                         <option value="Korean" {{ request('cuisine') == 'Korean' ? 'selected' : '' }}>Korean</option>
+                        <option value="Malay" {{ request('cuisine') == 'Malay' ? 'selected' : '' }}>Malay</option>
                         <option value="Mexican" {{ request('cuisine') == 'Mexican' ? 'selected' : '' }}>Mexican</option>
                         <option value="Spanish" {{ request('cuisine') == 'Spanish' ? 'selected' : '' }}>Spanish</option>
                         <option value="Thai" {{ request('cuisine') == 'Thai' ? 'selected' : '' }}>Thai</option>

@@ -9,7 +9,7 @@
    <div class="bg-white min-h-screen rounded-lg p-6 overflow-x-auto">
       <h3 class="text-base font-normal text-gray-500 block">Check Customer Review and Rating</h3><br>
       <div class="bg-white p-4 mb-4 rounded-lg shadow-sm">
-         <form action="{{ route('searchReviewRating') }}" method="POST">
+         <form action="{{ route('searchContent') }}" method="POST">
             @csrf
             <div class="space-y-4">
                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
