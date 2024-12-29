@@ -49,7 +49,7 @@
                <div class="flex items-center">
                   <div class="flex-shrink-0">
                      <span class="text-2xl sm:text-3xl leading-none font-bold text-gray-900 block">{{ $todayReviewCount }}</span>
-                     <h3 class="text-base font-normal text-gray-500 block">Reservation Today</h3><br>
+                     <h3 class="text-base font-normal text-gray-500 block">Review and Rating Today</h3><br>
                      <div class="font-bold text-base flex">
                         @if ($reviewPercentageChange > 0)
                            <span style="color: green;"><i class='fas fa-arrow-up'></i> {{number_format($reviewPercentageChange, 2)}}%</span>

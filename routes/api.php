@@ -7,6 +7,7 @@ use App\Http\Controllers\Customer\PreferencesController;
 use App\Http\Controllers\Customer\RestaurantController;
 use App\Http\Controllers\Customer\FavouriteController;
 use App\Http\Controllers\Customer\ReservationController;
+use App\Http\Controllers\Customer\RecipeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,5 +85,19 @@ Route::post('/saveReservation', [ReservationController::class, 'saveReservation'
 Route::get('/getReservations/{customerID}', [ReservationController::class, 'getReservations']);
 
 Route::post('/deleteReservation/{reservationID}', [ReservationController::class, 'deleteReservation']);
+
+Route::post('/saveRecipe', [RecipeController::class, 'saveRecipe']);
+
+Route::get('/getAllRecipeInfo', [RecipeController::class, 'getAllRecipeInfo']);
+
+Route::get('/getRecipeInfoByID/{restaurantID}', [RecipeController::class, 'getRecipeInfoByID']);
+
+Route::post('/addToFavouriteRecipe', [FavouriteController::class, 'addToFavouriteRecipe']);
+
+Route::post('/removeFromFavouriteRecipe', [FavouriteController::class, 'removeFromFavouriteRecipe']);
+
+Route::get('/getFavouriteRecipes/{customerID}', [FavouriteController::class, 'getFavouriteRecipes']);
+
+Route::get('/checkFavouriteRecipe/{customerID}/{recipeID}', [FavouriteController::class, 'checkFavouriteRecipe']);
 
 Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);

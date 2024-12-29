@@ -39,7 +39,7 @@ class ReservationController extends Controller{
             return response()->json(['error' => 'Restaurant opening hours are not set'], 400);
         }
 
-        $reservationDay = Carbon::parse($validated['date'])->format('l'); // Get day of the week (e.g., "Monday")
+        $reservationDay = Carbon::parse($validated['date'])->format('l');
             if (strtolower($reservationDay) === strtolower($restaurant->offday)) {
                 return response()->json([
                     'error' => 'Reservations cannot be made on the restaurant off day.',
@@ -92,6 +92,21 @@ class ReservationController extends Controller{
 
         if (!$reservation) {
             return response()->json(['error' => 'Reservation not found'], 404);
+        }
+
+        $reservationDateTime = Carbon::parse($reservation->date . ' ' . $reservation->time);
+        $currentDateTime = Carbon::now();
+    
+        if ($reservationDateTime < $currentDateTime) {
+            return response()->json([
+                'error' => 'Cannot delete reservations that are in the past.'
+            ], 405);
+        }
+    
+        if ($currentDateTime->diffInHours($reservationDateTime, false) < 12) {
+            return response()->json([
+                'error' => 'Cannot delete reservation within 12 hours of the scheduled time.'
+            ], 400);
         }
 
         $reservation->delete();

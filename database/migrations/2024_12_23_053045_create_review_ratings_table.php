@@ -18,9 +18,9 @@ return new class extends Migration
             $table->timestamps();
             $table->foreignId('customerID')->constrained('customers')->onDelete('cascade');
             $table->foreignId('restaurantID')->constrained('restaurants')->onDelete('cascade');
-            $table->string('review')->nullable();
+            $table->string('review');
             $table->string('image')->nullable();
-            $table->string('rating')->nullable();
+            $table->string('rating');
         });
     }
 

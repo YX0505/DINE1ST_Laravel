@@ -14,7 +14,7 @@ class FavouriteRestaurant extends Model
         'restaurantID',
     ];
 
-    public function feedback(){
+    public function favouriteRestaurant(){
         return $this->belongsTo('App\Models\FavouriteRestaurant');
     }
 }

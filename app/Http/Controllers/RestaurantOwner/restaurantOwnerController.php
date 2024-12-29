@@ -20,80 +20,97 @@ class restaurantOwnerController extends Controller{
     }
 
     public function restaurantCalculation(){
-        $restaurantID = Restaurant::where('ownerID', Auth::id())->first()->id;
+        $ownerID = Auth::id();
+        $restaurant = Restaurant::where('ownerID', $ownerID)->first();
 
-        $countFavourites = DB::table('favourite_restaurants')
-            ->where('restaurantID', $restaurantID)
-            ->count('customerID');
-        
-        $totalReview = DB::table('review_ratings')
-            ->where('restaurantID', $restaurantID)
-            ->count('customerID');
+        if ($restaurant) {
+            $restaurantID = $restaurant->id;
 
-        $totalReservation = DB::table('reservations')
-            ->where('restaurantID', $restaurantID)
-            ->count('customerID');
+            $countFavourites = DB::table('favourite_restaurants')
+                ->where('restaurantID', $restaurantID)
+                ->count('customerID');
+            
+            $totalReview = DB::table('review_ratings')
+                ->where('restaurantID', $restaurantID)
+                ->count('customerID');
 
-        $currentYear = 2024;
-        $nextYear = 2025;
-        
-        $monthlyAvgReviewCurrentYear = [];
-        $monthlyAvgReviewNextYear = [];
-        
-        for ($month = 1; $month <= 12; $month++) {
-            $monthlyAvgReviewCurrentYear[Carbon::createFromDate($currentYear, $month)->format('F')] = ReviewRating::whereYear('created_at', $currentYear)
-                ->whereMonth('created_at', $month)
-                ->avg('rating');
-        
-            $monthlyAvgReviewNextYear[Carbon::createFromDate($nextYear, $month)->format('F')] = ReviewRating::whereYear('created_at', $nextYear)
-                ->whereMonth('created_at', $month)
-                ->avg('rating');
+            $totalReservation = DB::table('reservations')
+                ->where('restaurantID', $restaurantID)
+                ->count('customerID');
+
+            $currentYear = 2024;
+            $nextYear = 2025;
+            
+            $monthlyAvgReviewCurrentYear = [];
+            $monthlyAvgReviewNextYear = [];
+            
+            for ($month = 1; $month <= 12; $month++) {
+                $monthlyAvgReviewCurrentYear[Carbon::createFromDate($currentYear, $month)->format('F')] = ReviewRating::whereYear('created_at', $currentYear)
+                    ->whereMonth('created_at', $month)
+                    ->avg('rating');
+            
+                $monthlyAvgReviewNextYear[Carbon::createFromDate($nextYear, $month)->format('F')] = ReviewRating::whereYear('created_at', $nextYear)
+                    ->whereMonth('created_at', $month)
+                    ->avg('rating');
+            }
+
+            $todayReservationCount = Reservation::whereDate('created_at', Carbon::today())->count();
+            $yesterdayReservationCount = Reservation::whereDate('created_at', Carbon::yesterday())->count();
+
+            $todayReviewCount = ReviewRating::whereDate('created_at', Carbon::today())->count();
+            $yesterdayReviewCount = ReviewRating::whereDate('created_at', Carbon::yesterday())->count();
+
+            return [
+                'countFavourites' => $countFavourites,
+                'totalReview' => $totalReview,
+                'totalReservation' => $totalReservation,
+                'todayReservationCount' => $todayReservationCount,
+                'yesterdayReservationCount' => $yesterdayReservationCount,
+                'todayReviewCount' => $todayReviewCount,
+                'yesterdayReviewCount' => $yesterdayReviewCount,
+                'monthlyAvgReviewCurrentYear' => $monthlyAvgReviewCurrentYear,
+                'monthlyAvgReviewNextYear' => $monthlyAvgReviewNextYear,
+            ];
+        } else {
+            return response()->json(['message' => 'You need to add a restaurant first.']);
         }
-
-        $todayReservationCount = Reservation::whereDate('created_at', Carbon::today())->count();
-        $yesterdayReservationCount = Reservation::whereDate('created_at', Carbon::yesterday())->count();
-
-        $todayReviewCount = ReviewRating::whereDate('created_at', Carbon::today())->count();
-        $yesterdayReviewCount = ReviewRating::whereDate('created_at', Carbon::yesterday())->count();
-
-        return [
-            'countFavourites' => $countFavourites,
-            'totalReview' => $totalReview,
-            'totalReservation' => $totalReservation,
-            'todayReservationCount' => $todayReservationCount,
-            'yesterdayReservationCount' => $yesterdayReservationCount,
-            'todayReviewCount' => $todayReviewCount,
-            'yesterdayReviewCount' => $yesterdayReviewCount,
-            'monthlyAvgReviewCurrentYear' => $monthlyAvgReviewCurrentYear,
-            'monthlyAvgReviewNextYear' => $monthlyAvgReviewNextYear,
-        ];
     }
 
     public function restaurantOwnerDashboard(){
-        $customersData = $this->restaurantCalculation();
-        $countFavourites = $customersData['countFavourites'];
-        $totalReview = $customersData['totalReview'];
-        $totalReservation = $customersData['totalReservation'];
-        $monthlyAvgReviewCurrentYear = $customersData['monthlyAvgReviewCurrentYear'];
-        $monthlyAvgReviewNextYear = $customersData['monthlyAvgReviewNextYear'];
-        $todayReservationCount = $customersData['todayReservationCount'];
-        $yesterdayReservationCount = $customersData['yesterdayReservationCount'];
-        $todayReviewCount = $customersData['todayReviewCount'];
-        $yesterdayReviewCount = $customersData['yesterdayReviewCount'];
+        $ownerID = Auth::id();
+        $restaurant = Restaurant::where('ownerID', $ownerID)->first();
 
-        if ($yesterdayReservationCount > 0) {
-            $reservationPercentageChange = (($todayReservationCount - $yesterdayReservationCount) / $yesterdayReservationCount) * 100;
-        } else {
-            $reservationPercentageChange = $todayReservationCount > 0 ? 100 : 0;
-        }
+        if ($restaurant) {
+            $restaurantID = $restaurant->id;
         
-        if ($yesterdayReviewCount > 0) {
-            $reviewPercentageChange = (($todayReviewCount - $yesterdayReviewCount) / $yesterdayReviewCount) * 100;
-        } else {
-            $reviewPercentageChange = $todayReviewCount > 0 ? 100 : 0; 
-        }
+            $customersData = $this->restaurantCalculation();
+            $countFavourites = $customersData['countFavourites'];
+            $totalReview = $customersData['totalReview'];
+            $totalReservation = $customersData['totalReservation'];
+            $monthlyAvgReviewCurrentYear = $customersData['monthlyAvgReviewCurrentYear'];
+            $monthlyAvgReviewNextYear = $customersData['monthlyAvgReviewNextYear'];
+            $todayReservationCount = $customersData['todayReservationCount'];
+            $yesterdayReservationCount = $customersData['yesterdayReservationCount'];
+            $todayReviewCount = $customersData['todayReviewCount'];
+            $yesterdayReviewCount = $customersData['yesterdayReviewCount'];
 
-        return view('restaurantOwner.restaurantOwnerDashboard', compact('countFavourites', 'totalReview', 'totalReservation', 'todayReservationCount', 'todayReviewCount','reservationPercentageChange', 'reviewPercentageChange', 'monthlyAvgReviewCurrentYear', 'monthlyAvgReviewNextYear'));
+            if ($yesterdayReservationCount > 0) {
+                $reservationPercentageChange = (($todayReservationCount - $yesterdayReservationCount) / $yesterdayReservationCount) * 100;
+            } else {
+                $reservationPercentageChange = $todayReservationCount > 0 ? 100 : 0;
+            }
+            
+            if ($yesterdayReviewCount > 0) {
+                $reviewPercentageChange = (($todayReviewCount - $yesterdayReviewCount) / $yesterdayReviewCount) * 100;
+            } else {
+                $reviewPercentageChange = $todayReviewCount > 0 ? 100 : 0; 
+            }
+
+            return view('restaurantOwner.restaurantOwnerDashboard', compact('countFavourites', 'totalReview', 'totalReservation', 'todayReservationCount', 'todayReviewCount','reservationPercentageChange', 'reviewPercentageChange', 'monthlyAvgReviewCurrentYear', 'monthlyAvgReviewNextYear'));
+        } else {
+            return view('restaurantOwner.addRestaurantInfo');
+            return response()->json(['message' => 'You need to add a restaurant first.']);
+        }
     }
 
     public function addRestaurantInfo(){
