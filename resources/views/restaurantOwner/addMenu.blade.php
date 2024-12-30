@@ -138,7 +138,7 @@
                                     <div class="flex justify-end space-x-2">
                                         <div class="relative inline-block group">
                                             <button type="button" 
-                                                    id="AutoFilledButton" 
+                                                    id="submit-button" 
                                                     class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
                                                 Auto-Filled
                                             </button>
@@ -162,34 +162,106 @@
     </div>
 </div>
 <script>
-    document.getElementById('AutoFilledButton').addEventListener('click', async () => {
-    const formData = new FormData(document.querySelector('form'));
-    const API_URL_PREFIX = "{{ config('app.flask.host') }}";
-    const API_URL = `${API_URL_PREFIX}/filled`;
-
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "X-CSRF-TOKEN": "{{ csrf_token() }}",
-            },
-            body: formData,
-        });
-
-        const data = await response.json();
-
-        if (data.success) {
-            document.getElementById('calories').value = data.calories;
-            document.getElementById('protein').value = data.protein;
-            document.getElementById('carbs').value = data.carbs;
-            document.getElementById('fats').value = data.fats;
+    document.addEventListener("DOMContentLoaded", () => {
+        const submitButton = document.getElementById("submit-button");
+        if (submitButton) {
+            submitButton.addEventListener("click", () => {
+                console.log("Button clicked!");
+            });
         } else {
-            alert('Auto-Fill failed. Please try again.');
+            console.error("Submit button not found!");
         }
-    } catch (error) {
-        console.error('Error:', error);
-        alert('Something went wrong. Please try again.');
-    }
-});
+    });
 </script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const submitButton = document.getElementById("submit-button");
+        const apiKey = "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";
+        const apiUrl = "https://api-inference.huggingface.co/models/meta-llama/Llama-3.2-3B-Instruct/v1/chat/completions";
+
+        submitButton.addEventListener("click", async (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const description = document.getElementById("description").value;
+            const cuisine = document.getElementById("cuisine").value;
+            const category = document.getElementById("category").value;
+            const ingredients = document.getElementById("ingredients").value;
+            const dietRestrictions = Array.from(document.querySelectorAll('input[name="diet_restriction[]"]:checked'))
+                .map(input => input.value);
+
+            if (!name || !description || !cuisine || !category || !price || !ingredients) {
+                alert("All fields are required. Please fill out all fields.");
+                return;
+            }
+
+            const info = `Name: ${name}\nDescription: ${description}\nCuisine: ${cuisine}\nCategory: ${category}\nIngredients: ${ingredients}\nDiet Restrictions: ${dietRestrictions.join(", ")}`;
+            console.log("Info:", info);
+            const body = {
+                model: "meta-llama/Llama-3.2-3B-Instruct",
+                messages: [
+                    {
+                        role: "system",
+                        content: `You are a Nutritionist. Predict the nutritional values for calories, protein, carbs, and fats 
+                        based on the given food info and return the result as JSON with keys: calories, protein, carbs, fats. 
+                        JUST RETURN IN ORIGINAL JSON FORMAT, dont use code block or any special characters. Just predict the value, 
+                        dont return 0, if it is not food, just return null.`
+                    },
+                    {
+                        role: "user",
+                        content: info
+                    }
+                ],
+                temperature: 0.3,
+                max_tokens: 512,
+                top_p: 0.7,
+                stream: false
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const predicted = data['choices'][0]['message']['content'];
+
+                console.log("Predicted:", predicted);
+
+            let nutritionData;
+            try {
+                nutritionData = JSON.parse(predicted);
+            } catch (error) {
+                console.error("Failed to parse predicted content:", error);
+                nutritionData = {};
+            }
+
+            if (!nutritionData || !nutritionData.calories || !nutritionData.protein || !nutritionData.carbs || !nutritionData.fats) {
+                alert("Nutritional information could not be predicted. Please check the input and try again, type the food name correctly. :)");
+                return;
+            }
+
+            document.getElementById("calories").value = nutritionData.calories || 0;
+            document.getElementById("protein").value = nutritionData.protein || 0;
+            document.getElementById("carbs").value = nutritionData.carbs || 0;
+            document.getElementById("fats").value = nutritionData.fats || 0;
+
+                console.log("Nutrition Info:", data);
+            } catch (error) {
+                console.error("Error fetching from Hugging Face API:", error);
+                alert("Failed to fetch nutrition info. Please try again.");
+            }
+        });
+    });
+</script>
+
 @endsection
