@@ -94,6 +94,8 @@ Route::get('/getAllRecipeInfo', [RecipeController::class, 'getAllRecipeInfo']);
 
 Route::get('/getRecipeInfoByID/{recipeID}', [RecipeController::class, 'getRecipeInfoByID']);
 
+Route::post('/deleteRecipe/{recipeID}', [RecipeController::class, 'deleteRecipe']);
+
 Route::post('/addToFavouriteRecipe', [FavouriteController::class, 'addToFavouriteRecipe']);
 
 Route::post('/removeFromFavouriteRecipe', [FavouriteController::class, 'removeFromFavouriteRecipe']);

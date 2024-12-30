@@ -97,4 +97,20 @@ class RecipeController extends Controller{
 
         return response()->json($recipes, 200);
     }
+
+    public function deleteRecipe($recipeID){
+        $recipe = Recipe::find($recipeID);
+
+        if ($recipe) {
+            if ($recipe->imagePath) {
+                Storage::disk('public')->delete($recipe->imagePath);
+            }
+
+            $recipe->delete();
+
+            return response()->json(['message' => 'Recipe deleted successfully'], 200);
+        }
+
+        return response()->json(['message' => 'Recipe not found'], 404);
+    }
 }
