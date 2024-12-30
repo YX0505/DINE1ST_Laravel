@@ -23,6 +23,12 @@ return new class extends Migration
             $table->string('servings');
             $table->string('ingredients');
             $table->string('directions');
+            $table->string('prepTime');
+            $table->string('cookTime');
+            $table->float('calories', 8, 2);
+            $table->float('protein', 8, 2);
+            $table->float('carbs', 8, 2);
+            $table->float('fats', 8, 2);
             $table->string('image')->nullable();
             $table->string('video')->nullable();
             $table->timestamps();

@@ -19,6 +19,12 @@ class RecipeController extends Controller{
             'servings' => 'required|string',
             'ingredients' => 'required|string',
             'directions' => 'required|string',
+            'prepTime' => 'required|string',
+            'cookTime' => 'required|string',
+            'calories' => 'required|integer',
+            'protein' => 'required|integer',
+            'carbs' => 'required|integer',
+            'fats' => 'required|integer',
             'video' => 'nullable|string',
         ]);
 
@@ -50,6 +56,12 @@ class RecipeController extends Controller{
             'servings' => $request->servings,
             'ingredients' => $request->ingredients,
             'directions' => $request->directions,
+            'prepTime' => $request->prepTime,
+            'cookTime' => $request->cookTime,
+            'calories' => $request->calories,
+            'protein' => $request->protein,
+            'carbs' => $request->carbs,
+            'fats' => $request->fats,
             'image' => $imagePath,
             'video' => $request->video,
         ]);
@@ -70,5 +82,19 @@ class RecipeController extends Controller{
         }
 
         return response()->json(['message' => 'Recipe not found'], 404);
+    }
+
+    public function searchRecipe(Request $request){
+        $query = $request->query('query');
+
+        if (!$query) {
+            return response()->json([], 200);
+        }
+
+        $recipes = Recipe::where('name', 'LIKE', '%' . $query . '%')
+            ->orWhere('description', 'LIKE', '%' . $query . '%')
+            ->get();
+
+        return response()->json($recipes, 200);
     }
 }

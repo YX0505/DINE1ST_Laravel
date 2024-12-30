@@ -80,6 +80,8 @@ Route::get('/getFavouriteRestaurants/{customerID}', [FavouriteController::class,
 
 Route::get('/checkFavouriteRestaurant/{customerID}/{restaurantID}', [FavouriteController::class, 'checkFavouriteRestaurant']);
 
+Route::get('/searchRecipe', [RecipeController::class, 'searchRecipe']);
+
 Route::post('/saveReservation', [ReservationController::class, 'saveReservation']);
 
 Route::get('/getReservations/{customerID}', [ReservationController::class, 'getReservations']);
@@ -90,7 +92,7 @@ Route::post('/saveRecipe', [RecipeController::class, 'saveRecipe']);
 
 Route::get('/getAllRecipeInfo', [RecipeController::class, 'getAllRecipeInfo']);
 
-Route::get('/getRecipeInfoByID/{restaurantID}', [RecipeController::class, 'getRecipeInfoByID']);
+Route::get('/getRecipeInfoByID/{recipeID}', [RecipeController::class, 'getRecipeInfoByID']);
 
 Route::post('/addToFavouriteRecipe', [FavouriteController::class, 'addToFavouriteRecipe']);
 

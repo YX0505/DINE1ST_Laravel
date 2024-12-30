@@ -26,7 +26,6 @@ class RestaurantController extends Controller{
 
         $restaurants = Restaurant::where('name', 'LIKE', '%' . $query . '%')
             ->orWhere('description', 'LIKE', '%' . $query . '%')
-            ->orWhere('cuisine', 'LIKE', '%' . $query . '%')
             ->get();
 
         return response()->json($restaurants, 200);
