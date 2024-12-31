@@ -108,20 +108,23 @@
                                     display: true,
                                     position: 'right',
                                     labels: {
-                                          fontSize: 10,
-                                          padding: 20
+                                       fontSize: 10,
+                                       padding: 20
                                     }
                                  },
                                  scales: {
                                     xAxes: [{
-                                          gridLines: {
-                                             display: false
-                                          }
+                                       gridLines: {
+                                          display: false
+                                       }
                                     }],
                                     yAxes: [{
-                                          gridLines: {
-                                             display: true
-                                          }
+                                       gridLines: {
+                                          display: true
+                                       },
+                                       ticks: {
+                                          beginAtZero: true
+                                       }
                                     }]
                                  }
                               }

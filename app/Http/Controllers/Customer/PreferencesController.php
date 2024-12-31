@@ -186,7 +186,7 @@ class PreferencesController extends Controller{
             $suggestion = "You are overweight. Focus on high-fiber foods, lean proteins, and portion control.";
         } 
         else{
-            $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods, and aim for a calorie deficit. Focus on cardio, strength training, and flexibility exercises regularly.";
+            $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods. Focus on cardio, strength training, and flexibility exercises regularly.";
         }
 
         if ($gender = 'Male'){

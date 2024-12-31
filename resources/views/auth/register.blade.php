@@ -54,7 +54,6 @@
                 <label for="role">Role: </label>
                 <select name="role" class="mb-2 h-12 w-36 ml-12 border border-solid border-gray text-sm text-black" required>
                     <option value="restaurantOwner">Restaurant Owner</option>
-                    <option value="admin">Admin</option>
                 </select>
             </div>
             <input type="submit" value="Register" class="inline-block w-full cursor-pointer items-center bg-darkBlue rounded-lg px-6 py-3 mb-3 text-center font-semibold text-white" />
