@@ -285,11 +285,19 @@ class restaurantOwnerController extends Controller{
     }
 
     public function showMenu(){
-        $menus = Menu::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
-        foreach ($menus as $menu) {
-            $dietRestrictions = json_decode($menu->diet_restriction, true);
+        $ownerID = Auth::id();
+        $restaurant = Restaurant::where('ownerID', $ownerID)->first();
+
+        if($restaurant){
+            $menus = Menu::all()->where('restaurantID', $restaurant->id);
+            foreach ($menus as $menu) {
+                $dietRestrictions = json_decode($menu->diet_restriction, true);
+            }
+            return view('restaurantOwner.menu')->with('menus', $menus);
         }
-        return view('restaurantOwner.menu')->with('menus', $menus);        
+        else{
+            return view('restaurantOwner.addRestaurantInfo');    
+        }
     }
 
     public function editMenu($id){
@@ -336,34 +344,17 @@ class restaurantOwnerController extends Controller{
         return redirect()->route('menu')->with('deleteSuccess', 'Menu item deleted successfully!');
     }
 
-    public function aiAutoFill(Request $request)
-    {
-        $input = $request->only(['name', 'description', 'ingredients', 'cuisine', 'category', 'diet_restriction']);
-    
-        // Call the Hugging Face API
-        $response = Http::withHeaders([
-            'Authorization' => 'Bearer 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',
-        ])->post('https://api-inference.huggingface.co/models/meta-llama/Llama-3.2-3B-Instruct/v1/chat/completions', [
-            'inputs' => $input,
-        ]);
-    
-        if ($response->successful()) {
-            $data = $response->json();
-            return response()->json([
-                'success' => true,
-                'calories' => $data['calories'] ?? 0,
-                'protein' => $data['protein'] ?? 0,
-                'carbs' => $data['carbs'] ?? 0,
-                'fats' => $data['fats'] ?? 0,
-            ]);
-        }
-    
-        return response()->json(['success' => false], 500);
-    }
-
     public function showReviewRating(){
-        $reviews = ReviewRating::all()->where('restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id);
-        return view('restaurantOwner.reviewRating')->with('reviews', $reviews);        
+        $ownerID = Auth::id();
+        $restaurant = Restaurant::where('ownerID', $ownerID)->first();
+
+        if($restaurant){
+            $reviews = ReviewRating::all()->where('restaurantID', $restaurant->id);
+            return view('restaurantOwner.reviewRating')->with('reviews', $reviews);
+        }
+        else{
+            return view('restaurantOwner.addRestaurantInfo');    
+        }        
     }
 
     public function searchReviewRating(){
@@ -390,12 +381,20 @@ class restaurantOwnerController extends Controller{
     }
 
     public function showReservation(){
-        $reservations = Reservation::join('customers', 'reservations.customerID', '=', 'customers.id')
-                                    ->where('reservations.restaurantID', Restaurant::where('ownerID', Auth::id())->first()->id)
-                                    ->select('reservations.*', 'customers.name as customerName')
-                                    ->get();
-    
-        return view('restaurantOwner.reservation')->with('reservations', $reservations);        
+        $ownerID = Auth::id();
+        $restaurant = Restaurant::where('ownerID', $ownerID)->first();
+
+        if($restaurant){
+            $reservations = Reservation::join('customers', 'reservations.customerID', '=', 'customers.id')
+                                        ->where('reservations.restaurantID', $restaurant->id)
+                                        ->select('reservations.*', 'customers.name as customerName')
+                                        ->get();
+        
+            return view('restaurantOwner.reservation')->with('reservations', $reservations);    
+        }
+        else{
+            return view('restaurantOwner.addRestaurantInfo');    
+        }    
     }
 
     public function searchReservation(){

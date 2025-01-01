@@ -32,6 +32,12 @@ Route::get('/getCustomerInfo/{customerID}', [CustomerController::class, 'getCust
 
 Route::post('/updateCustomerInfo', [CustomerController::class, 'updateCustomerInfo']);
 
+Route::post('/saveRecords', [CustomerController::class, 'saveRecords']);
+
+Route::get('/getRecords/{customerID}', [CustomerController::class, 'getRecords']);
+
+Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);
+
 Route::post('/saveGeneralPreferences', [PreferencesController::class, 'saveGeneralPreferences']);
 
 Route::post('/saveExtendedPreferences', [PreferencesController::class, 'saveExtendedPreferences']);
@@ -80,7 +86,13 @@ Route::get('/getFavouriteRestaurants/{customerID}', [FavouriteController::class,
 
 Route::get('/checkFavouriteRestaurant/{customerID}/{restaurantID}', [FavouriteController::class, 'checkFavouriteRestaurant']);
 
-Route::get('/searchRecipe', [RecipeController::class, 'searchRecipe']);
+Route::post('/addToFavouriteRecipe', [FavouriteController::class, 'addToFavouriteRecipe']);
+
+Route::post('/removeFromFavouriteRecipe', [FavouriteController::class, 'removeFromFavouriteRecipe']);
+
+Route::get('/getFavouriteRecipes/{customerID}', [FavouriteController::class, 'getFavouriteRecipes']);
+
+Route::get('/checkFavouriteRecipe/{customerID}/{recipeID}', [FavouriteController::class, 'checkFavouriteRecipe']);
 
 Route::post('/saveReservation', [ReservationController::class, 'saveReservation']);
 
@@ -94,14 +106,9 @@ Route::get('/getAllRecipeInfo', [RecipeController::class, 'getAllRecipeInfo']);
 
 Route::get('/getRecipeInfoByID/{recipeID}', [RecipeController::class, 'getRecipeInfoByID']);
 
+Route::get('/searchRecipe', [RecipeController::class, 'searchRecipe']);
+
 Route::post('/deleteRecipe/{recipeID}', [RecipeController::class, 'deleteRecipe']);
 
-Route::post('/addToFavouriteRecipe', [FavouriteController::class, 'addToFavouriteRecipe']);
 
-Route::post('/removeFromFavouriteRecipe', [FavouriteController::class, 'removeFromFavouriteRecipe']);
 
-Route::get('/getFavouriteRecipes/{customerID}', [FavouriteController::class, 'getFavouriteRecipes']);
-
-Route::get('/checkFavouriteRecipe/{customerID}/{recipeID}', [FavouriteController::class, 'checkFavouriteRecipe']);
-
-Route::post('/saveFeedback', [CustomerController::class, 'saveFeedback']);

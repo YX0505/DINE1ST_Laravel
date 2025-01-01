@@ -117,9 +117,9 @@
         </div>
 
         <script>
-        document.getElementById('menu-toggle').addEventListener('click', () => {
-            document.querySelector('aside').classList.toggle('-translate-x-full');
-        });
+            document.getElementById('menu-toggle').addEventListener('click', () => {
+                document.querySelector('aside').classList.toggle('-translate-x-full');
+            });
         </script>
 
         <script>
@@ -133,6 +133,110 @@
             });
         </script>
 
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const submitButton = document.getElementById("submit-button");
+                if (submitButton) {
+                    submitButton.addEventListener("click", () => {
+                        console.log("Button clicked!");
+                    });
+                } else {
+                    console.error("Submit button not found!");
+                }
+            });
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const submitButton = document.getElementById("submit-button");
+                const apiKey = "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";
+                const apiUrl = "https://api-inference.huggingface.co/models/meta-llama/Llama-3.2-3B-Instruct/v1/chat/completions";
+
+                submitButton.addEventListener("click", async (event) => {
+                    event.preventDefault();
+
+                    const name = document.getElementById("name").value;
+                    const description = document.getElementById("description").value;
+                    const cuisine = document.getElementById("cuisine").value;
+                    const category = document.getElementById("category").value;
+                    const ingredients = document.getElementById("ingredients").value;
+                    const dietRestrictions = Array.from(document.querySelectorAll('input[name="diet_restriction[]"]:checked'))
+                        .map(input => input.value);
+
+                    if (!name || !description || !cuisine || !category || !price || !ingredients) {
+                        alert("All fields are required. Please fill out all fields.");
+                        return;
+                    }
+
+                    const info = `Name: ${name}\nDescription: ${description}\nCuisine: ${cuisine}\nCategory: ${category}\nIngredients: ${ingredients}\nDiet Restrictions: ${dietRestrictions.join(", ")}`;
+                    console.log("Info:", info);
+                    const body = {
+                        model: "meta-llama/Llama-3.2-3B-Instruct",
+                        messages: [
+                            {
+                                role: "system",
+                                content: `You are a Nutritionist. Predict the nutritional values for calories, protein, carbs, and fats 
+                                based on the given food info and return the result as JSON with keys: calories, protein, carbs, fats. 
+                                JUST RETURN IN ORIGINAL JSON FORMAT, dont use code block or any special characters. Just predict the value, 
+                                dont return 0, if it is not food, just return null.`
+                            },
+                            {
+                                role: "user",
+                                content: info
+                            }
+                        ],
+                        temperature: 0.3,
+                        max_tokens: 512,
+                        top_p: 0.7,
+                        stream: false
+                    };
+
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${apiKey}`
+                            },
+                            body: JSON.stringify(body)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        
+                        const data = await response.json();
+                        const predicted = data['choices'][0]['message']['content'];
+
+                        console.log("Predicted:", predicted);
+
+                    let nutritionData;
+                    try {
+                        nutritionData = JSON.parse(predicted);
+                    } catch (error) {
+                        console.error("Failed to parse predicted content:", error);
+                        nutritionData = {};
+                    }
+
+                    if (!nutritionData || !nutritionData.calories || !nutritionData.protein || !nutritionData.carbs || !nutritionData.fats) {
+                        alert("Nutritional information could not be predicted. Please check the input and try again, type the food name correctly. :)");
+                        return;
+                    }
+
+                    document.getElementById("calories").value = nutritionData.calories || 0;
+                    document.getElementById("protein").value = nutritionData.protein || 0;
+                    document.getElementById("carbs").value = nutritionData.carbs || 0;
+                    document.getElementById("fats").value = nutritionData.fats || 0;
+
+                        console.log("Nutrition Info:", data);
+                    } catch (error) {
+                        console.error("Error fetching from Hugging Face API:", error);
+                        alert("Failed to fetch nutrition info. Please try again.");
+                    }
+                });
+            });
+        </script>
+        
     </div>
 </body>
 </html>

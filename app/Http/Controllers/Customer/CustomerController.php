@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use DB;
 use App\Models\Customer;
+use App\Models\CustomerDailyMeals;
 use App\Models\Feedback;
 
 class CustomerController extends Controller{
@@ -76,6 +77,36 @@ class CustomerController extends Controller{
             return response()->json(['success' => true, 'message' => 'Customer Info updated successfully'], 200);
         } else {
             return response()->json(['error' => 'Customer not found'], 404);
+        }
+    }
+
+    public function saveRecords(Request $request){
+        $validated = $request->validate([
+            'customerID' => 'required|integer',
+            'restaurantID' => 'nullable|integer',
+            'menuID' => 'nullable|integer',
+            'recipeID' => 'nullable|integer',
+        ]);
+    
+        $customer = Customer::find($validated['customerID']);
+        if (!$customer) {
+            return response()->json(['error' => 'Customer not found'], 404);
+        }
+        
+        $records = CustomerDailyMeals::create($validated);
+    
+        return response()->json(['message' => 'Records saved successfully!', 'data' => $records], 201);
+    }
+
+    public function getRecords($customerID){
+        $records = CustomerDailyMeals::where('customerID', $customerID)->get();
+        
+        if ($records) {
+            return response()->json([
+                'data' => $records,
+            ]);
+        } else {
+            return response()->json(['error' => 'Records not found'], 404);
         }
     }
 

@@ -53,6 +53,7 @@
                                             <option value="Japanese" {{ $menu->cuisine == 'Japanese' ? 'selected' : '' }}>Japanese</option>
                                             <option value="Korean" {{ $menu->cuisine == 'Korean' ? 'selected' : '' }}>Korean</option>
                                             <option value="Mexican" {{ $menu->cuisine == 'Mexican' ? 'selected' : '' }}>Mexican</option>
+                                            <option value="Malay" {{ $menu->cuisine == 'Malay' ? 'selected' : '' }}>Malay</option>
                                             <option value="Spanish" {{ $menu->cuisine == 'Spanish' ? 'selected' : '' }}>Spanish</option>
                                             <option value="Thai" {{ $menu->cuisine == 'Thai' ? 'selected' : '' }}>Thai</option>
                                             <option value="Vietnamese" {{ $menu->cuisine == 'Vietnamese' ? 'selected' : '' }}>Vietnamese</option>
@@ -111,8 +112,8 @@
                                         <div class="text-center">
                                             <div class="flex text-sm text-gray-600">
                                                 <label for="images" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
-                                                <input id="image" name="image" type="file">    
-                                                <img src="{{asset('menuImages/')}}/{{$menu->image}}">
+                                                    <input id="image" name="image" type="file">    
+                                                    <img src="{{asset('menuImages/')}}/{{$menu->image}}">
                                                 </label>
                                             </div>
                                         </div>
@@ -138,6 +139,11 @@
                         </div>
                         @endforeach
                         <div class="mt-6 flex justify-end space-x-3">
+                            <button type="button" 
+                                    id="submit-button" 
+                                    class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                                Auto-Filled
+                            </button>
                             <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                                 Update
                             </button>
@@ -148,5 +154,4 @@
         </div>
     </div>
 </div>
-
 @endsection
