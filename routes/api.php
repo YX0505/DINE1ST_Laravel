@@ -62,6 +62,8 @@ Route::get('/getRestaurantInfoByID/{restaurantID}', [RestaurantController::class
 
 Route::get('/getRestaurantMenu/{restaurantID}', [RestaurantController::class, 'getRestaurantMenu']);
 
+Route::get('/getMenuInfoByID/{menuID}', [RestaurantController::class, 'getMenuInfoByID']);
+
 Route::post('/saveReviewRating', [RestaurantController::class, 'saveReviewRating']);
 
 Route::post('/checkReview', [RestaurantController::class, 'checkReview']);

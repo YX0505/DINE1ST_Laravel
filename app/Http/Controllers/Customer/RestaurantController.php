@@ -51,6 +51,16 @@ class RestaurantController extends Controller{
         return response()->json(['message' => 'Menu not found'], 404);
     }
 
+    public function getMenuInfoByID($menuID){
+        $menu = Menu::where('id', $menuID)->first();
+
+        if ($menu) {
+            return response()->json($menu, 200);
+        }
+
+        return response()->json(['message' => 'Menu not found'], 404);
+    }
+
     public function saveReviewRating(Request $request){
         $validated = $request->validate([
             'customerID' => 'required|integer',

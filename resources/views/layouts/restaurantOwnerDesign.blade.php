@@ -175,10 +175,9 @@
                         messages: [
                             {
                                 role: "system",
-                                content: `You are a Nutritionist. Predict the nutritional values for calories, protein, carbs, and fats 
-                                based on the given food info and return the result as JSON with keys: calories, protein, carbs, fats. 
-                                JUST RETURN IN ORIGINAL JSON FORMAT, dont use code block or any special characters. Just predict the value, 
-                                dont return 0, if it is not food, just return null.`
+                                content: `You are a Professional Nutritionist. List the nutritional values for calories(kcal), protein(g), carbohydrates(g), and fats(g) 
+                                based on the given food info and return the result as JSON with keys: calories, protein, carbs, fats. JUST RETURN IN ORIGINAL JSON FORMAT, 
+                                dont use code block or any special characters. Just predict the value, dont return 0, if it is not food, just return null`
                             },
                             {
                                 role: "user",

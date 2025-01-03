@@ -116,7 +116,7 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <label for="calories" class="block text-lg font-medium text-gray-700">Calories (g)</label>
+                                        <label for="calories" class="block text-lg font-medium text-gray-700">Calories (kcal)</label>
                                         <input type="number" name="calories" id="calories" step="0.01" min="0" class="mt-1 pl-2 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
                                     </div>    
 

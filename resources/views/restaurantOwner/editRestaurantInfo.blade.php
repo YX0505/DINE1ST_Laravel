@@ -103,11 +103,11 @@
                                     <div>
                                         <label for="ambiance" class="block text-lg font-medium text-gray-700">Ambiance</label>
                                         <select name="ambiance" id="ambiance" class="mt-1 block w-full h-10 rounded-md border-1 border-darkBlue shadow-sm focus:border-darkBlue focus:ring-darkBlue" required>
-                                            <option value="1" {{ $restaurant->ambiance == 'Quiet/Elegant' ? 'selected' : '' }}>Quiet/Elegant</option>
-                                            <option value="2" {{ $restaurant->ambiance == 'Casual/Relax' ? 'selected' : '' }}>Casual/Relax</option>
-                                            <option value="3" {{ $restaurant->ambiance == 'Lively/Energetic' ? 'selected' : '' }}>Lively/Energetic</option>
-                                            <option value="4" {{ $restaurant->ambiance == 'Romantic' ? 'selected' : '' }}>Romantic</option>
-                                            <option value="5" {{ $restaurant->ambiance == 'Trendy' ? 'selected' : '' }}>Trendy</option>
+                                            <option value="Quiet/Elegant" {{ $restaurant->ambiance == 'Quiet/Elegant' ? 'selected' : '' }}>Quiet/Elegant</option>
+                                            <option value="Casual/Relax" {{ $restaurant->ambiance == 'Casual/Relax' ? 'selected' : '' }}>Casual/Relax</option>
+                                            <option value="Lively/Energetic" {{ $restaurant->ambiance == 'Lively/Energetic' ? 'selected' : '' }}>Lively/Energetic</option>
+                                            <option value="Romantic" {{ $restaurant->ambiance == 'Romantic' ? 'selected' : '' }}>Romantic</option>
+                                            <option value="Trendy" {{ $restaurant->ambiance == 'Trendy' ? 'selected' : '' }}>Trendy</option>
                                         </select>
                                     </div>
 
