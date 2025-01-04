@@ -13,37 +13,33 @@
             @csrf
             <div class="space-y-4">
                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="improvement" class="block text-sm font-medium text-gray-700 mb-3">Search by Improvement</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="improvement" 
                               name="improvement" 
                               min="1"
                               value="{{ old('improvement', request('improvement')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Improvement">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="bugs" class="block text-sm font-medium text-gray-700 mb-3">Search by Bugs </label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="bugs" 
                               name="bugs" 
                               min="1"
                               value="{{ old('bugs', request('bugs')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Bugs">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="rating" class="block text-sm font-medium text-gray-700 mb-3">Rating</label>
                      <select name="rating" id="rating" class="h-12 mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">All</option>
@@ -54,7 +50,7 @@
                         <option value="5" {{ request('rating') == '5' ? 'selected' : '' }}>5</option>
                      </select>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="status" class="block text-sm font-medium text-gray-700 mb-3">Status</label>
                      <select name="status" id="status" class="h-12 mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">All</option>
@@ -63,17 +59,15 @@
                         <option value="Resolved" {{ request('status') == 'Resolved' ? 'selected' : '' }}>Resolved</option>
                      </select>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="date_range" class="block text-sm font-medium text-gray-700 mb-3">Posted On</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fas fa-calendar" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fas fa-calendar pl-3" style="color:gray"></i>
                         <input type="text"
                               id="date_range"
                               name="datetime"
                               value="{{ old('datetime', request('datetime')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Select date range">
                      </div>
                   </div>
@@ -175,6 +169,7 @@
                      <div>
                         {{ $feedback->rating }}
                      </div>
+                  </div>
                   <div class="flex justify-between">
                      <div class="text-gray-500 font-medium">Status</div>
                      <div>

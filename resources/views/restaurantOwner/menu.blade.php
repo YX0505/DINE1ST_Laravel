@@ -13,21 +13,19 @@
             @csrf
             <div class="space-y-4">
                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="name" class="block text-sm font-medium text-gray-700 mb-3">Search by Name</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="name" 
                               name="name" 
                               value="{{ old('name', request('name')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Name">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="cuisine" class="block text-sm font-medium text-gray-700 mb-3">Cusine Type</label>
                      <select name="cuisine" id="cuisine" class="h-12 mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">All</option>
@@ -48,7 +46,7 @@
                         <option value="Vietnamese" {{ request('cuisine') == 'Vietnamese' ? 'selected' : '' }}>Vietnamese</option>
                      </select>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="category" class="block text-sm font-medium text-gray-700 mb-3">Category</label>
                      <select name="category" id="category" class="h-12 mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">All</option>
@@ -67,31 +65,27 @@
                         <option value="Soups" {{ request('category') == 'Soups' ? 'selected' : '' }}>Soups</option>
                      </select>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="min_price" class="block text-sm font-medium text-gray-700 mb-3">Search by Min Price</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-dollar" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-dollar pl-3" style="color:gray"></i>
                         <input type="number" 
                               id="min_price" 
                               name="min_price" 
                               value="{{ old('min_price', request('min_price')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Min Price">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="max_price" class="block text-sm font-medium text-gray-700 mb-3">Search by Max Price</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-dollar" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-dollar pl-3" style="color:gray"></i>
                         <input type="number" 
                               id="max_price" 
                               name="max_price" 
                               value="{{ old('max_price', request('max_price')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Max Price">
                      </div>
                   </div>

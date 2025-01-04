@@ -35,7 +35,9 @@ class AdminController extends Controller{
 
         $totalCustomerCount = Customer::count();
 
-        $currentYear = Carbon::now()->year;
+        $currentYear = 2024;
+        $nextYear = 2025;
+        
         $monthlyCustomerCountCurrentYear = [];
             for ($month = 1; $month <= 12; $month++) {
                 $monthlyCustomerCountCurrentYear[Carbon::createFromDate($currentYear, $month)
@@ -44,8 +46,7 @@ class AdminController extends Controller{
                                                     ->count();
             }
 
-            $monthlyCustomerCountNextYear = [];
-            $nextYear = $currentYear + 1;
+        $monthlyCustomerCountNextYear = [];
             for ($month = 1; $month <= 12; $month++) {
                 $monthlyCustomerCountNextYear[Carbon::createFromDate($nextYear, $month)
                     ->format('F')] = Customer::whereYear('created_at', $nextYear)
@@ -67,7 +68,9 @@ class AdminController extends Controller{
         $yesterdayOwnerCount = RestaurantOwner::whereDate('created_at', Carbon::yesterday())->count();
         $totalOwnerCount = RestaurantOwner::count();
 
-        $currentYear = Carbon::now()->year;
+        $currentYear = 2024;
+        $nextYear = 2025;
+
         $monthlyOwnerCountCurrentYear = [];
             for ($month = 1; $month <= 12; $month++) {
                 $monthlyOwnerCountCurrentYear[Carbon::createFromDate($currentYear, $month)
@@ -77,7 +80,6 @@ class AdminController extends Controller{
             }
 
         $monthlyOwnerCountNextYear = [];
-        $nextYear = $currentYear + 1;
             for ($month = 1; $month <= 12; $month++) {
             $monthlyOwnerCountNextYear[Carbon::createFromDate($nextYear, $month)
                 ->format('F')] = RestaurantOwner::whereYear('created_at', $nextYear)

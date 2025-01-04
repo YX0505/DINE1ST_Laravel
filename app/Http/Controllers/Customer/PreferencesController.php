@@ -168,6 +168,7 @@ class PreferencesController extends Controller{
         $gender = $preferences->gender;
         $age = $preferences->age;
         $activity_levels = $preferences->activity_levels;
+        $goal = $preferences->goal;
 
         if ($height <= 0) {
             return response()->json(['error' => 'Invalid height value'], 400);
@@ -177,17 +178,49 @@ class PreferencesController extends Controller{
         $bmi = round($bmi, 2);
             
         if ($bmi < 18.5){
-            $suggestion = "You are underweight. Increase caloric intake with nutrient-dense foods like nuts, seeds, and lean proteins.";
+            if($goal == 'Gain Weight'){
+                $suggestion = "You are underweight, good to gain weight. Increase caloric intake with nutrient-dense foods like nuts and lean proteins.";
+            } 
+            elseif($goal == 'Lose Weight'){
+                $suggestion = "You are underweight, not suggest to lose weight. Increase caloric intake with nutrient-dense foods like nuts and lean proteins.";
+            }
+            else{
+                $suggestion = "You are underweight, not suggest to maintain weight. Increase caloric intake with nutrient-dense foods like nuts and lean proteins.";
+            }
         } 
         elseif ($bmi >= 18.5 && $bmi <= 24.9){
-            $suggestion = "Your BMI is normal. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
+            if($goal == 'Gain Weight'){
+                $suggestion = "Your BMI is normal, not suggest to gain weight. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
+            }
+            elseif($goal == 'Lose Weight'){
+                $suggestion = "Your BMI is normal, not suggest to lose weight. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
+            }
+            else{
+                $suggestion = "Your BMI is normal, good to maintain weight. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
+            }
         } 
         elseif ($bmi >= 25 && $bmi <= 29.9){
-            $suggestion = "You are overweight. Focus on high-fiber foods, lean proteins, and portion control.";
+            if($goal == 'Gain Weight'){
+                $suggestion = "You are overweight, not suggest to gain weight. Focus on high-fiber foods, lean proteins, and portion control.";
+            }
+            elseif($goal == 'Lose Weight'){
+                $suggestion = "You are overweight, good to lose weight. Focus on high-fiber foods, lean proteins, and portion control.";
+            }
+            else{
+                $suggestion = "You are overweight, not suggest to maintain weight. Focus on high-fiber foods, lean proteins, and portion control.";
+            }
         } 
         else{
-            $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods. Focus on cardio, strength training, and flexibility exercises regularly.";
-        }
+            if($goal == 'Gain Weight'){
+                $suggestion = "You are obese, not suggest to gain weight. Reduce processed carbs, increase high-fiber foods, exercises regularly.";
+            }
+            elseif($goal == 'Lose Weight'){
+                $suggestion = "You are obese, good to lose weight. Reduce processed carbs, increase high-fiber foods, exercises regularly.";
+            }
+            else{
+                $suggestion = "You are obese, not suggest to maintain weight. Reduce processed carbs, increase high-fiber foods, exercises regularly.";
+            }
+        }   
 
         if ($gender = 'Male'){
             $bmr = 10*$weight+6.25*($height*100)-5*$age+5;

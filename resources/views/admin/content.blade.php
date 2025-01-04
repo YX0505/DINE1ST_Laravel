@@ -13,51 +13,45 @@
             @csrf
             <div class="space-y-4">
                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="customerID" class="block text-sm font-medium text-gray-700 mb-3">Search by Customer ID</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="number" 
                               id="customerID" 
                               name="customerID" 
                               min="1"
                               value="{{ old('customerID', request('customerID')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Customer ID (e.g. 1)">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="restaurantID" class="block text-sm font-medium text-gray-700 mb-3">Search by Restaurant ID</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="number" 
                               id="restaurantID" 
                               name="restaurantID" 
                               min="1"
                               value="{{ old('restaurantID', request('restaurantID')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Restaurant ID (e.g. 1)">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="review" class="block text-sm font-medium text-gray-700 mb-3">Search by Review</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="review" 
                               name="review" 
                               value="{{ old('review', request('review')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter review">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="rating" class="block text-sm font-medium text-gray-700 mb-3">Rating</label>
                      <select name="rating" id="rating" class="h-12 mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                         <option value="">All</option>

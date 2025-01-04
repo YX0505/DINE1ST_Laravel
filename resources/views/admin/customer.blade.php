@@ -13,73 +13,63 @@
             @csrf
             <div class="space-y-4">
                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="name" class="block text-sm font-medium text-gray-700 mb-3">Search by Name</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="name" 
                               name="name" 
                               value="{{ old('name', request('name')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Name">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="username" class="block text-sm font-medium text-gray-700 mb-3">Search by Username</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="username" 
                               name="username" 
                               value="{{ old('username', request('username')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Username">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="phone" class="block text-sm font-medium text-gray-700 mb-3">Search by Phone Number</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="phone" 
                               name="phone" 
                               value="{{ old('phone', request('phone')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Phone Number">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="email" class="block text-sm font-medium text-gray-700 mb-3">Search by Email</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fa fa-search" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fa fa-search pl-3" style="color:gray"></i>
                         <input type="text" 
                               id="email" 
                               name="email" 
                               value="{{ old('email', request('email')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Enter Email">
                      </div>
                   </div>
-                  <div class="relative">
+                  <div class="w-full">
                      <label for="date_range" class="block text-sm font-medium text-gray-700 mb-3">Registered On</label>
-                     <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                           <i class="fas fa-calendar" style="color:gray"></i>
-                        </span>
+                     <div class="w-full flex items-center rounded-md shadow-sm">
+                        <i class="fas fa-calendar pl-3" style="color:gray"></i>
                         <input type="text"
                               id="date_range"
                               name="datetime"
                               value="{{ old('datetime', request('datetime')) }}"
-                              class="pl-10 block w-full rounded-md border-gray-300 h-12 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                              class="pl-3 block w-full h-12 focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                               placeholder="Select date range">
                      </div>
                   </div>
