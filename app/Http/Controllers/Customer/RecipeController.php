@@ -113,4 +113,39 @@ class RecipeController extends Controller{
 
         return response()->json(['message' => 'Recipe not found'], 404);
     }
+
+    public function recommendRecipes(Request $request){
+        $customerID = $request->input('customerID');
+
+        $GP = DB::table('customer_general_preferences')->where('customerID', $customerID)->first();
+        $EP = DB::table('customer_extended_preferences')->where('customerID', $customerID)->first();
+
+        if (!$GP || !$EP) {
+            return response()->json(['error' => 'Preferences not found'], 404);
+        }
+
+        $allergies = $GP->allergies ? json_decode($GP->allergies, true) : [];
+        $unwantedIngredients = $EP->unwanted_ingredients ? explode(',', $EP->unwanted_ingredients) : [];
+
+        $recommendedRecipes = DB::table('recipes')
+            ->where(function ($query) use ($GP) {
+                $query->where('cuisine', $GP->favourite_cuisine1)
+                    ->orWhere('cuisine', $GP->favourite_cuisine2)
+                    ->orWhere('cuisine', $GP->favourite_cuisine3);
+            })
+            ->when(!empty($allergies), function ($query) use ($allergies) {
+                foreach ($allergies as $allergy) {
+                    $query->where('ingredients', 'not like', '%' . $allergy . '%');
+                }
+            })
+            ->when(!empty($unwantedIngredients), function ($query) use ($unwantedIngredients) {
+                foreach ($unwantedIngredients as $ingredient) {
+                    $query->where('ingredients', 'not like', '%' . trim($ingredient) . '%');
+                }
+            })
+            ->get();
+
+        return response()->json($recommendedRecipes, 200);
+    }
+
 }

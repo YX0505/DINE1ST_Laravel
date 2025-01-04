@@ -156,7 +156,7 @@ class PreferencesController extends Controller{
 
     public function calculateBMI($customerID){
         $preferences = CustomerGeneralPreferences::where('customerID', $customerID)
-            ->select('weight_(kg) as weight', 'height_(m) as height')
+            ->select('weight_(kg) as weight', 'height_(m) as height', 'gender', 'age', 'activity_levels', 'goal')
             ->first();
 
         if (!$preferences) {
@@ -184,8 +184,11 @@ class PreferencesController extends Controller{
             elseif($goal == 'Lose Weight'){
                 $suggestion = "You are underweight, not suggest to lose weight. Increase caloric intake with nutrient-dense foods like nuts and lean proteins.";
             }
-            else{
+            elseif($goal == 'Maintain Weight'){
                 $suggestion = "You are underweight, not suggest to maintain weight. Increase caloric intake with nutrient-dense foods like nuts and lean proteins.";
+            }
+            else{
+                $suggestion = "You are underweight. Increase caloric intake with nutrient-dense foods like nuts and lean proteins.";
             }
         } 
         elseif ($bmi >= 18.5 && $bmi <= 24.9){
@@ -195,8 +198,11 @@ class PreferencesController extends Controller{
             elseif($goal == 'Lose Weight'){
                 $suggestion = "Your BMI is normal, not suggest to lose weight. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
             }
-            else{
+            elseif($goal == 'Maintain Weight'){
                 $suggestion = "Your BMI is normal, good to maintain weight. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
+            }
+            else{
+                $suggestion = "Your BMI is normal. Maintain a balanced diet with vegetables, lean protein, and complex carbs.";
             }
         } 
         elseif ($bmi >= 25 && $bmi <= 29.9){
@@ -206,8 +212,11 @@ class PreferencesController extends Controller{
             elseif($goal == 'Lose Weight'){
                 $suggestion = "You are overweight, good to lose weight. Focus on high-fiber foods, lean proteins, and portion control.";
             }
-            else{
+            elseif($goal == 'Maintain Weight'){
                 $suggestion = "You are overweight, not suggest to maintain weight. Focus on high-fiber foods, lean proteins, and portion control.";
+            }
+            else{
+                $suggestion = "You are overweight. Focus on high-fiber foods, lean proteins, and portion control.";
             }
         } 
         else{
@@ -217,8 +226,11 @@ class PreferencesController extends Controller{
             elseif($goal == 'Lose Weight'){
                 $suggestion = "You are obese, good to lose weight. Reduce processed carbs, increase high-fiber foods, exercises regularly.";
             }
-            else{
+            elseif($goal == 'Maintain Weight'){
                 $suggestion = "You are obese, not suggest to maintain weight. Reduce processed carbs, increase high-fiber foods, exercises regularly.";
+            }
+            else{
+                $suggestion = "You are obese. Reduce processed carbs, increase high-fiber foods, exercises regularly.";
             }
         }   
 

@@ -21,7 +21,7 @@
                         </button>
                     </div>
 
-                    <form action="{{ route('addMenu') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('addMenu') }}" method="POST" enctype="multipart/form-data" id="menuForm">
                         @csrf
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div class="col-span-1">
@@ -84,7 +84,7 @@
                                     </div>
 
                                     <div>
-                                        <label for="diet_restriction" class="block pb-2 text-lg font-medium text-gray-700" required>Diet Restriction</label>
+                                        <label for="diet_restriction" class="block pb-2 text-lg font-medium text-gray-700">Diet Restriction</label>
                                         <input type="checkbox" id="restriction1" name="diet_restriction[]" value="Vegetarian"> Vegetarian <br>
                                         <input type="checkbox" id="restriction2" name="diet_restriction[]" value="Vegan"> Vegan <br>
                                         <input type="checkbox" id="restriction3" name="diet_restriction[]" value="Halal"> Halal <br>

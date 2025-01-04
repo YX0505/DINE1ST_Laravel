@@ -134,6 +134,24 @@
         </script>
 
         <script>
+            document.getElementById('menuForm').addEventListener('submit', function(e) {
+                const checkboxes = document.querySelectorAll('input[name="diet_restriction[]"]');
+                let isChecked = false;
+
+                checkboxes.forEach((checkbox) => {
+                    if (checkbox.checked) {
+                        isChecked = true;
+                    }
+                });
+
+                if (!isChecked) {
+                    e.preventDefault();
+                    alert('Please select at least one diet restriction.');
+                }
+            });
+        </script>
+
+        <script>
             document.addEventListener("DOMContentLoaded", () => {
                 const submitButton = document.getElementById("submit-button");
                 if (submitButton) {

@@ -80,6 +80,8 @@ Route::get('/calculateAverageRating/{restaurantID}', [RestaurantController::clas
 
 Route::get('/countTotalReviews/{restaurantID}', [RestaurantController::class, 'countTotalReviews']);
 
+Route::post('/recommendRestaurants', [RestaurantController::class, 'recommendRestaurants']);
+
 Route::post('/addToFavouriteRestaurant', [FavouriteController::class, 'addToFavouriteRestaurant']);
 
 Route::post('/removeFromFavouriteRestaurant', [FavouriteController::class, 'removeFromFavouriteRestaurant']);
@@ -111,6 +113,8 @@ Route::get('/getRecipeInfoByID/{recipeID}', [RecipeController::class, 'getRecipe
 Route::get('/searchRecipe', [RecipeController::class, 'searchRecipe']);
 
 Route::post('/deleteRecipe/{recipeID}', [RecipeController::class, 'deleteRecipe']);
+
+Route::post('/recommendRecipes', [RecipeController::class, 'recommendRecipes']);
 
 
 

@@ -224,4 +224,50 @@ class RestaurantController extends Controller{
         return response()->json(['totalReviews' => $totalReviews], 200);
     }
 
+    public function recommendRestaurants(Request $request){
+        $customerID = $request->input('customerID');
+
+        $GP = DB::table('customer_general_preferences')->where('customerID', $customerID)->first();
+        $EP = DB::table('customer_extended_preferences')->where('customerID', $customerID)->first();
+
+        if (!$GP || !$EP) {
+            return response()->json(['error' => 'Preferences not found'], 404);
+        }
+
+        $recommendedRestaurants = DB::table('restaurants')
+            ->where(function ($query) use ($GP) {
+                $query->where('cuisine', $GP->favourite_cuisine1)
+                    ->orWhere('cuisine', $GP->favourite_cuisine2)
+                    ->orWhere('cuisine', $GP->favourite_cuisine3);
+            })
+            ->orWhere('occasion', $EP->occasion)
+            ->orWhere('ambiance', $EP->ambiance)
+            ->where('requirement', $EP->specific_requirements)
+            ->get();
+
+        $restaurantIDs = $recommendedRestaurants->pluck('id')->toArray();
+
+        $dietRestrictions = $GP->diet_restrictions ? json_decode($GP->diet_restrictions, true) : [];
+        $allergies = $GP->allergies ? json_decode($GP->allergies, true) : [];
+
+        $recommendedMenu = DB::table('menus')
+            ->whereIn('restaurantID', $restaurantIDs)
+            ->where(function ($query) use ($GP) {
+                $query->where('cuisine', $GP->favourite_cuisine1)
+                    ->orWhere('cuisine', $GP->favourite_cuisine2)
+                    ->orWhere('cuisine', $GP->favourite_cuisine3);
+            })
+            ->when(!empty($dietRestrictions), function ($query) use ($dietRestrictions) {
+                $query->whereJsonContains('diet_restrictions', $dietRestrictions);
+            })
+            ->when(!empty($allergies), function ($query) use ($allergies) {
+                foreach ($allergies as $allergy) {
+                    $query->where('ingredients', 'not like', '%' . $allergy . '%');
+                }
+            })
+            ->get();
+
+        return response()->json(['restaurants' => $recommendedRestaurants, 'menus' => $recommendedMenu], 200);
+    }
+
 }
