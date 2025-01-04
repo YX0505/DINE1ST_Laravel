@@ -86,10 +86,10 @@ class PreferencesController extends Controller{
         $preferences = CustomerExtendedPreferences::where('customerID', $customerID)->first();
 
         if ($preferences) {
-            return response()->json($preferences, 200);
+            return response()->json(['preferences' => $preferences], 200);
         }
 
-        return response()->json(['message' => 'Preferences not found'], 404);
+        return response()->json(['preferences' => null, 'message' => 'Preferences not set yet'], 200);
     }
 
     public function updatePreferences(Request $request){
