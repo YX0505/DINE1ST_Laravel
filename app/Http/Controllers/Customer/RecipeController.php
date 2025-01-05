@@ -119,6 +119,7 @@ class RecipeController extends Controller{
 
         $GP = DB::table('customer_general_preferences')->where('customerID', $customerID)->first();
         $EP = DB::table('customer_extended_preferences')->where('customerID', $customerID)->first();
+        $DATA = DB::table('customer_data')->where('customerID', $customerID)->first();
 
         if (!$GP || !$EP) {
             return response()->json(['error' => 'Preferences not found'], 404);
@@ -127,7 +128,7 @@ class RecipeController extends Controller{
         $allergies = $GP->allergies ? json_decode($GP->allergies, true) : [];
         $unwantedIngredients = $EP->unwanted_ingredients ? explode(',', $EP->unwanted_ingredients) : [];
 
-        $recommendedRecipes = DB::table('recipes')
+        $recipes = DB::table('recipes')
             ->where(function ($query) use ($GP) {
                 $query->where('cuisine', $GP->favourite_cuisine1)
                     ->orWhere('cuisine', $GP->favourite_cuisine2)
@@ -142,8 +143,14 @@ class RecipeController extends Controller{
                 foreach ($unwantedIngredients as $ingredient) {
                     $query->where('ingredients', 'not like', '%' . trim($ingredient) . '%');
                 }
-            })
-            ->get();
+            });
+
+            if ($DATA->bmi >= 25) {
+                $recipes->where('calories', '<=', 400);
+            }
+            
+            $recommendedRecipes = $recipes->get();
+        
 
         return response()->json($recommendedRecipes, 200);
     }
