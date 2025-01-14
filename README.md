@@ -1,64 +1,30 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+<div align="center">
+  <a href="https://dine1st.online/">
+    <img src="./public/images/Logo.png" alt="Logo" width="120" height="120">
+  </a>
+  <h3 align="center">AI-Powered Personalized Dining Assistant</h3>
+</div>
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## About DINE1ST
 
-## About Laravel
+DINE1ST is a web and mobile application designed to enhance dining experiences by helping users discover restaurants, manage reservations, and share their preferences. With a seamless interface built using Flutter for the frontend and Laravel for the backend, DINE1ST aims to provide an intuitive and efficient platform for users to make dining decisions.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<br>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<b> Features (For Laravel Backend): </b><br>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+~~ Admin Dashboard ~~ <br> 
+It provides a comprehensive suite of tools to manage and monitor every aspect of the Dine1st platform. <br>
+* User & Restaurant Management: Effortlessly manage restaurant owners, customers, and restaurants from a centralized dashboard.
+* Customer Interaction: View and manage customer profiles, including complaints, feedback, and bug reports. Stay informed about customer satisfaction and respond promptly to issues.
+* Statistics & Analytics: Access real-time analytics on restaurant performance, customer behavior, and review trends. Gain insights into restaurant activity and customer preferences for better decision-making.
+* Review & Rating Management: Monitor and moderate reviews and ratings submitted by customers to ensure quality and transparency.
+* Comprehensive Reporting: View detailed reports that help track platform performance, customer engagement, and growth over time.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+~~ Restaurant Owner Dashboard ~~ <br>
+Provided with a powerful and user-friendly dashboard to manage their restaurant and customer interactions effectively.
+* Restaurant Insights: Access detailed statistics on reviews, ratings, and reservations. Gain insights into how many customers are favoriting your restaurant and what customers are saying.
+* Customer & Review Analytics: Analyze customer feedback over time, including average ratings and annual review trends, to understand customer sentiment and improve service.
+* Reservation Management: Seamlessly manage customer reservations, including the ability to approve or reject reservations, ensuring efficient table management.
+* Menu Management: Easily update and manage the restaurant's menu, including adding or editing items, ensuring the menu is always up-to-date for customers.
+* Performance Metrics: View key performance indicators such as the number of favorite customers, reservation stats, and overall review sentiment. Make data-driven decisions to enhance restaurant operations.
