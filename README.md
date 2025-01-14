@@ -14,7 +14,7 @@ DINE1ST is a web and mobile application designed to enhance dining experiences b
 <b> Features (For Laravel Backend): </b><br>
 
 ~~ Admin Dashboard ~~ <br> 
-It provides a comprehensive suite of tools to manage and monitor every aspect of the Dine1st platform. <br>
+It provides a comprehensive suite of tools to manage and monitor every aspect of the DINE1ST platform. <br>
 * User & Restaurant Management: Effortlessly manage restaurant owners, customers, and restaurants from a centralized dashboard.
 * Customer Interaction: View and manage customer profiles, including complaints, feedback, and bug reports. Stay informed about customer satisfaction and respond promptly to issues.
 * Statistics & Analytics: Access real-time analytics on restaurant performance, customer behavior, and review trends. Gain insights into restaurant activity and customer preferences for better decision-making.
