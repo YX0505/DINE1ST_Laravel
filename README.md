@@ -28,3 +28,5 @@ Provided with a powerful and user-friendly dashboard to manage their restaurant 
 * Reservation Management: Seamlessly manage customer reservations, including the ability to approve or reject reservations, ensuring efficient table management.
 * Menu Management: Easily update and manage the restaurant's menu, including adding or editing items, ensuring the menu is always up-to-date for customers.
 * Performance Metrics: View key performance indicators such as the number of favorite customers, reservation stats, and overall review sentiment. Make data-driven decisions to enhance restaurant operations.
+
+<h4><a href="https://github.com/YX0505/DINE1ST_Flutter">View Flutter Frontend Here</a></h4>
