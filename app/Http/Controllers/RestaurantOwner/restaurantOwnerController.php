@@ -439,8 +439,18 @@ class restaurantOwnerController extends Controller{
         ]);
     }
     
-    public function updateStatus(Request $request){
-        $reservation = Reservation::find($request->id);
+    public function updateStatus(Request $request)
+    {
+        $request->validate([
+            'id'     => 'required|integer',
+            'status' => 'required|in:Approve,Reject',
+        ]);
+
+        $restaurant  = Restaurant::where('ownerID', Auth::id())->firstOrFail();
+        $reservation = Reservation::where('id', $request->id)
+            ->where('restaurantID', $restaurant->id)
+            ->firstOrFail();
+
         if ($reservation->status !== "Pending") {
             return response()->json(['success' => false, 'message' => 'This reservation has already been processed.']);
         }
